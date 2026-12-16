@@ -32,7 +32,7 @@ def table(name):
 example = table("example-usd-1m.csv")
 records = table("records.csv")
 gaps = table("gaps.csv")
-example[["place", "buy_usd", "hold_5y_usd", "sell_usd", "total_usd", "total_share_of_price"]]
+example[["place", "buy_usd", "hold_5y_usd", "sell_usd", "total_usd", "total_share_of_price", "total_is_lower_bound"]]
 
 # %% [markdown]
 # ## The USD 1 million example, by stage

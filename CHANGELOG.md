@@ -21,5 +21,4 @@ Changes in force at release that the records already show:
 
 ## Changes on record
 
-| Date | Record | Change | Source |
-|---|---|---|---|
+None yet: each change of a figure after v1.0.0 will be added here as a row with its date, record, change and source.
