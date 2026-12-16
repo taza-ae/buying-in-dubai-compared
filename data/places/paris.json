@@ -1,878 +1,878 @@
 {
- "place": "paris",
- "name": "Paris",
- "country": "France",
- "currency": "EUR",
- "scope_note": "City of Paris (département 75, where the Ville de Paris is both commune and département) plus French national rules for a non-resident individual. Tax treaties between France and the buyer's country of residence can change the income and gains figures and are not applied.",
- "records": [
-  {
-   "id": "paris.transfer_tax",
-   "slot": "transfer_tax",
-   "title": "Transfer duties on a resale home (droits de mutation à titre onéreux)",
-   "value": 0.063185,
-   "unit": "share of the price",
-   "formula": "price x (0.05 departmental rate of Paris + 0.012 communal tax + 0.0237 x 0.05 State collection fee) = price x 0.063185",
-   "applies_to": "Purchase of an existing (non-new) home in Paris (département 75) by a buyer who is not a first-time buyer of a main residence; acts signed 1 April 2025 to 31 March 2028.",
-   "payer": "buyer (the new owner bears the duties unless the deed says otherwise; CGI art. 1712)",
-   "effective_from": "2025-04-01",
-   "effective_from_basis": "Conseil de Paris deliberation raising the departmental rate to 5% from 1 April 2025 under art. 116 of finance law 2025; temporary until 31 March 2028",
-   "effective_to": "2028-03-31",
-   "sources": [
+  "place": "paris",
+  "name": "Paris",
+  "country": "France",
+  "currency": "EUR",
+  "scope_note": "City of Paris (département 75, where the Ville de Paris is both commune and département) plus French national rules for a non-resident individual. Tax treaties between France and the buyer's country of residence can change the income and gains figures and are not applied.",
+  "records": [
     {
-     "id": "impots_dmto_2026_06",
-     "where": "table, line 75 Paris"
+      "id": "paris.transfer_tax",
+      "slot": "transfer_tax",
+      "title": "Transfer duties on a resale home (droits de mutation à titre onéreux)",
+      "value": 0.063185,
+      "unit": "share of the price",
+      "formula": "price x (0.05 departmental rate of Paris + 0.012 communal tax + 0.0237 x 0.05 State collection fee) = price x 0.063185",
+      "applies_to": "Purchase of an existing (non-new) home in Paris (département 75) by a buyer who is not a first-time buyer of a main residence; acts signed 1 April 2025 to 31 March 2028.",
+      "payer": "buyer (the new owner bears the duties unless the deed says otherwise; CGI art. 1712)",
+      "effective_from": "2025-04-01",
+      "effective_from_basis": "Conseil de Paris deliberation raising the departmental rate to 5% from 1 April 2025 under art. 116 of finance law 2025; temporary until 31 March 2028",
+      "effective_to": "2028-03-31",
+      "sources": [
+        {
+          "id": "impots_dmto_2026_06",
+          "where": "table, line 75 Paris"
+        },
+        {
+          "id": "impots_droits_enregistrement",
+          "where": "list of monthly rate tables; latest dated 01/06/2026"
+        },
+        {
+          "id": "paris_delib_dmto_2025",
+          "where": "Articles 1 and 2"
+        },
+        {
+          "id": "bofip_enr_dmtoi_10_20",
+          "where": "I-A-3 § 105; I-B § 110; I-D § 130"
+        },
+        {
+          "id": "impots_faq_frais_notaire",
+          "where": "table 'Détail de la taxe de publicité foncière'"
+        },
+        {
+          "id": "bofip_enr_dg_50_10_20",
+          "where": "II-A (CGI art. 1712)"
+        }
+      ],
+      "kind": "primary",
+      "checked": "2026-12-17",
+      "quote": "75 Paris 5,00 % 4,50 %",
+      "note": "DGFiP table at 1 June 2026: Paris 5.00% (art. 116 LF 2025, not for first-time buyers of a main home) vs 4.50% under CGI art. 1594 D. Communal tax 1.20% and State collection fee 2.37% of the departmental part from the impots.gouv.fr notary-fees page (taux global maximal 6.32% from 1 Apr 2025 to 31 Mar 2028). From 1 April 2028 the rate in force on 31 January 2025 (4.50%) returns unless the law changes. Previous Paris rate: 4.50%. First-time buyers of a main residence stay at 4.50% (not this profile). The 0.1% contribution de sécurité immobilière is in registration_fees."
     },
     {
-     "id": "impots_droits_enregistrement",
-     "where": "list of monthly rate tables; latest dated 01/06/2026"
+      "id": "paris.registration_fees",
+      "slot": "registration_fees",
+      "title": "Notary emoluments (regulated scale) and land-registry contribution",
+      "value": {
+        "notary_emoluments_bands": [
+          {
+            "from": 0,
+            "to": 6500,
+            "rate": 0.0387
+          },
+          {
+            "from": 6500,
+            "to": 17000,
+            "rate": 0.01596
+          },
+          {
+            "from": 17000,
+            "to": 60000,
+            "rate": 0.01064
+          },
+          {
+            "from": 60000,
+            "to": null,
+            "rate": 0.00799
+          }
+        ],
+        "vat_on_emoluments": 0.2,
+        "contribution_securite_immobiliere": 0.001,
+        "contribution_securite_immobiliere_min_eur": 15
+      },
+      "unit": "share of the price (EUR bands)",
+      "formula": "emoluments = marginal bands on the price, plus 20% VAT on emoluments; plus contribution de sécurité immobilière 0.1% of the price (at least EUR 15); plus disbursements (débours) at cost",
+      "applies_to": "Notarial deed of sale of a home in metropolitan France",
+      "payer": "buyer (in practice the notary invoices the buyer; the page describes fees paid by the person using the notary)",
+      "effective_from": "2021-01-01",
+      "effective_from_basis": "service-public.fr: scale 'applicable depuis le 1er janvier 2021'; tariffs in Code de commerce A444-53 to A444-58 listed as applicable until 29 February 2028",
+      "effective_to": null,
+      "sources": [
+        {
+          "id": "sp_frais_notaire_F17701",
+          "where": "Métropole, 'Barème des émoluments'"
+        },
+        {
+          "id": "impots_faq_frais_notaire",
+          "where": "'La contribution de sécurité immobilière'"
+        }
+      ],
+      "kind": "primary",
+      "checked": "2026-12-17",
+      "quote": "De 0 € à 6 500 € | 3,870 % |",
+      "note": "Example on the page: EUR 200,000 purchase gives EUR 1,995.25 excluding VAT. The notary may grant a discount on emoluments for amounts above EUR 150,000 under conditions. Disbursements (cadastre, urbanism documents) have no single official scale and are left out. 'Honoraires' for non-regulated services are free.",
+      "bands": [
+        {
+          "from": 0,
+          "to": 6500,
+          "rate": 0.0387
+        },
+        {
+          "from": 6500,
+          "to": 17000,
+          "rate": 0.01596
+        },
+        {
+          "from": 17000,
+          "to": 60000,
+          "rate": 0.01064
+        },
+        {
+          "from": 60000,
+          "to": null,
+          "rate": 0.00799
+        }
+      ]
     },
     {
-     "id": "paris_delib_dmto_2025",
-     "where": "Articles 1 and 2"
+      "id": "paris.annual_property_tax",
+      "slot": "annual_property_tax",
+      "title": "Taxe foncière sur les propriétés bâties (Paris)",
+      "value": 0.205,
+      "unit": "share of the cadastral base (50% of the gross cadastral rental value)",
+      "formula": "tax = (gross valeur locative cadastrale x 50%) x 0.205 (city rate) + additional rates set by other bodies (TASARIF 0.193%, EPFIF 0.211%, SGP 0.176%, GEMAPI 0.072% in 2023) + State management fees (1% of the city part, 4.4%/5.4% of other parts)",
+      "applies_to": "Owner of a built property in Paris at 1 January of the tax year, whether or not the home is let",
+      "payer": "owner (propriétaire or usufruitier at 1 January)",
+      "effective_from": "2023-01-01",
+      "effective_from_basis": "paris.fr: rate voted for 2023 at 20.5%; page updated 25/02/2026 still shows it; no newer rate deliberation found",
+      "effective_to": null,
+      "sources": [
+        {
+          "id": "paris_taxes_impots",
+          "where": "Taxe foncière: 'Le taux de l'impôt' and base"
+        },
+        {
+          "id": "sp_taxe_fonciere_F59",
+          "where": "'Qui doit payer'"
+        }
+      ],
+      "kind": "primary",
+      "checked": "2026-12-17",
+      "quote": "Le Conseil de Paris a voté pour 2023 un taux de TFPB de 20,5 %",
+      "note": "Base: paris.fr states a 50% deduction from the gross rental value for owner costs. The cadastral value is set by the tax administration and is not the market rent; a calculator needs it as an input or an estimate. Rate 20.5% is the city part voted for 2023; the 2026 deliberation was not found on an official page, so 2026 is assumed unchanged and should be rechecked. Additional-rate figures are 2023 values from the same page."
     },
     {
-     "id": "bofip_enr_dmtoi_10_20",
-     "where": "I-A-3 § 105; I-B § 110; I-D § 130"
+      "id": "paris.rent_tax_nonresident",
+      "slot": "rent_tax_nonresident",
+      "title": "Income tax and social charges on rent from an unfurnished let, non-resident individual",
+      "value": {
+        "income_tax_minimum_rate_bands": [
+          {
+            "from": 0,
+            "to": 29579,
+            "rate": 0.2
+          },
+          {
+            "from": 29579,
+            "to": null,
+            "rate": 0.3
+          }
+        ],
+        "social_charges": 0.172,
+        "social_charges_if_insured_in_eea_or_switzerland": 0.075
+      },
+      "unit": "share of net French-source taxable income",
+      "formula": "taxable rent = gross rent x 70% (micro-foncier, gross rent of the household <= EUR 15,000) or gross rent minus actual charges (régime réel); income tax = progressive scale with a minimum rate of 20% up to EUR 29,579 and 30% above (for 2025 income), or the lower average rate on worldwide income if claimed; plus social charges 17.2% on the same net rent (7.5% solidarity levy only if insured in an EEA country, Switzerland or the UK)",
+      "applies_to": "Non-resident individual letting an unfurnished home in France (revenus fonciers), subject to the tax treaty with the country of residence",
+      "payer": "landlord (declared on French return 2042/2044)",
+      "effective_from": null,
+      "effective_from_basis": "Minimum-rate threshold EUR 29,579 is the one stated for income received in 2025",
+      "effective_to": null,
+      "sources": [
+        {
+          "id": "impots_nr_modalites_calcul",
+          "where": "main text"
+        },
+        {
+          "id": "impots_nr_location_nue",
+          "where": "micro foncier / régime réel"
+        },
+        {
+          "id": "impots_nr_revenus_immobiliers",
+          "where": "'Vous donnez en location des locaux nus' and 'Prélèvements sociaux'"
+        },
+        {
+          "id": "sp_prelevements_sociaux_F2329",
+          "where": "non-resident table, Revenus fonciers"
+        }
+      ],
+      "kind": "primary",
+      "checked": "2026-12-17",
+      "quote": "au-delà du seuil de 29 579 € (seuil pour les revenus perçus en 2025)",
+      "note": "Calculator simplification: apply 20% to net rent up to EUR 29,579 and 30% above, plus 17.2% social charges; ignore the average-rate option and the progressive scale. Furnished lets are taxed differently (BIC, social charges 18.6% from 2025 income) and are not this profile. Threshold for 2026 income not yet stated on the page. Social charges 17.2% are for an unfurnished let (revenus fonciers); a furnished let pays 18.6% from 2025 income (impots_nr_revenus_immobiliers). The 29,579 EUR threshold is the one for 2025 income.",
+      "bands": [
+        {
+          "from": 0,
+          "to": 29579,
+          "rate": 0.2
+        },
+        {
+          "from": 29579,
+          "to": null,
+          "rate": 0.3
+        }
+      ]
     },
     {
-     "id": "impots_faq_frais_notaire",
-     "where": "table 'Détail de la taxe de publicité foncière'"
+      "id": "paris.sale_tax_seller",
+      "slot": "sale_tax_seller",
+      "title": "Transfer duty charged to the seller",
+      "value": 0,
+      "unit": "share of the price",
+      "formula": "none: registration duties on a sale are borne by the buyer unless the deed provides otherwise",
+      "applies_to": "Sale of a home by deed",
+      "payer": "buyer by default (CGI art. 1712)",
+      "effective_from": null,
+      "effective_from_basis": "long-standing rule (CGI art. 1712) restated in BOFiP",
+      "effective_to": null,
+      "sources": [
+        {
+          "id": "bofip_enr_dg_50_10_20",
+          "where": "II-A Débiteurs définitifs de l'impôt"
+        }
+      ],
+      "kind": "primary",
+      "checked": "2026-12-17",
+      "quote": "par le nouveau possesseur (acquéreur, locataire) en cas de mutation constatée par un acte",
+      "note": "The seller's taxes on sale are the capital-gains tax and social charges (see gains_tax_nonresident). Seller-side costs such as mandatory diagnostics or agent fees are not official fees and are left out."
     },
     {
-     "id": "bofip_enr_dg_50_10_20",
-     "where": "II-A (CGI art. 1712)"
+      "id": "paris.gains_tax_nonresident",
+      "slot": "gains_tax_nonresident",
+      "title": "Capital-gains tax on sale of a home by a non-resident individual",
+      "value": {
+        "income_tax": 0.19,
+        "social_charges": 0.172,
+        "social_charges_if_insured_in_eea_or_switzerland": 0.075,
+        "holding_relief_after_5_years": 0,
+        "high_gain_surtax_rates": [
+          0.02,
+          0.03,
+          0.04,
+          0.05,
+          0.06
+        ]
+      },
+      "unit": "share of the taxable gain",
+      "formula": "gain = sale price - (purchase price + purchase costs, actual or flat 7.5% of purchase price + works, actual or flat 15% of purchase price if held more than 5 years); income-tax relief 6% per year of holding beyond the 5th up to the 21st, 4% for the 22nd; social-charge relief 1.65% per year beyond the 5th to the 21st, 1.60% for the 22nd, 9% per year after; for a 5-year hold both reliefs are 0; tax = gain x 19% + gain x 17.2%; plus surtax on taxable gain above EUR 50,000 (2% to 6% by band with smoothing)",
+      "applies_to": "Non-resident individual selling a home in France held five years, not a former French main residence",
+      "payer": "seller (paid through the notary at completion)",
+      "effective_from": null,
+      "effective_from_basis": "current impots.gouv.fr non-resident page (modified 27/01/2026)",
+      "effective_to": null,
+      "sources": [
+        {
+          "id": "impots_nr_vente_taux",
+          "where": "'Comment est calculé votre impôt ?', 'Quel est votre taux', 'prélèvements sociaux'"
+        },
+        {
+          "id": "impots_plus_values_imposees",
+          "where": "Prix d'acquisition: frais and travaux"
+        },
+        {
+          "id": "impots_taxes_annexes",
+          "where": "Taxe sur les plus-values immobilières élevées"
+        },
+        {
+          "id": "sp_prelevements_sociaux_F2329",
+          "where": "non-resident table, Plus-values immobilières"
+        }
+      ],
+      "kind": "primary",
+      "checked": "2026-12-17",
+      "quote": "La plus-value fera l'objet d'un prélèvement au taux de 19 %",
+      "note": "Holding relief starts only for years beyond the fifth ('au-delà de la cinquième'), so a five-year hold gets none. Bands in 'bands' are the high-gain surtax (taxe sur les plus-values immobilières élevées), applied to the whole taxable gain; PV = taxable gain. Social charges 17.2% apply to residents of non-EU/EEA/Swiss states; 7.5% only for those insured in an EEA state or Switzerland (UK residents keep the exemption). Exemptions for a former French residence of EU/EEA nationals are left out. A non-EEA seller with a price above EUR 150,000 must appoint an accredited tax representative (the notary cannot act).",
+      "bands": [
+        {
+          "from": 50001,
+          "to": 60000,
+          "rate": 0.02,
+          "formula": "2% PV - (60000 - PV) x 1/20"
+        },
+        {
+          "from": 60001,
+          "to": 100000,
+          "rate": 0.02
+        },
+        {
+          "from": 100001,
+          "to": 110000,
+          "rate": 0.03,
+          "formula": "3% PV - (110000 - PV) x 1/10"
+        },
+        {
+          "from": 110001,
+          "to": 150000,
+          "rate": 0.03
+        },
+        {
+          "from": 150001,
+          "to": 160000,
+          "rate": 0.04,
+          "formula": "4% PV - (160000 - PV) x 15/100"
+        },
+        {
+          "from": 160001,
+          "to": 200000,
+          "rate": 0.04
+        },
+        {
+          "from": 200001,
+          "to": 210000,
+          "rate": 0.05,
+          "formula": "5% PV - (210000 - PV) x 20/100"
+        },
+        {
+          "from": 210001,
+          "to": 250000,
+          "rate": 0.05
+        },
+        {
+          "from": 250001,
+          "to": 260000,
+          "rate": 0.06,
+          "formula": "6% PV - (260000 - PV) x 25/100"
+        },
+        {
+          "from": 260001,
+          "to": null,
+          "rate": 0.06
+        }
+      ]
+    },
+    {
+      "id": "paris.withholding_on_sale",
+      "slot": "withholding_on_sale",
+      "title": "Gains tax collected by the notary at completion",
+      "value": "the capital-gains tax and social charges due are paid by the notary out of the sale at completion; no fixed share of the price",
+      "unit": "text",
+      "formula": "amount = gains_tax_nonresident result, paid by the notary when the deed is registered",
+      "applies_to": "Non-resident individual selling a home in France with a taxable gain",
+      "payer": "seller (collected by the notary)",
+      "effective_from": null,
+      "effective_from_basis": "current impots.gouv.fr non-resident page (modified 27/01/2026)",
+      "effective_to": null,
+      "sources": [
+        {
+          "id": "impots_nr_vente_taux",
+          "where": "'Comment devez-vous payer l'impôt ?' and 'Dans quel cas devez-vous désigner un représentant fiscal ?'"
+        }
+      ],
+      "kind": "primary",
+      "checked": "2026-12-17",
+      "quote": "L'impôt dû (impôt sur le revenu et prélèvements sociaux) est versé par le notaire au moment de la vente.",
+      "note": "Tax representative: automatic exemption for sellers in the EU/EEA (Iceland, Norway), for prices up to EUR 150,000 per seller, or when the gain is fully exempt by holding period; otherwise an accredited representative is required."
+    },
+    {
+      "id": "paris.other_owner_taxes",
+      "slot": "other_owner_taxes",
+      "title": "Household-waste collection tax (TEOM) on the owner's property-tax bill, Paris",
+      "value": 0.0621,
+      "unit": "share of the property-tax base (50% of gross cadastral rental value)",
+      "formula": "TEOM = taxe foncière base x 6.21% + State fees (4.4% of the amount in 2023)",
+      "applies_to": "Owners of built property in Paris, billed with the taxe foncière",
+      "payer": "owner (billed with taxe foncière)",
+      "effective_from": null,
+      "effective_from_basis": "paris.fr: 6.21% in 2023, unchanged since 2010",
+      "effective_to": null,
+      "sources": [
+        {
+          "id": "paris_taxes_impots",
+          "where": "Taxe d'enlèvement des ordures ménagères, 'Le taux de l'impôt'"
+        },
+        {
+          "id": "sp_thrs_F42",
+          "where": "intro and 'Qui doit payer'"
+        }
+      ],
+      "kind": "primary",
+      "checked": "2026-12-17",
+      "quote": "À Paris, le taux est de 6,21 % en 2023, inchangé depuis 2010.",
+      "note": "paris.fr: TEOM uses the same base as the taxe foncière and is on the same notice. Paris also levies a street-sweeping tax (taxe de balayage, EUR 9.22 per m2 of swept frontage) on owners of buildings bordering the street, usually a building-level amount (not modelled). Whether TEOM can be recharged to the tenant is not covered here. Taxe d'habitation: on main homes it is abolished since 1 January 2023, and THRS is due by whoever has a furnished second home at their disposal on 1 January; a home let unfurnished to a tenant as main residence is not the owner's second home, so the owner position for THRS is taken as none (inferred, no official page says it for this case). A vacancy tax may apply if the home stands empty (not covered)."
+    },
+    {
+      "id": "paris.foreign_buyer_surcharge",
+      "slot": "foreign_buyer_surcharge",
+      "title": "Extra tax or fee for a foreign or non-resident buyer",
+      "value": 0,
+      "unit": "share of the price",
+      "formula": "none",
+      "applies_to": "a foreign individual who lives abroad buying a home",
+      "payer": "n/a",
+      "effective_from": null,
+      "effective_from_basis": "rate table in force when checked",
+      "effective_to": null,
+      "sources": [
+        {
+          "id": "impots_dmto_2026_06",
+          "where": "table, line 75 Paris"
+        }
+      ],
+      "kind": "primary",
+      "checked": "2026-12-17",
+      "evidence": "absence",
+      "quote": "75 Paris 5,00 % 4,50 %",
+      "note": "The rate table sets rates by département and by kind of purchase, with no rate by nationality or residence; no official page says in words that there is none."
     }
-   ],
-   "kind": "primary",
-   "checked": "2026-12-17",
-   "quote": "75 Paris 5,00 % 4,50 %",
-   "note": "DGFiP table at 1 June 2026: Paris 5.00% (art. 116 LF 2025, not for first-time buyers of a main home) vs 4.50% under CGI art. 1594 D. Communal tax 1.20% and State collection fee 2.37% of the departmental part from the impots.gouv.fr notary-fees page (taux global maximal 6.32% from 1 Apr 2025 to 31 Mar 2028). From 1 April 2028 the rate in force on 31 January 2025 (4.50%) returns unless the law changes. Previous Paris rate: 4.50%. First-time buyers of a main residence stay at 4.50% (not this profile). The 0.1% contribution de sécurité immobilière is in registration_fees."
+  ],
+  "sources": {
+    "impots_dmto_2026_06": {
+      "title": "Droits d'enregistrement et taxe de publicité foncière : taux, abattements de base et réductions de taux applicables au 1er juin 2026",
+      "publisher": "DGFiP (impots.gouv.fr)",
+      "url": "https://www.impots.gouv.fr/sites/default/files/media/1_metier/3_partenaire/notaires/dmto/dmto_2026-06.pdf",
+      "doc_date": "2026-06-01",
+      "language": "fr",
+      "checked": "2026-12-17",
+      "archive": null,
+      "archive_date": null,
+      "check": [
+        "75 Paris 5,00 % 4,50 %",
+        "TAUX APPLICABLES AU 1ER JUIN 2026"
+      ]
+    },
+    "impots_droits_enregistrement": {
+      "title": "Droits d'enregistrement (index of DMTO rate tables)",
+      "publisher": "DGFiP (impots.gouv.fr)",
+      "url": "https://www.impots.gouv.fr/droits-denregistrement",
+      "doc_date": null,
+      "language": "fr",
+      "checked": "2026-12-17",
+      "archive": null,
+      "archive_date": null,
+      "check": [
+        "Taux, abattements et exonérations au 01/06/2026"
+      ]
+    },
+    "paris_delib_dmto_2025": {
+      "title": "Délibération du Conseil de Paris fixant le taux départemental des DMTO à 5 %",
+      "publisher": "Ville de Paris (Conseil de Paris)",
+      "url": "https://a06-v7.apps.paris.fr/a06/jsp/site/plugins/solr/modules/ods/DoDownload.jsp?id_document=178761",
+      "doc_date": "2025-02",
+      "language": "fr",
+      "checked": "2026-12-17",
+      "archive": null,
+      "archive_date": null,
+      "check": [
+        "est fixé à 5 % pour les actes passés et les conventions",
+        "La présente délibération s’applique à compter du 1er avril 2025"
+      ]
+    },
+    "bofip_enr_dmtoi_10_20": {
+      "title": "BOI-ENR-DMTOI-10-20 Mutations de propriété à titre onéreux d'immeubles - régime de droit commun",
+      "publisher": "DGFiP (BOFiP-Impôts)",
+      "url": "https://bofip.impots.gouv.fr/bofip/3311-PGP.html/identifiant%3DBOI-ENR-DMTOI-10-20-20260617",
+      "doc_date": "2026-06-17",
+      "language": "fr",
+      "checked": "2026-12-17",
+      "archive": null,
+      "archive_date": null,
+      "check": [
+        "dans la limite de 5 % pour les actes passés et les conventions conclues entre le 1er avril 2025 et le 31 mars 2028",
+        "l’ensemble des délibérations porte effet jusqu’au 31 mars 2028"
+      ]
+    },
+    "impots_faq_frais_notaire": {
+      "title": "J'achète un bien immobilier. Quels frais dois-je payer chez le notaire ?",
+      "publisher": "DGFiP (impots.gouv.fr)",
+      "url": "https://www.impots.gouv.fr/particulier/questions/jachete-un-bien-immobilier-quaurai-je-payer-comme-frais-au-notaire",
+      "doc_date": "2026-07-17",
+      "language": "fr",
+      "checked": "2026-12-17",
+      "archive": null,
+      "archive_date": null,
+      "check": [
+        "Commune | 1,20 %",
+        "Taux : 0,1 % (mais jamais moins de 15 €)."
+      ]
+    },
+    "bofip_enr_dg_50_10_20": {
+      "title": "BOI-ENR-DG-50-10-20 Paiement des droits - Redevable de l'impôt",
+      "publisher": "DGFiP (BOFiP-Impôts)",
+      "url": "https://bofip.impots.gouv.fr/bofip/2375-PGP.html/identifiant%3DBOI-ENR-DG-50-10-20-20140227",
+      "doc_date": "2014-02-27",
+      "language": "fr",
+      "checked": "2026-12-17",
+      "archive": null,
+      "archive_date": null,
+      "check": [
+        "par le nouveau possesseur (acquéreur, locataire) en cas de mutation constatée par un acte"
+      ]
+    },
+    "sp_frais_notaire_F17701": {
+      "title": "Frais de notaire : de quoi s'agit-il ?",
+      "publisher": "Service-Public.fr (DILA, Premier ministre)",
+      "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F17701",
+      "doc_date": "2026-08-05",
+      "language": "fr",
+      "checked": "2026-12-17",
+      "archive": null,
+      "archive_date": null,
+      "check": [
+        "Taux applicable depuis le 1er janvier 2021",
+        "Le taux de TVA sur les émoluments est de 20 %."
+      ]
+    },
+    "paris_taxes_impots": {
+      "title": "Taxes et impôts (Ville de Paris)",
+      "publisher": "Ville de Paris (paris.fr)",
+      "url": "https://www.paris.fr/pages/taxes-et-impots-2318",
+      "doc_date": "2026-02-25",
+      "language": "fr",
+      "checked": "2026-12-17",
+      "archive": null,
+      "archive_date": null,
+      "check": [
+        "Le Conseil de Paris a voté pour 2023 un taux de TFPB de 20,5 %",
+        "une déduction de 50 % est appliquée au montant de la valeur locative brute",
+        "À Paris, le taux est de 6,21 % en 2023, inchangé depuis 2010.",
+        "La TEOM est calculée sur la même base que la taxe foncière"
+      ]
+    },
+    "sp_taxe_fonciere_F59": {
+      "title": "Taxe foncière sur les propriétés bâties",
+      "publisher": "Service-Public.fr (DILA, Premier ministre)",
+      "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F59",
+      "doc_date": "2026-09-25",
+      "language": "fr",
+      "checked": "2026-12-17",
+      "archive": null,
+      "archive_date": null,
+      "check": [
+        "si vous êtes propriétaire ou usufruitier d'un bien immobilier bâti"
+      ]
+    },
+    "sp_thrs_F42": {
+      "title": "Taxe d'habitation sur les résidences secondaires (THRS)",
+      "publisher": "Service-Public.fr (DILA, Premier ministre)",
+      "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F42",
+      "doc_date": "2026-08-24",
+      "language": "fr",
+      "checked": "2026-12-17",
+      "archive": null,
+      "archive_date": null,
+      "check": [
+        "la taxe d'habitation sur les résidences principales est supprimée depuis le 1er janvier 2023"
+      ]
+    },
+    "impots_nr_modalites_calcul": {
+      "title": "Je suis non-résident : modalités de calcul",
+      "publisher": "DGFiP (impots.gouv.fr)",
+      "url": "https://www.impots.gouv.fr/international-particulier/modalites-de-calcul",
+      "doc_date": "2026-02-26",
+      "language": "fr",
+      "checked": "2026-12-17",
+      "archive": null,
+      "archive_date": null,
+      "check": [
+        "au-delà du seuil de 29 579 € (seuil pour les revenus perçus en 2025)"
+      ]
+    },
+    "impots_nr_revenus_immobiliers": {
+      "title": "Je suis non-résident. Je perçois des revenus immobiliers. S'agit-il de revenus fonciers ou de revenus commerciaux ?",
+      "publisher": "DGFiP (impots.gouv.fr)",
+      "url": "https://www.impots.gouv.fr/international-particulier/questions/je-suis-non-resident-je-percois-des-revenus-immobiliers-sagit-i",
+      "doc_date": "2026-02-26",
+      "language": "fr",
+      "checked": "2026-12-17",
+      "archive": null,
+      "archive_date": null,
+      "check": [
+        "Ils sont également soumis aux prélèvements sociaux au taux de 17,2%.",
+        "ces revenus demeurent soumis à un prélèvement de solidarité de 7,5 %"
+      ]
+    },
+    "impots_nr_location_nue": {
+      "title": "Je suis non-résident et je donne en location un bien non meublé. Comment sont imposés mes revenus fonciers ?",
+      "publisher": "DGFiP (impots.gouv.fr)",
+      "url": "https://www.impots.gouv.fr/international-particulier/questions/je-loue-un-bien-non-meuble-puis-je-beneficier-du-regime-micro",
+      "doc_date": "2026-04-01",
+      "language": "fr",
+      "checked": "2026-12-17",
+      "archive": null,
+      "archive_date": null,
+      "check": [
+        "Un abattement de 30 % (évaluation forfaitaire de vos charges)",
+        "n’excède pas 15 000 € (charges non comprises)"
+      ]
+    },
+    "sp_prelevements_sociaux_F2329": {
+      "title": "Prélèvements sociaux (CSG, CRDS...) sur les revenus du patrimoine et de placement",
+      "publisher": "Service-Public.fr (DILA, Premier ministre)",
+      "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2329",
+      "doc_date": "2026-06-30",
+      "language": "fr",
+      "checked": "2026-12-17",
+      "archive": null,
+      "archive_date": null,
+      "check": [
+        "Revenus fonciers (locatif vide)",
+        "Plus-values immobilières et sur biens meubles des particuliers"
+      ]
+    },
+    "impots_nr_vente_taux": {
+      "title": "Je vends un bien immobilier. Comment et à quel taux suis-je imposé ?",
+      "publisher": "DGFiP (impots.gouv.fr)",
+      "url": "https://www.impots.gouv.fr/international-particulier/questions/je-vends-un-bien-immobilier-comment-et-quel-taux-suis-je-impose",
+      "doc_date": "2026-01-27",
+      "language": "fr",
+      "checked": "2026-12-17",
+      "archive": null,
+      "archive_date": null,
+      "check": [
+        "La plus-value fera l'objet d'un prélèvement au taux de 19 %",
+        "6 % pour chaque année de détention au-delà de la cinquième et jusqu'à la vingt-et-unième",
+        "est versé par le notaire au moment de la vente",
+        "pour les cessions dont le prix est inférieur ou égal à 150 000 €"
+      ]
+    },
+    "impots_plus_values_imposees": {
+      "title": "Plus-values imposées",
+      "publisher": "DGFiP (impots.gouv.fr)",
+      "url": "https://www.impots.gouv.fr/particulier/plus-values-imposees",
+      "doc_date": "2022-09-28",
+      "language": "fr",
+      "checked": "2026-12-17",
+      "archive": null,
+      "archive_date": null,
+      "check": [
+        "vous pouvez déduire un montant forfaitaire de 7,5 % du prix d'achat",
+        "vous pouvez déduire un montant forfaitaire de 15 % du prix d'achat"
+      ]
+    },
+    "impots_taxes_annexes": {
+      "title": "Taxes annexes (taxe sur les plus-values immobilières élevées)",
+      "publisher": "DGFiP (impots.gouv.fr)",
+      "url": "https://www.impots.gouv.fr/particulier/taxes-annexes",
+      "doc_date": "2022-09-28",
+      "language": "fr",
+      "checked": "2026-12-17",
+      "archive": null,
+      "archive_date": null,
+      "check": [
+        "est d’un montant supérieur à 50 000 €",
+        "Supérieur à 260 000 € | 6 % PV"
+      ]
+    }
   },
-  {
-   "id": "paris.registration_fees",
-   "slot": "registration_fees",
-   "title": "Notary emoluments (regulated scale) and land-registry contribution",
-   "value": {
-    "notary_emoluments_bands": [
-     {
-      "from": 0,
-      "to": 6500,
-      "rate": 0.0387
-     },
-     {
-      "from": 6500,
-      "to": 17000,
-      "rate": 0.01596
-     },
-     {
-      "from": 17000,
-      "to": 60000,
-      "rate": 0.01064
-     },
-     {
-      "from": 60000,
-      "to": null,
-      "rate": 0.00799
-     }
-    ],
-    "vat_on_emoluments": 0.2,
-    "contribution_securite_immobiliere": 0.001,
-    "contribution_securite_immobiliere_min_eur": 15
-   },
-   "unit": "share of the price (EUR bands)",
-   "formula": "emoluments = marginal bands on the price, plus 20% VAT on emoluments; plus contribution de sécurité immobilière 0.1% of the price (at least EUR 15); plus disbursements (débours) at cost",
-   "applies_to": "Notarial deed of sale of a home in metropolitan France",
-   "payer": "buyer (in practice the notary invoices the buyer; the page describes fees paid by the person using the notary)",
-   "effective_from": "2021-01-01",
-   "effective_from_basis": "service-public.fr: scale 'applicable depuis le 1er janvier 2021'; tariffs in Code de commerce A444-53 to A444-58 listed as applicable until 29 February 2028",
-   "effective_to": null,
-   "sources": [
+  "gaps": [
     {
-     "id": "sp_frais_notaire_F17701",
-     "where": "Métropole, 'Barème des émoluments'"
+      "slot": "foreign_ownership_rule",
+      "why": "No official French page found stating whether a foreign individual may buy a home; the notaries' page on purchases by non-residents refused automated access (403) and Légifrance refused (403).",
+      "tried": [
+        "https://www.notaires.fr/fr/immobilier-fiscalite/achat-et-vente-cas-particuliers/l%E2%80%99achat-en-france-par-un-non-resident",
+        "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006312034",
+        "https://www.impots.gouv.fr/international-particulier/jai-des-biens-immobiliers-en-france"
+      ]
     },
     {
-     "id": "impots_faq_frais_notaire",
-     "where": "'La contribution de sécurité immobilière'"
+      "slot": "withholding_on_rent",
+      "why": "No official page says a tenant or agent must or need not withhold tax from rent paid to a non-resident landlord. impots.gouv.fr describes the landlord declaring rent and paying advance instalments (acomptes) from September after filing, which suggests no tenant withholding, but does not say so.",
+      "tried": [
+        "https://www.impots.gouv.fr/international-particulier/questions/je-suis-non-resident-je-percois-des-revenus-immobiliers-sagit-i",
+        "https://www.impots.gouv.fr/international-particulier/questions/je-loue-un-bien-non-meuble-puis-je-beneficier-du-regime-micro"
+      ]
+    },
+    {
+      "slot": "owner_running_charges",
+      "why": "Co-ownership (copropriété) charges are set by each building's budget; no official figure or rule giving an amount was found.",
+      "tried": [
+        "https://www.service-public.gouv.fr/particuliers/vosdroits/F2186"
+      ]
     }
-   ],
-   "kind": "primary",
-   "checked": "2026-12-17",
-   "quote": "De 0 € à 6 500 € | 3,870 % |",
-   "note": "Example on the page: EUR 200,000 purchase gives EUR 1,995.25 excluding VAT. The notary may grant a discount on emoluments for amounts above EUR 150,000 under conditions. Disbursements (cadastre, urbanism documents) have no single official scale and are left out. 'Honoraires' for non-regulated services are free.",
-   "bands": [
-    {
-     "from": 0,
-     "to": 6500,
-     "rate": 0.0387
+  ],
+  "model": {
+    "options": {
+      "paris_rental_value_share": {
+        "default": null,
+        "about": "the official cadastral rental value as a share of the market rent; the property tax base is half of it. Not known from the price, so the tax is left out until you set it"
+      }
     },
-    {
-     "from": 6500,
-     "to": 17000,
-     "rate": 0.01596
-    },
-    {
-     "from": 17000,
-     "to": 60000,
-     "rate": 0.01064
-    },
-    {
-     "from": 60000,
-     "to": null,
-     "rate": 0.00799
-    }
-   ]
-  },
-  {
-   "id": "paris.annual_property_tax",
-   "slot": "annual_property_tax",
-   "title": "Taxe foncière sur les propriétés bâties (Paris)",
-   "value": 0.205,
-   "unit": "share of the cadastral base (50% of the gross cadastral rental value)",
-   "formula": "tax = (gross valeur locative cadastrale x 50%) x 0.205 (city rate) + additional rates set by other bodies (TASARIF 0.193%, EPFIF 0.211%, SGP 0.176%, GEMAPI 0.072% in 2023) + State management fees (1% of the city part, 4.4%/5.4% of other parts)",
-   "applies_to": "Owner of a built property in Paris at 1 January of the tax year, whether or not the home is let",
-   "payer": "owner (propriétaire or usufruitier at 1 January)",
-   "effective_from": "2023-01-01",
-   "effective_from_basis": "paris.fr: rate voted for 2023 at 20.5%; page updated 25/02/2026 still shows it; no newer rate deliberation found",
-   "effective_to": null,
-   "sources": [
-    {
-     "id": "paris_taxes_impots",
-     "where": "Taxe foncière: 'Le taux de l'impôt' and base"
-    },
-    {
-     "id": "sp_taxe_fonciere_F59",
-     "where": "'Qui doit payer'"
-    }
-   ],
-   "kind": "primary",
-   "checked": "2026-12-17",
-   "quote": "Le Conseil de Paris a voté pour 2023 un taux de TFPB de 20,5 %",
-   "note": "Base: paris.fr states a 50% deduction from the gross rental value for owner costs. The cadastral value is set by the tax administration and is not the market rent; a calculator needs it as an input or an estimate. Rate 20.5% is the city part voted for 2023; the 2026 deliberation was not found on an official page, so 2026 is assumed unchanged and should be rechecked. Additional-rate figures are 2023 values from the same page."
-  },
-  {
-   "id": "paris.rent_tax_nonresident",
-   "slot": "rent_tax_nonresident",
-   "title": "Income tax and social charges on rent from an unfurnished let, non-resident individual",
-   "value": {
-    "income_tax_minimum_rate_bands": [
-     {
-      "from": 0,
-      "to": 29579,
-      "rate": 0.2
-     },
-     {
-      "from": 29579,
-      "to": null,
-      "rate": 0.3
-     }
-    ],
-    "social_charges": 0.172,
-    "social_charges_if_insured_in_eea_or_switzerland": 0.075
-   },
-   "unit": "share of net French-source taxable income",
-   "formula": "taxable rent = gross rent x 70% (micro-foncier, gross rent of the household <= EUR 15,000) or gross rent minus actual charges (régime réel); income tax = progressive scale with a minimum rate of 20% up to EUR 29,579 and 30% above (for 2025 income), or the lower average rate on worldwide income if claimed; plus social charges 17.2% on the same net rent (7.5% solidarity levy only if insured in an EEA country, Switzerland or the UK)",
-   "applies_to": "Non-resident individual letting an unfurnished home in France (revenus fonciers), subject to the tax treaty with the country of residence",
-   "payer": "landlord (declared on French return 2042/2044)",
-   "effective_from": null,
-   "effective_from_basis": "Minimum-rate threshold EUR 29,579 is the one stated for income received in 2025",
-   "effective_to": null,
-   "sources": [
-    {
-     "id": "impots_nr_modalites_calcul",
-     "where": "main text"
-    },
-    {
-     "id": "impots_nr_location_nue",
-     "where": "micro foncier / régime réel"
-    },
-    {
-     "id": "impots_nr_revenus_immobiliers",
-     "where": "'Vous donnez en location des locaux nus' and 'Prélèvements sociaux'"
-    },
-    {
-     "id": "sp_prelevements_sociaux_F2329",
-     "where": "non-resident table, Revenus fonciers"
-    }
-   ],
-   "kind": "primary",
-   "checked": "2026-12-17",
-   "quote": "au-delà du seuil de 29 579 € (seuil pour les revenus perçus en 2025)",
-   "note": "Calculator simplification: apply 20% to net rent up to EUR 29,579 and 30% above, plus 17.2% social charges; ignore the average-rate option and the progressive scale. Furnished lets are taxed differently (BIC, social charges 18.6% from 2025 income) and are not this profile. Threshold for 2026 income not yet stated on the page.",
-   "bands": [
-    {
-     "from": 0,
-     "to": 29579,
-     "rate": 0.2
-    },
-    {
-     "from": 29579,
-     "to": null,
-     "rate": 0.3
-    }
-   ]
-  },
-  {
-   "id": "paris.sale_tax_seller",
-   "slot": "sale_tax_seller",
-   "title": "Transfer duty charged to the seller",
-   "value": 0,
-   "unit": "share of the price",
-   "formula": "none: registration duties on a sale are borne by the buyer unless the deed provides otherwise",
-   "applies_to": "Sale of a home by deed",
-   "payer": "buyer by default (CGI art. 1712)",
-   "effective_from": null,
-   "effective_from_basis": "long-standing rule (CGI art. 1712) restated in BOFiP",
-   "effective_to": null,
-   "sources": [
-    {
-     "id": "bofip_enr_dg_50_10_20",
-     "where": "II-A Débiteurs définitifs de l'impôt"
-    }
-   ],
-   "kind": "primary",
-   "checked": "2026-12-17",
-   "quote": "par le nouveau possesseur (acquéreur, locataire) en cas de mutation constatée par un acte",
-   "note": "The seller's taxes on sale are the capital-gains tax and social charges (see gains_tax_nonresident). Seller-side costs such as mandatory diagnostics or agent fees are not official fees and are left out."
-  },
-  {
-   "id": "paris.gains_tax_nonresident",
-   "slot": "gains_tax_nonresident",
-   "title": "Capital-gains tax on sale of a home by a non-resident individual",
-   "value": {
-    "income_tax": 0.19,
-    "social_charges": 0.172,
-    "social_charges_if_insured_in_eea_or_switzerland": 0.075,
-    "holding_relief_after_5_years": 0,
-    "high_gain_surtax_rates": [
-     0.02,
-     0.03,
-     0.04,
-     0.05,
-     0.06
+    "terms": [
+      {
+        "id": "buy.dmto",
+        "label": "Transfer duties (département 5% + commune 1.2% + state fee), 6.3185%",
+        "record": "paris.transfer_tax",
+        "stage": "buy",
+        "calc": {
+          "type": "rate",
+          "rate": 0.063185
+        }
+      },
+      {
+        "id": "buy.notary",
+        "label": "Notary's regulated fee, with 20% VAT",
+        "record": "paris.registration_fees",
+        "stage": "buy",
+        "group": "fee",
+        "calc": {
+          "type": "progressive",
+          "bands": [
+            [
+              6500,
+              0.04644
+            ],
+            [
+              17000,
+              0.019152
+            ],
+            [
+              60000,
+              0.012768
+            ],
+            [
+              null,
+              0.009588
+            ]
+          ]
+        },
+        "assumption": "Paris: notary's disbursements and any discount on the regulated fee are left out."
+      },
+      {
+        "id": "buy.csi",
+        "label": "Land registry contribution (0.1%)",
+        "record": "paris.registration_fees",
+        "stage": "buy",
+        "group": "fee",
+        "calc": {
+          "type": "rate",
+          "rate": 0.001
+        }
+      },
+      {
+        "id": "year.taxe_fonciere",
+        "label": "Taxe foncière, city part 20.5% of half the cadastral rental value",
+        "record": "paris.annual_property_tax",
+        "stage": "year",
+        "base": "rent",
+        "base_share": {
+          "option": "paris_rental_value_share"
+        },
+        "deductible": true,
+        "calc": {
+          "type": "rate",
+          "rate": 0.1025
+        },
+        "assumption": "Paris: taxe foncière = 20.5% of half the cadastral rental value; smaller rates of other bodies and state fees are left out."
+      },
+      {
+        "id": "year.income_tax",
+        "label": "Income tax on net rent at the non-resident minimum rates (20%, 30% above EUR 29,579)",
+        "record": "paris.rent_tax_nonresident",
+        "stage": "year",
+        "base": "net_rent",
+        "calc": {
+          "type": "progressive",
+          "bands": [
+            [
+              29579,
+              0.2
+            ],
+            [
+              null,
+              0.3
+            ]
+          ]
+        },
+        "assumption": "Paris: actual expenses regime; net rent = rent less property tax (and building charges if included); the lower average-rate option is not used."
+      },
+      {
+        "id": "year.social",
+        "label": "Social charges on net rent (17.2%)",
+        "record": "paris.rent_tax_nonresident",
+        "stage": "year",
+        "base": "net_rent",
+        "calc": {
+          "type": "rate",
+          "rate": 0.172
+        },
+        "assumption": "France: social charges at 17.2%; a person insured in the EEA, Switzerland or the UK pays 7.5% instead."
+      },
+      {
+        "id": "gain.ir",
+        "label": "Tax on the gain (19%, no relief before year 6)",
+        "record": "paris.gains_tax_nonresident",
+        "stage": "gain",
+        "calc": {
+          "type": "rate",
+          "rate": 0.19
+        }
+      },
+      {
+        "id": "gain.social",
+        "label": "Social charges on the gain (17.2%)",
+        "record": "paris.gains_tax_nonresident",
+        "stage": "gain",
+        "calc": {
+          "type": "rate",
+          "rate": 0.172
+        }
+      },
+      {
+        "id": "gain.surtax",
+        "label": "Surtax on gains above EUR 50,000 (2% to 6%)",
+        "record": "paris.gains_tax_nonresident",
+        "stage": "gain",
+        "calc": {
+          "type": "slab",
+          "bands": [
+            [
+              50000,
+              0,
+              0
+            ],
+            [
+              60000,
+              0.07,
+              3000
+            ],
+            [
+              100000,
+              0.02,
+              0
+            ],
+            [
+              110000,
+              0.13,
+              11000
+            ],
+            [
+              150000,
+              0.03,
+              0
+            ],
+            [
+              160000,
+              0.19,
+              24000
+            ],
+            [
+              200000,
+              0.04,
+              0
+            ],
+            [
+              210000,
+              0.25,
+              42000
+            ],
+            [
+              250000,
+              0.05,
+              0
+            ],
+            [
+              260000,
+              0.31,
+              65000
+            ],
+            [
+              null,
+              0.06,
+              0
+            ]
+          ]
+        }
+      }
     ]
-   },
-   "unit": "share of the taxable gain",
-   "formula": "gain = sale price - (purchase price + purchase costs, actual or flat 7.5% of purchase price + works, actual or flat 15% of purchase price if held more than 5 years); income-tax relief 6% per year of holding beyond the 5th up to the 21st, 4% for the 22nd; social-charge relief 1.65% per year beyond the 5th to the 21st, 1.60% for the 22nd, 9% per year after; for a 5-year hold both reliefs are 0; tax = gain x 19% + gain x 17.2%; plus surtax on taxable gain above EUR 50,000 (2% to 6% by band with smoothing)",
-   "applies_to": "Non-resident individual selling a home in France held five years, not a former French main residence",
-   "payer": "seller (paid through the notary at completion)",
-   "effective_from": null,
-   "effective_from_basis": "current impots.gouv.fr non-resident page (modified 27/01/2026)",
-   "effective_to": null,
-   "sources": [
-    {
-     "id": "impots_nr_vente_taux",
-     "where": "'Comment est calculé votre impôt ?', 'Quel est votre taux', 'prélèvements sociaux'"
-    },
-    {
-     "id": "impots_plus_values_imposees",
-     "where": "Prix d'acquisition: frais and travaux"
-    },
-    {
-     "id": "impots_taxes_annexes",
-     "where": "Taxe sur les plus-values immobilières élevées"
-    },
-    {
-     "id": "sp_prelevements_sociaux_F2329",
-     "where": "non-resident table, Plus-values immobilières"
-    }
-   ],
-   "kind": "primary",
-   "checked": "2026-12-17",
-   "quote": "La plus-value fera l'objet d'un prélèvement au taux de 19 %",
-   "note": "Holding relief starts only for years beyond the fifth ('au-delà de la cinquième'), so a five-year hold gets none. Bands in 'bands' are the high-gain surtax (taxe sur les plus-values immobilières élevées), applied to the whole taxable gain; PV = taxable gain. Social charges 17.2% apply to residents of non-EU/EEA/Swiss states; 7.5% only for those insured in an EEA state or Switzerland (UK residents keep the exemption). Exemptions for a former French residence of EU/EEA nationals are left out. A non-EEA seller with a price above EUR 150,000 must appoint an accredited tax representative (the notary cannot act).",
-   "bands": [
-    {
-     "from": 50001,
-     "to": 60000,
-     "rate": 0.02,
-     "formula": "2% PV - (60000 - PV) x 1/20"
-    },
-    {
-     "from": 60001,
-     "to": 100000,
-     "rate": 0.02
-    },
-    {
-     "from": 100001,
-     "to": 110000,
-     "rate": 0.03,
-     "formula": "3% PV - (110000 - PV) x 1/10"
-    },
-    {
-     "from": 110001,
-     "to": 150000,
-     "rate": 0.03
-    },
-    {
-     "from": 150001,
-     "to": 160000,
-     "rate": 0.04,
-     "formula": "4% PV - (160000 - PV) x 15/100"
-    },
-    {
-     "from": 160001,
-     "to": 200000,
-     "rate": 0.04
-    },
-    {
-     "from": 200001,
-     "to": 210000,
-     "rate": 0.05,
-     "formula": "5% PV - (210000 - PV) x 20/100"
-    },
-    {
-     "from": 210001,
-     "to": 250000,
-     "rate": 0.05
-    },
-    {
-     "from": 250001,
-     "to": 260000,
-     "rate": 0.06,
-     "formula": "6% PV - (260000 - PV) x 25/100"
-    },
-    {
-     "from": 260001,
-     "to": null,
-     "rate": 0.06
-    }
-   ]
   },
-  {
-   "id": "paris.withholding_on_sale",
-   "slot": "withholding_on_sale",
-   "title": "Gains tax collected by the notary at completion",
-   "value": "the capital-gains tax and social charges due are paid by the notary out of the sale at completion; no fixed share of the price",
-   "unit": "text",
-   "formula": "amount = gains_tax_nonresident result, paid by the notary when the deed is registered",
-   "applies_to": "Non-resident individual selling a home in France with a taxable gain",
-   "payer": "seller (collected by the notary)",
-   "effective_from": null,
-   "effective_from_basis": "current impots.gouv.fr non-resident page (modified 27/01/2026)",
-   "effective_to": null,
-   "sources": [
-    {
-     "id": "impots_nr_vente_taux",
-     "where": "'Comment devez-vous payer l'impôt ?' and 'Dans quel cas devez-vous désigner un représentant fiscal ?'"
-    }
-   ],
-   "kind": "primary",
-   "checked": "2026-12-17",
-   "quote": "L'impôt dû (impôt sur le revenu et prélèvements sociaux) est versé par le notaire au moment de la vente.",
-   "note": "Tax representative: automatic exemption for sellers in the EU/EEA (Iceland, Norway), for prices up to EUR 150,000 per seller, or when the gain is fully exempt by holding period; otherwise an accredited representative is required."
-  },
-  {
-   "id": "paris.other_owner_taxes",
-   "slot": "other_owner_taxes",
-   "title": "Household-waste collection tax (TEOM) on the owner's property-tax bill, Paris",
-   "value": 0.0621,
-   "unit": "share of the property-tax base (50% of gross cadastral rental value)",
-   "formula": "TEOM = taxe foncière base x 6.21% + State fees (4.4% of the amount in 2023)",
-   "applies_to": "Owners of built property in Paris, billed with the taxe foncière",
-   "payer": "owner (billed with taxe foncière)",
-   "effective_from": null,
-   "effective_from_basis": "paris.fr: 6.21% in 2023, unchanged since 2010",
-   "effective_to": null,
-   "sources": [
-    {
-     "id": "paris_taxes_impots",
-     "where": "Taxe d'enlèvement des ordures ménagères, 'Le taux de l'impôt'"
-    },
-    {
-     "id": "sp_thrs_F42",
-     "where": "intro and 'Qui doit payer'"
-    }
-   ],
-   "kind": "primary",
-   "checked": "2026-12-17",
-   "quote": "À Paris, le taux est de 6,21 % en 2023, inchangé depuis 2010.",
-   "note": "paris.fr: TEOM uses the same base as the taxe foncière and is on the same notice. Paris also levies a street-sweeping tax (taxe de balayage, EUR 9.22 per m2 of swept frontage) on owners of buildings bordering the street, usually a building-level amount (not modelled). Whether TEOM can be recharged to the tenant is not covered here. Taxe d'habitation: on main homes it is abolished since 1 January 2023, and THRS is due by whoever has a furnished second home at their disposal on 1 January; a home let unfurnished to a tenant as main residence is not the owner's second home, so the owner position for THRS is taken as none (inferred, no official page says it for this case). A vacancy tax may apply if the home stands empty (not covered)."
-  },
-  {
-   "id": "paris.foreign_buyer_surcharge",
-   "slot": "foreign_buyer_surcharge",
-   "title": "Extra tax or fee for a foreign or non-resident buyer",
-   "value": 0,
-   "unit": "share of the price",
-   "formula": "none",
-   "applies_to": "a foreign individual who lives abroad buying a home",
-   "payer": "n/a",
-   "effective_from": null,
-   "effective_from_basis": "rate table in force when checked",
-   "effective_to": null,
-   "sources": [
-    {
-     "id": "impots_dmto_2026_06",
-     "where": "table, line 75 Paris"
-    }
-   ],
-   "kind": "primary",
-   "checked": "2026-12-17",
-   "evidence": "absence",
-   "quote": "75 Paris 5,00 % 4,50 %",
-   "note": "The rate table sets rates by département and by kind of purchase, with no rate by nationality or residence; no official page says in words that there is none."
-  }
- ],
- "sources": {
-  "impots_dmto_2026_06": {
-   "title": "Droits d'enregistrement et taxe de publicité foncière : taux, abattements de base et réductions de taux applicables au 1er juin 2026",
-   "publisher": "DGFiP (impots.gouv.fr)",
-   "url": "https://www.impots.gouv.fr/sites/default/files/media/1_metier/3_partenaire/notaires/dmto/dmto_2026-06.pdf",
-   "doc_date": "2026-06-01",
-   "language": "fr",
-   "checked": "2026-12-17",
-   "archive": null,
-   "archive_date": null,
-   "check": [
-    "75 Paris 5,00 % 4,50 %",
-    "TAUX APPLICABLES AU 1ER JUIN 2026"
-   ]
-  },
-  "impots_droits_enregistrement": {
-   "title": "Droits d'enregistrement (index of DMTO rate tables)",
-   "publisher": "DGFiP (impots.gouv.fr)",
-   "url": "https://www.impots.gouv.fr/droits-denregistrement",
-   "doc_date": null,
-   "language": "fr",
-   "checked": "2026-12-17",
-   "archive": null,
-   "archive_date": null,
-   "check": [
-    "Taux, abattements et exonérations au 01/06/2026"
-   ]
-  },
-  "paris_delib_dmto_2025": {
-   "title": "Délibération du Conseil de Paris fixant le taux départemental des DMTO à 5 %",
-   "publisher": "Ville de Paris (Conseil de Paris)",
-   "url": "https://a06-v7.apps.paris.fr/a06/jsp/site/plugins/solr/modules/ods/DoDownload.jsp?id_document=178761",
-   "doc_date": "2025-02",
-   "language": "fr",
-   "checked": "2026-12-17",
-   "archive": null,
-   "archive_date": null,
-   "check": [
-    "est fixé à 5 % pour les actes passés et les conventions",
-    "La présente délibération s’applique à compter du 1er avril 2025"
-   ]
-  },
-  "bofip_enr_dmtoi_10_20": {
-   "title": "BOI-ENR-DMTOI-10-20 Mutations de propriété à titre onéreux d'immeubles - régime de droit commun",
-   "publisher": "DGFiP (BOFiP-Impôts)",
-   "url": "https://bofip.impots.gouv.fr/bofip/3311-PGP.html/identifiant%3DBOI-ENR-DMTOI-10-20-20260617",
-   "doc_date": "2026-06-17",
-   "language": "fr",
-   "checked": "2026-12-17",
-   "archive": null,
-   "archive_date": null,
-   "check": [
-    "dans la limite de 5 % pour les actes passés et les conventions conclues entre le 1er avril 2025 et le 31 mars 2028",
-    "l’ensemble des délibérations porte effet jusqu’au 31 mars 2028"
-   ]
-  },
-  "impots_faq_frais_notaire": {
-   "title": "J'achète un bien immobilier. Quels frais dois-je payer chez le notaire ?",
-   "publisher": "DGFiP (impots.gouv.fr)",
-   "url": "https://www.impots.gouv.fr/particulier/questions/jachete-un-bien-immobilier-quaurai-je-payer-comme-frais-au-notaire",
-   "doc_date": "2026-07-17",
-   "language": "fr",
-   "checked": "2026-12-17",
-   "archive": null,
-   "archive_date": null,
-   "check": [
-    "Commune | 1,20 %",
-    "Taux : 0,1 % (mais jamais moins de 15 €)."
-   ]
-  },
-  "bofip_enr_dg_50_10_20": {
-   "title": "BOI-ENR-DG-50-10-20 Paiement des droits - Redevable de l'impôt",
-   "publisher": "DGFiP (BOFiP-Impôts)",
-   "url": "https://bofip.impots.gouv.fr/bofip/2375-PGP.html/identifiant%3DBOI-ENR-DG-50-10-20-20140227",
-   "doc_date": "2014-02-27",
-   "language": "fr",
-   "checked": "2026-12-17",
-   "archive": null,
-   "archive_date": null,
-   "check": [
-    "par le nouveau possesseur (acquéreur, locataire) en cas de mutation constatée par un acte"
-   ]
-  },
-  "sp_frais_notaire_F17701": {
-   "title": "Frais de notaire : de quoi s'agit-il ?",
-   "publisher": "Service-Public.fr (DILA, Premier ministre)",
-   "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F17701",
-   "doc_date": "2026-08-05",
-   "language": "fr",
-   "checked": "2026-12-17",
-   "archive": null,
-   "archive_date": null,
-   "check": [
-    "Taux applicable depuis le 1er janvier 2021",
-    "Le taux de TVA sur les émoluments est de 20 %."
-   ]
-  },
-  "paris_taxes_impots": {
-   "title": "Taxes et impôts (Ville de Paris)",
-   "publisher": "Ville de Paris (paris.fr)",
-   "url": "https://www.paris.fr/pages/taxes-et-impots-2318",
-   "doc_date": "2026-02-25",
-   "language": "fr",
-   "checked": "2026-12-17",
-   "archive": null,
-   "archive_date": null,
-   "check": [
-    "Le Conseil de Paris a voté pour 2023 un taux de TFPB de 20,5 %",
-    "une déduction de 50 % est appliquée au montant de la valeur locative brute",
-    "À Paris, le taux est de 6,21 % en 2023, inchangé depuis 2010.",
-    "La TEOM est calculée sur la même base que la taxe foncière"
-   ]
-  },
-  "sp_taxe_fonciere_F59": {
-   "title": "Taxe foncière sur les propriétés bâties",
-   "publisher": "Service-Public.fr (DILA, Premier ministre)",
-   "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F59",
-   "doc_date": "2026-09-25",
-   "language": "fr",
-   "checked": "2026-12-17",
-   "archive": null,
-   "archive_date": null,
-   "check": [
-    "si vous êtes propriétaire ou usufruitier d'un bien immobilier bâti"
-   ]
-  },
-  "sp_thrs_F42": {
-   "title": "Taxe d'habitation sur les résidences secondaires (THRS)",
-   "publisher": "Service-Public.fr (DILA, Premier ministre)",
-   "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F42",
-   "doc_date": "2026-08-24",
-   "language": "fr",
-   "checked": "2026-12-17",
-   "archive": null,
-   "archive_date": null,
-   "check": [
-    "la taxe d'habitation sur les résidences principales est supprimée depuis le 1er janvier 2023"
-   ]
-  },
-  "impots_nr_modalites_calcul": {
-   "title": "Je suis non-résident : modalités de calcul",
-   "publisher": "DGFiP (impots.gouv.fr)",
-   "url": "https://www.impots.gouv.fr/international-particulier/modalites-de-calcul",
-   "doc_date": "2026-02-26",
-   "language": "fr",
-   "checked": "2026-12-17",
-   "archive": null,
-   "archive_date": null,
-   "check": [
-    "au-delà du seuil de 29 579 € (seuil pour les revenus perçus en 2025)"
-   ]
-  },
-  "impots_nr_revenus_immobiliers": {
-   "title": "Je suis non-résident. Je perçois des revenus immobiliers. S'agit-il de revenus fonciers ou de revenus commerciaux ?",
-   "publisher": "DGFiP (impots.gouv.fr)",
-   "url": "https://www.impots.gouv.fr/international-particulier/questions/je-suis-non-resident-je-percois-des-revenus-immobiliers-sagit-i",
-   "doc_date": "2026-02-26",
-   "language": "fr",
-   "checked": "2026-12-17",
-   "archive": null,
-   "archive_date": null,
-   "check": [
-    "Ils sont également soumis aux prélèvements sociaux au taux de 17,2%.",
-    "ces revenus demeurent soumis à un prélèvement de solidarité de 7,5 %"
-   ]
-  },
-  "impots_nr_location_nue": {
-   "title": "Je suis non-résident et je donne en location un bien non meublé. Comment sont imposés mes revenus fonciers ?",
-   "publisher": "DGFiP (impots.gouv.fr)",
-   "url": "https://www.impots.gouv.fr/international-particulier/questions/je-loue-un-bien-non-meuble-puis-je-beneficier-du-regime-micro",
-   "doc_date": "2026-04-01",
-   "language": "fr",
-   "checked": "2026-12-17",
-   "archive": null,
-   "archive_date": null,
-   "check": [
-    "Un abattement de 30 % (évaluation forfaitaire de vos charges)",
-    "n’excède pas 15 000 € (charges non comprises)"
-   ]
-  },
-  "sp_prelevements_sociaux_F2329": {
-   "title": "Prélèvements sociaux (CSG, CRDS...) sur les revenus du patrimoine et de placement",
-   "publisher": "Service-Public.fr (DILA, Premier ministre)",
-   "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2329",
-   "doc_date": "2026-06-30",
-   "language": "fr",
-   "checked": "2026-12-17",
-   "archive": null,
-   "archive_date": null,
-   "check": [
-    "Revenus fonciers (locatif vide)",
-    "Plus-values immobilières et sur biens meubles des particuliers"
-   ]
-  },
-  "impots_nr_vente_taux": {
-   "title": "Je vends un bien immobilier. Comment et à quel taux suis-je imposé ?",
-   "publisher": "DGFiP (impots.gouv.fr)",
-   "url": "https://www.impots.gouv.fr/international-particulier/questions/je-vends-un-bien-immobilier-comment-et-quel-taux-suis-je-impose",
-   "doc_date": "2026-01-27",
-   "language": "fr",
-   "checked": "2026-12-17",
-   "archive": null,
-   "archive_date": null,
-   "check": [
-    "La plus-value fera l'objet d'un prélèvement au taux de 19 %",
-    "6 % pour chaque année de détention au-delà de la cinquième et jusqu'à la vingt-et-unième",
-    "est versé par le notaire au moment de la vente",
-    "pour les cessions dont le prix est inférieur ou égal à 150 000 €"
-   ]
-  },
-  "impots_plus_values_imposees": {
-   "title": "Plus-values imposées",
-   "publisher": "DGFiP (impots.gouv.fr)",
-   "url": "https://www.impots.gouv.fr/particulier/plus-values-imposees",
-   "doc_date": "2022-09-28",
-   "language": "fr",
-   "checked": "2026-12-17",
-   "archive": null,
-   "archive_date": null,
-   "check": [
-    "vous pouvez déduire un montant forfaitaire de 7,5 % du prix d'achat",
-    "vous pouvez déduire un montant forfaitaire de 15 % du prix d'achat"
-   ]
-  },
-  "impots_taxes_annexes": {
-   "title": "Taxes annexes (taxe sur les plus-values immobilières élevées)",
-   "publisher": "DGFiP (impots.gouv.fr)",
-   "url": "https://www.impots.gouv.fr/particulier/taxes-annexes",
-   "doc_date": "2022-09-28",
-   "language": "fr",
-   "checked": "2026-12-17",
-   "archive": null,
-   "archive_date": null,
-   "check": [
-    "est d’un montant supérieur à 50 000 €",
-    "Supérieur à 260 000 € | 6 % PV"
-   ]
-  }
- },
- "gaps": [
-  {
-   "slot": "foreign_ownership_rule",
-   "why": "No official French page found stating whether a foreign individual may buy a home; the notaries' page on purchases by non-residents refused automated access (403) and Légifrance refused (403).",
-   "tried": [
-    "https://www.notaires.fr/fr/immobilier-fiscalite/achat-et-vente-cas-particuliers/l%E2%80%99achat-en-france-par-un-non-resident",
-    "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006312034",
-    "https://www.impots.gouv.fr/international-particulier/jai-des-biens-immobiliers-en-france"
-   ]
-  },
-  {
-   "slot": "withholding_on_rent",
-   "why": "No official page says a tenant or agent must or need not withhold tax from rent paid to a non-resident landlord. impots.gouv.fr describes the landlord declaring rent and paying advance instalments (acomptes) from September after filing, which suggests no tenant withholding, but does not say so.",
-   "tried": [
-    "https://www.impots.gouv.fr/international-particulier/questions/je-suis-non-resident-je-percois-des-revenus-immobiliers-sagit-i",
-    "https://www.impots.gouv.fr/international-particulier/questions/je-loue-un-bien-non-meuble-puis-je-beneficier-du-regime-micro"
-   ]
-  },
-  {
-   "slot": "owner_running_charges",
-   "why": "Co-ownership (copropriété) charges are set by each building's budget; no official figure or rule giving an amount was found.",
-   "tried": [
-    "https://www.service-public.gouv.fr/particuliers/vosdroits/F2186"
-   ]
-  }
- ],
- "model": {
-  "options": {
-   "paris_rental_value_share": {
-    "default": null,
-    "about": "the official cadastral rental value as a share of the market rent; the property tax base is half of it. Not known from the price, so the tax is left out until you set it"
-   }
-  },
-  "terms": [
-   {
-    "id": "buy.dmto",
-    "label": "Transfer duties (département 5% + commune 1.2% + state fee), 6.3185%",
-    "record": "paris.transfer_tax",
-    "stage": "buy",
-    "calc": {
-     "type": "rate",
-     "rate": 0.063185
-    }
-   },
-   {
-    "id": "buy.notary",
-    "label": "Notary's regulated fee, with 20% VAT",
-    "record": "paris.registration_fees",
-    "stage": "buy",
-    "group": "fee",
-    "calc": {
-     "type": "progressive",
-     "bands": [
-      [
-       6500,
-       0.04644
-      ],
-      [
-       17000,
-       0.019152
-      ],
-      [
-       60000,
-       0.012768
-      ],
-      [
-       null,
-       0.009588
-      ]
-     ]
-    },
-    "assumption": "Paris: notary's disbursements and any discount on the regulated fee are left out."
-   },
-   {
-    "id": "buy.csi",
-    "label": "Land registry contribution (0.1%)",
-    "record": "paris.registration_fees",
-    "stage": "buy",
-    "group": "fee",
-    "calc": {
-     "type": "rate",
-     "rate": 0.001
-    }
-   },
-   {
-    "id": "year.taxe_fonciere",
-    "label": "Taxe foncière, city part 20.5% of half the cadastral rental value",
-    "record": "paris.annual_property_tax",
-    "stage": "year",
-    "base": "rent",
-    "base_share": {
-     "option": "paris_rental_value_share"
-    },
-    "deductible": true,
-    "calc": {
-     "type": "rate",
-     "rate": 0.1025
-    },
-    "assumption": "Paris: taxe foncière = 20.5% of half the cadastral rental value; smaller rates of other bodies and state fees are left out."
-   },
-   {
-    "id": "year.income_tax",
-    "label": "Income tax on net rent at the non-resident minimum rates (20%, 30% above EUR 29,579)",
-    "record": "paris.rent_tax_nonresident",
-    "stage": "year",
-    "base": "net_rent",
-    "calc": {
-     "type": "progressive",
-     "bands": [
-      [
-       29579,
-       0.2
-      ],
-      [
-       null,
-       0.3
-      ]
-     ]
-    },
-    "assumption": "Paris: actual expenses regime; net rent = rent less property tax (and building charges if included); the lower average-rate option is not used."
-   },
-   {
-    "id": "year.social",
-    "label": "Social charges on net rent (17.2%)",
-    "record": "paris.rent_tax_nonresident",
-    "stage": "year",
-    "base": "net_rent",
-    "calc": {
-     "type": "rate",
-     "rate": 0.172
-    },
-    "assumption": "France: social charges at 17.2%; a person insured in the EEA, Switzerland or the UK pays 7.5% instead."
-   },
-   {
-    "id": "gain.ir",
-    "label": "Tax on the gain (19%, no relief before year 6)",
-    "record": "paris.gains_tax_nonresident",
-    "stage": "gain",
-    "calc": {
-     "type": "rate",
-     "rate": 0.19
-    }
-   },
-   {
-    "id": "gain.social",
-    "label": "Social charges on the gain (17.2%)",
-    "record": "paris.gains_tax_nonresident",
-    "stage": "gain",
-    "calc": {
-     "type": "rate",
-     "rate": 0.172
-    }
-   },
-   {
-    "id": "gain.surtax",
-    "label": "Surtax on gains above EUR 50,000 (2% to 6%)",
-    "record": "paris.gains_tax_nonresident",
-    "stage": "gain",
-    "calc": {
-     "type": "slab",
-     "bands": [
-      [
-       50000,
-       0,
-       0
-      ],
-      [
-       60000,
-       0.07,
-       3000
-      ],
-      [
-       100000,
-       0.02,
-       0
-      ],
-      [
-       110000,
-       0.13,
-       11000
-      ],
-      [
-       150000,
-       0.03,
-       0
-      ],
-      [
-       160000,
-       0.19,
-       24000
-      ],
-      [
-       200000,
-       0.04,
-       0
-      ],
-      [
-       210000,
-       0.25,
-       42000
-      ],
-      [
-       250000,
-       0.05,
-       0
-      ],
-      [
-       260000,
-       0.31,
-       65000
-      ],
-      [
-       null,
-       0.06,
-       0
-      ]
-     ]
-    }
-   }
-  ]
- },
- "long_name": "Paris (France)"
+  "long_name": "Paris (France)"
 }

@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://taza-ae.github.io/buying-in-dubai-compared/"><img src="img/cover.webp" alt="Buying a home in Dubai, compared: what a foreign buyer pays to buy, hold, let and sell a home in Dubai beside eight other places, with the official source of every figure. By Taza, taza.ae." width="100%"></a>
+  <a href="https://taza-ae.github.io/buying-in-dubai-compared/"><img src="img/cover.webp" alt="Buying a home in Dubai, compared: what a foreign buyer pays to buy, hold, let and sell a home in Dubai beside eight other places, with the official source of every figure. An octopus behind nine identical model houses, each with a stack of coins of a different height. By Taza, taza.ae." width="100%"></a>
 </p>
 
 # Buying a home in Dubai, compared

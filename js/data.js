@@ -765,7 +765,7 @@ export default {
      "kind": "primary",
      "checked": "2026-12-17",
      "quote": "owner if the property is not someone's sole or main residence",
-     "note": "Value left empty because charges differ by borough and band. While the home is let unfurnished on a long lease the tenant is liable, so the owner pays none in this profile; between tenancies the owner pays, and councils may add an empty-home premium after one year empty. England has no owner-level annual property tax."
+     "note": "Value left empty because charges differ by borough and band. While the home is let unfurnished on a long lease the tenant is liable, so the owner pays none in this profile; between tenancies the owner pays, and councils may add an empty-home premium after one year empty. England has no owner-level annual property tax. The owner pays instead when the home is empty or no one's main home, and for a house in multiple occupation (Westminster page)."
     },
     {
      "id": "london.rent_tax_nonresident",
@@ -4382,7 +4382,7 @@ export default {
      "kind": "primary",
      "checked": "2026-12-17",
      "quote": "au-delà du seuil de 29 579 € (seuil pour les revenus perçus en 2025)",
-     "note": "Calculator simplification: apply 20% to net rent up to EUR 29,579 and 30% above, plus 17.2% social charges; ignore the average-rate option and the progressive scale. Furnished lets are taxed differently (BIC, social charges 18.6% from 2025 income) and are not this profile. Threshold for 2026 income not yet stated on the page.",
+     "note": "Calculator simplification: apply 20% to net rent up to EUR 29,579 and 30% above, plus 17.2% social charges; ignore the average-rate option and the progressive scale. Furnished lets are taxed differently (BIC, social charges 18.6% from 2025 income) and are not this profile. Threshold for 2026 income not yet stated on the page. Social charges 17.2% are for an unfurnished let (revenus fonciers); a furnished let pays 18.6% from 2025 income (impots_nr_revenus_immobiliers). The 29,579 EUR threshold is the one for 2025 income.",
      "bands": [
       {
        "from": 0,
