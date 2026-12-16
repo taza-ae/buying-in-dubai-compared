@@ -21,10 +21,10 @@ place here, its costs included. Reference information, not tax, legal or investm
 
 A home worth USD 1 million, bought by a foreign non-resident individual with cash and no agent, let unfurnished for
 five years at 5% gross rent a year, and sold after 3% growth a year. US dollars; shares are fractions of the price. The last two
-columns name what a total is missing: a figure no official source gave, or a yearly tax that needs the home's
+columns name what a total is missing; where `Lower bound` is true the total is incomplete and the real amount is higher: a figure no official source gave, or a yearly tax that needs the home's
 official tax value.
 
-{{TABLE:data/example-usd-1m.csv:place=Place,buy_usd=Buying,hold_5y_usd=Five years of letting,sell_usd=Selling,total_usd=Total,total_share_of_price=Share of the price,not_found_in_official_sources=Not found,not_computed_without_tax_value=Left out}}
+{{TABLE:data/example-usd-1m.csv:place=Place,buy_usd=Buying,hold_5y_usd=Five years of letting,sell_usd=Selling,total_usd=Total,total_share_of_price=Share of the price,total_is_lower_bound=Lower bound,not_found_in_official_sources=Not found,not_computed_without_tax_value=Left out}}
 
 In Dubai almost all of it is the 4% Dubai Land Department transfer fee, half on purchase and half on sale by default.
 The building service charge, for which no place has an official figure, is left out everywhere; Taza's own Dubai figure
@@ -116,7 +116,7 @@ name the official source the record gives, and say when a total is marked incomp
 
 يقارن هذا الملف ما يدفعه مشترٍ أجنبي غير مقيم من ضرائب ورسوم حكومية عند شراء منزل وتأجيره وبيعه في دبي وثماني مدن أخرى،
 مع المصدر الرسمي لكل رقم وتاريخ قراءته. في دبي يقع معظم العبء في رسم دائرة الأراضي والأملاك البالغ 4% من قيمة البيع،
-ولا توجد ضريبة على الإيجار أو على الربح للأفراد. هذه معلومات مرجعية وليست استشارة ضريبية أو قانونية.
+ولا توجد ضريبة على الإيجار أو على الربح للأفراد. أما المجاميع في الرياض (8.1%) ونيويورك (9.2%) ومدريد (14.0%) ولشبونة (15.4%) وباريس (20.9%) فهي ناقصة وتمثل حدًا أدنى فقط، لأن بعض الأرقام لم نجدها في مصدر رسمي أو لأن ضريبة سنوية تحتاج إلى القيمة الضريبية الرسمية للمنزل. هذه معلومات مرجعية وليست استشارة ضريبية أو قانونية.
 
 **ذكر المصدر:** Source: Taza (https://taza.ae), buying-in-dubai-compared
 

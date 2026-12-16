@@ -15,11 +15,11 @@ years and sells it pays USD 44,471 in taxes and government fees in Dubai (4.4% o
 Dhabi, USD 132,989 in London and USD 725,127 in Singapore**, by our model built on the official sources listed in
 [SOURCES.md](SOURCES.md). In Dubai almost all of it is the 4% Dubai Land Department transfer fee, half on purchase and half
 on sale; the yearly building service charge, which the comparison leaves out everywhere because no place has an official
-figure for it, would add about USD 61,500 over the five years.
+figure for it, would add about USD 61,500 over the five years by Taza's own figure from its yields study, not an official one.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/chart-total-dark.svg">
-  <img src="img/chart-total-light.svg" alt="Taxes and fees over five years on a home worth USD 1 million, share of the price: Abu Dhabi 2.2%, Dubai 4.4%, Riyadh 8.1%, New York City 9.2%, London 13.3%, Madrid 14.0%, Lisbon 15.4%, Paris 20.9%, Singapore 72.5%. The same figures are in data/example-usd-1m.csv." width="100%">
+  <img src="img/chart-total-light.svg" alt="Taxes and fees over five years on a home worth USD 1 million, share of the price: Abu Dhabi 2.2%, Dubai 4.4%, Riyadh at least 8.1%, New York City at least 9.2%, London 13.3%, Madrid at least 14.0%, Lisbon at least 15.4%, Paris at least 20.9% (incomplete totals, lower bounds), Singapore 72.5%. The same figures are in data/example-usd-1m.csv." width="100%">
 </picture>
 
 *Taza is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the city.
@@ -37,15 +37,15 @@ let unfurnished for **five years** at a gross rent of **5%** of the price a year
 |---|---:|---:|---:|---:|---:|---|
 | Abu Dhabi | 10,238 | 0 | 11,593 | **21,831** | 2.2% | 2% registration fee, split half and half by default |
 | **Dubai** | 21,285 | 0 | 23,185 | **44,471** | 4.4% | 4% DLD transfer fee, split half and half by default |
-| Riyadh * | 0 | 0 | 81,149 | **81,149** | 8.1% | 5% transfer tax and a 2% fee when a non-Saudi sells |
-| New York City * | 10,167 | 41,435 | 40,078 | **91,680** | 9.2% | federal and state tax on rent; transfer taxes on sale |
+| Riyadh * | 0 | 0 | 81,149 | **≥ 81,149** | ≥ 8.1% | 5% transfer tax and a 2% fee when a non-Saudi sells |
+| New York City * | 10,167 | 41,435 | 40,078 | **≥ 91,680** | ≥ 9.2% | federal and state tax on rent; transfer taxes on sale |
 | London | 57,616 | 51,894 | 23,479 | **132,989** | 13.3% | stamp duty with the 2% non-resident surcharge; income tax on rent |
-| Madrid * | 61,049 | 60,000 | 18,663 | **139,712** | 14.0% | 6% transfer tax; 24% tax on gross rent for non-EU owners |
-| Lisbon * | 83,000 | 62,500 | 8,644 | **154,144** | 15.4% | flat 7.5% transfer tax for non-resident buyers |
-| Paris * | 74,283 | 102,169 | 32,466 | **208,919** | 20.9% | transfer duties; income tax and 17.2% social charges on rent |
+| Madrid * | 61,049 | 60,000 | 18,663 | **≥ 139,712** | ≥ 14.0% | 6% transfer tax; 24% tax on gross rent for non-EU owners |
+| Lisbon * | 83,000 | 62,500 | 8,644 | **≥ 154,144** | ≥ 15.4% | flat 7.5% transfer tax for non-resident buyers |
+| Paris * | 74,283 | 102,169 | 32,466 | **≥ 208,919** | ≥ 20.9% | transfer duties; income tax and 17.2% social charges on rent |
 | Singapore | 628,231 | 96,896 | 0 | **725,127** | 72.5% | 60% Additional Buyer's Stamp Duty for foreigners |
 
-\* Something is missing: a figure we could not find in an official source (Riyadh: five items, see [GAPS.md](GAPS.md)),
+\* and ≥: an incomplete total, so a lower bound. Something is missing: a figure we could not find in an official source (Riyadh: five items, see [GAPS.md](GAPS.md)),
 or a yearly property tax that needs the official tax value of the home, which only the tax office sets (New York City,
 Madrid, Lisbon, Paris). Those totals are lower than what an owner pays. Every row, with its sources, is in the
 [calculator](https://taza-ae.github.io/buying-in-dubai-compared/): change the price, years, rent, growth, agents,
@@ -186,7 +186,7 @@ issue](https://github.com/taza-ae/buying-in-dubai-compared/issues) or write to i
 > ورسوم حكومية عند شراء منزل وتأجيره وبيعه في دبي وثماني مدن أخرى، مع المصدر الرسمي لكل رقم. في مثال لمنزل قيمته مليون
 > دولار أمريكي يُؤجَّر خمس سنوات ثم يُباع، تبلغ الضرائب والرسوم في دبي نحو 44,471 دولارًا (4.4% من السعر)، معظمها رسم
 > دائرة الأراضي والأملاك البالغ 4%، مقابل 21,831 دولارًا في أبوظبي و132,989 دولارًا في لندن و725,127 دولارًا في سنغافورة،
-> وفق الأسعار السارية في 17 ديسمبر 2026. هذه معلومات مرجعية وليست استشارة ضريبية أو قانونية.
+> وفق الأسعار السارية في 17 ديسمبر 2026. أما المجاميع في الرياض (8.1%) ونيويورك (9.2%) ومدريد (14.0%) ولشبونة (15.4%) وباريس (20.9%) فهي ناقصة وتمثل حدًا أدنى فقط، لأن بعض الأرقام لم نجدها في مصدر رسمي أو لأن ضريبة سنوية تحتاج إلى القيمة الضريبية الرسمية للمنزل. هذه معلومات مرجعية وليست استشارة ضريبية أو قانونية.
 
 ## More open data from Taza
 

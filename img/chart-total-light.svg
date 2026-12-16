@@ -36,12 +36,12 @@
 <text x="190.5" y="148.0" font-size="13" fill="#0f2a3d" font-weight="bold">4.4%</text>
 <text x="140" y="182.0" font-size="14" text-anchor="end" fill="#0f2a3d">Riyadh *</text>
 <rect x="150.0" y="167" width="62.9" height="20" fill="#f2a600"/>
-<text x="218.9" y="182.0" font-size="13" fill="#0f2a3d">8.1%</text>
+<text x="218.9" y="182.0" font-size="13" fill="#0f2a3d">at least 8.1%</text>
 <text x="140" y="216.0" font-size="14" text-anchor="end" fill="#0f2a3d">New York City *</text>
 <rect x="150.0" y="201" width="7.9" height="20" fill="#257de0"/>
 <rect x="157.9" y="201" width="32.1" height="20" fill="#12a594"/>
 <rect x="190.0" y="201" width="31.1" height="20" fill="#f2a600"/>
-<text x="227.1" y="216.0" font-size="13" fill="#0f2a3d">9.2%</text>
+<text x="227.1" y="216.0" font-size="13" fill="#0f2a3d">at least 9.2%</text>
 <text x="140" y="250.0" font-size="14" text-anchor="end" fill="#0f2a3d">London</text>
 <rect x="150.0" y="235" width="44.7" height="20" fill="#257de0"/>
 <rect x="194.7" y="235" width="40.2" height="20" fill="#12a594"/>
@@ -51,21 +51,21 @@
 <rect x="150.0" y="269" width="47.3" height="20" fill="#257de0"/>
 <rect x="197.3" y="269" width="46.5" height="20" fill="#12a594"/>
 <rect x="243.8" y="269" width="14.5" height="20" fill="#f2a600"/>
-<text x="264.3" y="284.0" font-size="13" fill="#0f2a3d">14.0%</text>
+<text x="264.3" y="284.0" font-size="13" fill="#0f2a3d">at least 14.0%</text>
 <text x="140" y="318.0" font-size="14" text-anchor="end" fill="#0f2a3d">Lisbon *</text>
 <rect x="150.0" y="303" width="64.3" height="20" fill="#257de0"/>
 <rect x="214.3" y="303" width="48.4" height="20" fill="#12a594"/>
 <rect x="262.8" y="303" width="6.7" height="20" fill="#f2a600"/>
-<text x="275.5" y="318.0" font-size="13" fill="#0f2a3d">15.4%</text>
+<text x="275.5" y="318.0" font-size="13" fill="#0f2a3d">at least 15.4%</text>
 <text x="140" y="352.0" font-size="14" text-anchor="end" fill="#0f2a3d">Paris *</text>
 <rect x="150.0" y="337" width="57.6" height="20" fill="#257de0"/>
 <rect x="207.6" y="337" width="79.2" height="20" fill="#12a594"/>
 <rect x="286.8" y="337" width="25.2" height="20" fill="#f2a600"/>
-<text x="317.9" y="352.0" font-size="13" fill="#0f2a3d">20.9%</text>
+<text x="317.9" y="352.0" font-size="13" fill="#0f2a3d">at least 20.9%</text>
 <text x="140" y="386.0" font-size="14" text-anchor="end" fill="#0f2a3d">Singapore</text>
 <rect x="150.0" y="371" width="486.9" height="20" fill="#257de0"/>
 <rect x="636.9" y="371" width="75.1" height="20" fill="#12a594"/>
 <text x="718.0" y="386.0" font-size="13" fill="#0f2a3d">72.5%</text>
 <text x="20" y="438" font-size="12" fill="#4d6475">Taxes and government fees for a foreign non-resident individual. No agents, no mortgage, no building charges.</text>
-<text x="20" y="456" font-size="12" fill="#4d6475">* Some figure not found in an official source, or a yearly tax left out because it needs an official tax value.</text>
+<text x="20" y="456" font-size="12" fill="#4d6475">* Incomplete total, so a lower bound: a figure not found in an official source, or a yearly tax that needs an official tax value.</text>
 </svg>

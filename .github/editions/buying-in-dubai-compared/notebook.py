@@ -37,14 +37,13 @@ example[["place", "buy_usd", "hold_5y_usd", "sell_usd", "total_usd", "total_shar
 # %% [markdown]
 # ## The USD 1 million example, by stage
 #
-# Bought, let five years at 5% gross rent, sold after 3% growth a year. Places marked `*` have a gap or a yearly tax
-# left out because it needs the home's official tax value.
+# Bought, let five years at 5% gross rent, sold after 3% growth a year. Places marked `*` have incomplete totals,
+# so their bars are lower bounds: a gap, or a yearly tax left out because it needs the home's official tax value.
 
 # %%
 ex = example.sort_values("total_share_of_price").copy()
 ex["label"] = ex["place"] + ex.apply(
-    lambda r: " *" if (isinstance(r["not_found_in_official_sources"], str) or isinstance(r["not_computed_without_tax_value"], str)) else "",
-    axis=1)
+    lambda r: " * (lower bound)" if str(r["total_is_lower_bound"]).lower() == "true" else "", axis=1)
 fig, ax = plt.subplots(figsize=(9, 4.5))
 left = pd.Series(0.0, index=ex.index)
 for col, name, colour in (("buy_usd", "Buying", "#257de0"), ("hold_5y_usd", "Five years of letting", "#12a594"),
@@ -53,6 +52,7 @@ for col, name, colour in (("buy_usd", "Buying", "#257de0"), ("hold_5y_usd", "Fiv
     ax.barh(ex["label"], share, left=left, color=colour, label=name)
     left += share
 ax.set_xlabel("% of the price")
+ax.set_xlim(0, left.max() * 1.08)
 ax.legend(loc="lower right", frameon=False)
 ax.set_title("Taxes and fees on a home worth USD 1 million")
 plt.tight_layout()

@@ -31,11 +31,18 @@ def write(path, svg):
     print("ok", os.path.relpath(path, ROOT))
 
 
-def starred(r):
-    return r["name"] + (" *" if (r["incomplete"] or r["not_computed"]) else "")
+BUY_SLOTS = ("transfer_tax", "foreign_buyer_surcharge", "registration_fees")
 
 
-def bars(title, sub, rows, values, colours, theme, highlight=None, legend=None, notes=()):
+def low_total(r):
+    return bool(r["incomplete"] or r["not_computed"])
+
+
+def low_buy(r):
+    return any(s in BUY_SLOTS for s in r["incomplete"])
+
+
+def bars(title, sub, rows, values, colours, theme, highlight=None, legend=None, notes=(), low=low_total):
     """Horizontal bars, one row per place, stacked by the keys in colours."""
     W, left, right, top, rowh = 860, 150, 90, 92 if legend else 70, 34
     H = top + rowh * len(rows) + 30 + 18 * len(notes) + 10
@@ -69,7 +76,7 @@ def bars(title, sub, rows, values, colours, theme, highlight=None, legend=None, 
         bold = highlight and r["place"] == highlight
         o.append(f'<text x="{left - 10}" y="{y + rowh / 2 + 5}" font-size="14" text-anchor="end" '
                  f'fill="{t["ink"]}"{" font-weight=" + chr(34) + "bold" + chr(34) if bold else ""}>'
-                 f'{escape(starred(r))}</text>')
+                 f'{escape(r["name"] + (" *" if low(r) else ""))}</text>')
         x = left
         v = values(r)
         for k, c in colours.items():
@@ -79,7 +86,8 @@ def bars(title, sub, rows, values, colours, theme, highlight=None, legend=None, 
                 o.append(f'<rect x="{x:.1f}" y="{y + 7}" width="{w:.1f}" height="{rowh - 14}" fill="{fill}"/>')
             x += w
         o.append(f'<text x="{x + 6:.1f}" y="{y + rowh / 2 + 5}" font-size="13" fill="{t["ink"]}"'
-                 f'{" font-weight=" + chr(34) + "bold" + chr(34) if bold else ""}>{pct(sum(v.values()))}</text>')
+                 f'{" font-weight=" + chr(34) + "bold" + chr(34) if bold else ""}>'
+                 f'{"at least " if low(r) else ""}{pct(sum(v.values()))}</text>')
     ny = top + rowh * len(rows) + 40
     for n in notes:
         o.append(f'<text x="20" y="{ny}" font-size="12" fill="{t["muted"]}">{escape(n)}</text>')
@@ -101,7 +109,7 @@ DARK_STAGES = {"buy": "#4c9bff", "hold": "#2cc7b2", "sell": "#ffc233"}
 
 EXAMPLE = "Home worth USD 1 million, let 5 years at 5% gross rent, sold after 5 years at 3% growth a year"
 NOTES = ("Taxes and government fees for a foreign non-resident individual. No agents, no mortgage, no building charges.",
-         "* Some figure not found in an official source, or a yearly tax left out because it needs an official tax value.")
+         "* Incomplete total, so a lower bound: a figure not found in an official source, or a yearly tax that needs an official tax value.")
 
 
 def main():
@@ -115,7 +123,8 @@ def main():
         "Home worth USD 1 million bought by a foreign non-resident individual, no agent, no mortgage",
         buy_rows, lambda r: {"buy": r["totals"]["buy"] / r["price"]}, {"buy": NEUTRAL_STAGES["buy"]}, NEUTRAL,
         notes=("Dubai and Abu Dhabi: the transfer fee split half and half, the legal default; the contract may say otherwise.",
-               "Riyadh: the 5% transfer tax is on the seller by default.", NOTES[1])))
+               "Riyadh: the 5% transfer tax is on the seller by default.",
+               "* Incomplete, so a lower bound: a purchase fee not found in an official source."), low=low_buy))
     for name, theme, cols in (("light", LIGHT, LIGHT_STAGES), ("dark", DARK, DARK_STAGES)):
         write(f"img/chart-total-{name}.svg", bars(
             "What a foreign buyer pays to buy, let and sell a home", EXAMPLE, rows, stage_shares, cols, theme,

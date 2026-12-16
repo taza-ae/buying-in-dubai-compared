@@ -109,7 +109,7 @@ function detail(r) {
   const fl = r.flags.map((f) => `<li>${esc(f.text)}</li>`).join("");
   const nc = r.not_computed.map((n) => `<li>${esc(n.label)}: needs ${n.needs === "tax_value_share" ? "the official tax value" : "the cadastral rental value"} (set it above)</li>`).join("");
   const gp = (p.gaps || []).map((g) => `<li>${esc(g.slot.replaceAll("_", " "))}: ${esc(g.why)}</li>`).join("");
-  return `<b>Lines</b><ul>${li}</ul>${wh ? `<b>Withheld</b><ul>${wh}</ul>` : ""}${nc ? `<b>Left out until you set its base</b><ul>${nc}</ul>` : ""}${fl ? `<b>Assumptions</b><ul>${fl}</ul>` : ""}${gp ? `<b>Not found in an official source</b><ul>${gp}</ul>` : ""}
+  return `${r.incomplete.length || r.not_computed.length ? `<p><b>Incomplete total, a lower bound:</b> the real amount is higher by the items listed below.</p>` : ""}<b>Lines</b><ul>${li}</ul>${wh ? `<b>Withheld</b><ul>${wh}</ul>` : ""}${nc ? `<b>Left out until you set its base</b><ul>${nc}</ul>` : ""}${fl ? `<b>Assumptions</b><ul>${fl}</ul>` : ""}${gp ? `<b>Not found in an official source</b><ul>${gp}</ul>` : ""}
   <span class="muted">Price ${r.currency} ${fmt(r.price)}, rent ${r.currency} ${fmt(r.rent_per_year)} a year, sale ${r.currency} ${fmt(r.sale_price)}, at ${r.fx_per_usd} ${r.currency} per USD.</span>`;
 }
 
@@ -118,13 +118,14 @@ function render() {
   const max = Math.max(...rows.map((r) => r.totals_usd.all), 1);
   $("rows").innerHTML = rows.map((r) => {
     const t = r.totals_usd, w = (x) => (100 * x / max).toFixed(2) + "%";
+    const low = r.incomplete.length || r.not_computed.length, ge = low ? "≥ " : "";
     const main = `<tr class="place ${r.place === "dubai" ? "dubai" : ""}" data-p="${r.place}">
-      <td>${esc(r.name)}${r.incomplete.length || r.not_computed.length ? ` <span class="muted" title="Some taxes are not counted: tap for details">*</span>` : ""}</td><td class="n">${fmt(t.all)}</td><td class="n hide-s">${pct(r.share_of_price)}</td>
+      <td>${esc(r.name)}${low ? ` <span class="muted" title="Incomplete total, a lower bound: tap for details">*</span>` : ""}</td><td class="n">${ge}${fmt(t.all)}</td><td class="n hide-s">${ge}${pct(r.share_of_price)}</td>
       <td class="n hide-s">${fmt(t.buy)}</td><td class="n hide-s">${fmt(t.hold)}</td><td class="n hide-s">${fmt(t.sell)}</td>
       <td><div class="bar"><span style="width:${w(t.buy)};background:var(--buy)"></span><span style="width:${w(t.hold)};background:var(--hold)"></span><span style="width:${w(t.sell)};background:var(--sell)"></span></div></td></tr>`;
     return main + (open === r.place ? `<tr class="detail"><td colspan="7">${detail(r)}</td></tr>` : "");
   }).join("");
-  $("note").textContent = `* Some taxes are not counted for this place (no official source found, or the official tax base is not set): tap the row. Rent ${(o.gross_yield * 100).toFixed(1)}% of the price a year and price change ${(o.growth * 100).toFixed(1)}% a year in every place: assumptions, not data.`;
+  $("note").textContent = `* and ≥ mark an incomplete total, a lower bound: some taxes are not counted for this place (no official source found, or the official tax base is not set), and the real amount is higher. Tap the row. Rent ${(o.gross_yield * 100).toFixed(1)}% of the price a year and price change ${(o.growth * 100).toFixed(1)}% a year in every place: assumptions, not data.`;
   document.querySelectorAll("tr.place").forEach((tr) => tr.onclick = () => { open = open === tr.dataset.p ? null : tr.dataset.p; render(); });
 }
 document.querySelectorAll("input,select").forEach((el) => el.addEventListener("input", render));

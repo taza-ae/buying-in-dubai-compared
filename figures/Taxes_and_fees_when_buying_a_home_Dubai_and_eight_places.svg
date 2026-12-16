@@ -19,8 +19,8 @@
 <line x1="770.0" y1="64" x2="770.0" y2="376" stroke="#dddddd" stroke-width="1"/>
 <text x="770.0" y="394" font-size="12" text-anchor="middle" fill="#555555">70%</text>
 <text x="140" y="92.0" font-size="14" text-anchor="end" fill="#222222">Riyadh *</text>
-<text x="156.0" y="92.0" font-size="13" fill="#222222">0.0%</text>
-<text x="140" y="126.0" font-size="14" text-anchor="end" fill="#222222">New York City *</text>
+<text x="156.0" y="92.0" font-size="13" fill="#222222">at least 0.0%</text>
+<text x="140" y="126.0" font-size="14" text-anchor="end" fill="#222222">New York City</text>
 <rect x="150.0" y="111" width="9.0" height="20" fill="#0072b2"/>
 <text x="165.0" y="126.0" font-size="13" fill="#222222">1.0%</text>
 <text x="140" y="160.0" font-size="14" text-anchor="end" fill="#222222">Abu Dhabi</text>
@@ -32,19 +32,19 @@
 <text x="140" y="228.0" font-size="14" text-anchor="end" fill="#222222">London</text>
 <rect x="150.0" y="213" width="51.0" height="20" fill="#0072b2"/>
 <text x="207.0" y="228.0" font-size="13" fill="#222222">5.8%</text>
-<text x="140" y="262.0" font-size="14" text-anchor="end" fill="#222222">Madrid *</text>
+<text x="140" y="262.0" font-size="14" text-anchor="end" fill="#222222">Madrid</text>
 <rect x="150.0" y="247" width="54.1" height="20" fill="#0072b2"/>
 <text x="210.1" y="262.0" font-size="13" fill="#222222">6.1%</text>
-<text x="140" y="296.0" font-size="14" text-anchor="end" fill="#222222">Paris *</text>
+<text x="140" y="296.0" font-size="14" text-anchor="end" fill="#222222">Paris</text>
 <rect x="150.0" y="281" width="65.8" height="20" fill="#0072b2"/>
 <text x="221.8" y="296.0" font-size="13" fill="#222222">7.4%</text>
 <text x="140" y="330.0" font-size="14" text-anchor="end" fill="#222222">Lisbon *</text>
 <rect x="150.0" y="315" width="73.5" height="20" fill="#0072b2"/>
-<text x="229.5" y="330.0" font-size="13" fill="#222222">8.3%</text>
+<text x="229.5" y="330.0" font-size="13" fill="#222222">at least 8.3%</text>
 <text x="140" y="364.0" font-size="14" text-anchor="end" fill="#222222">Singapore</text>
 <rect x="150.0" y="349" width="556.4" height="20" fill="#0072b2"/>
 <text x="712.4" y="364.0" font-size="13" fill="#222222">62.8%</text>
 <text x="20" y="416" font-size="12" fill="#555555">Dubai and Abu Dhabi: the transfer fee split half and half, the legal default; the contract may say otherwise.</text>
 <text x="20" y="434" font-size="12" fill="#555555">Riyadh: the 5% transfer tax is on the seller by default.</text>
-<text x="20" y="452" font-size="12" fill="#555555">* Some figure not found in an official source, or a yearly tax left out because it needs an official tax value.</text>
+<text x="20" y="452" font-size="12" fill="#555555">* Incomplete, so a lower bound: a purchase fee not found in an official source.</text>
 </svg>

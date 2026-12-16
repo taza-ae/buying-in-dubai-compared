@@ -148,12 +148,13 @@ def example_csv(data):
     out = io.StringIO()
     w = csv.writer(out, lineterminator="\n")
     w.writerow(["place", "currency", "price_local", "buy_usd", "hold_5y_usd", "sell_usd", "total_usd",
-                "total_share_of_price", "with_building_charges_usd", "not_found_in_official_sources", "not_computed_without_tax_value"])
+                "total_share_of_price", "total_is_lower_bound", "with_building_charges_usd", "not_found_in_official_sources", "not_computed_without_tax_value"])
     for pid in m.places():
         r = m.scenario(pid)
         c = m.scenario(pid, include_charges=True)
         w.writerow([pid, r["currency"], r["price"], r["totals_usd"]["buy"], r["totals_usd"]["hold"],
                     r["totals_usd"]["sell"], r["totals_usd"]["all"], r["share_of_price"],
+                    "true" if (r["incomplete"] or r["not_computed"]) else "false",
                     c["totals_usd"]["all"] if c["totals_usd"]["all"] != r["totals_usd"]["all"] else "",
                     " ".join(r["incomplete"]), " ".join(n["term"] for n in r["not_computed"])])
     return out.getvalue()

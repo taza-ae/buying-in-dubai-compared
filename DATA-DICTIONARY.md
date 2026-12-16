@@ -75,7 +75,8 @@ The worked example: USD 1 million, five years, 5% gross rent, 3% growth, no agen
 | `sell_usd` | Taxes and fees on the sale and tax on the gain, US dollars |
 | `total_usd` | The sum of the three |
 | `total_share_of_price` | `total_usd` ÷ the price |
-| `with_building_charges_usd` | The total with building service charges counted, where an official or stated figure exists (Dubai only) |
+| `total_is_lower_bound` | `true` when the total is incomplete, so the real amount is higher: a slot is a gap or a yearly tax is left out (Riyadh, New York City, Madrid, Lisbon, Paris at the defaults) |
+| `with_building_charges_usd` | The total with building service charges counted, using Taza's own Dubai service-charge figure from its yields study (Dubai only; no place has an official figure) |
 | `not_found_in_official_sources` | Slots that change the total and are gaps, separated by spaces |
 | `not_computed_without_tax_value` | Yearly taxes left out because they need the home's official tax value |
 

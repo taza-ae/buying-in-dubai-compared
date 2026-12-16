@@ -68,5 +68,12 @@
     "europe"
   ],
   "notebook_title": "Dubai home buying costs compared: starter",
-  "credit_line": "Source: Taza (https://taza.ae), buying-in-dubai-compared"
+  "credit_line": "Source: Taza (https://taza.ae), buying-in-dubai-compared",
+  "notebook_tags": [
+    "housing",
+    "finance",
+    "economics",
+    "data visualization",
+    "pandas"
+  ]
 }
