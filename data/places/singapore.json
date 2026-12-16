@@ -1,0 +1,560 @@
+{
+  "place": "singapore",
+  "name": "Singapore",
+  "country": "Singapore",
+  "currency": "SGD",
+  "scope_note": "Whole country (city-state). Private condominium unit assumed; HDB flats are not open to foreigners in this profile.",
+  "records": [
+    {
+      "id": "singapore.transfer_tax",
+      "slot": "transfer_tax",
+      "title": "Buyer's Stamp Duty (BSD), residential",
+      "value": [
+        {
+          "from": 0,
+          "to": 180000,
+          "rate": 0.01
+        },
+        {
+          "from": 180000,
+          "to": 360000,
+          "rate": 0.02
+        },
+        {
+          "from": 360000,
+          "to": 1000000,
+          "rate": 0.03
+        },
+        {
+          "from": 1000000,
+          "to": 1500000,
+          "rate": 0.04
+        },
+        {
+          "from": 1500000,
+          "to": 3000000,
+          "rate": 0.05
+        },
+        {
+          "from": 3000000,
+          "to": null,
+          "rate": 0.06
+        }
+      ],
+      "unit": "share of the price (marginal bands, SGD)",
+      "formula": "Apply each band rate to the slice of the higher of purchase price or market value inside it and add up; round down to the dollar.",
+      "applies_to": "Every purchase of residential property in Singapore, any buyer profile.",
+      "payer": "buyer",
+      "effective_from": "2023-02-15",
+      "effective_from_basis": "IRAS BSD page: residential rate table 'On or after 15 Feb 2023'.",
+      "effective_to": null,
+      "sources": [
+        {
+          "id": "iras_bsd",
+          "where": "Rates and computation, table 'On or after 15 Feb 2023'"
+        },
+        {
+          "id": "iras_absd",
+          "where": "FAQ: BSD and ABSD must be paid within 14 days"
+        }
+      ],
+      "kind": "primary",
+      "checked": "2026-12-17",
+      "quote": "BSD is computed based on the purchase price or market value of the property, whichever is higher.",
+      "note": "Previous (20 Feb 2018 to 14 Feb 2023): 1%/2%/3% then 4% above S$1,000,000. Due within 14 days of signing (30 days if signed overseas)."
+    },
+    {
+      "id": "singapore.foreign_buyer_surcharge",
+      "slot": "foreign_buyer_surcharge",
+      "title": "Additional Buyer's Stamp Duty (ABSD) for foreigners",
+      "value": 0.6,
+      "unit": "share of the price (flat, on the higher of price or market value)",
+      "formula": "60% x higher of purchase price or market value, paid on top of BSD.",
+      "applies_to": "Foreigner (not Singapore citizen or permanent resident) buying any residential property, first or later.",
+      "payer": "buyer",
+      "effective_from": "2023-04-27",
+      "effective_from_basis": "IRAS ABSD table column 'ABSD rates on or after 27 Apr 2023'.",
+      "effective_to": null,
+      "sources": [
+        {
+          "id": "iras_absd",
+          "where": "Rates and computation table; example of a foreigner buying at $2 million"
+        }
+      ],
+      "kind": "primary",
+      "checked": "2026-12-17",
+      "quote": "Example: A Foreigner purchases a unit at a market value of $2 million on 1 Aug 2023 and the ABSD rate of 60% applies.",
+      "note": "Previous rate 30% (16 Dec 2021 to 26 Apr 2023). Under free trade agreements some nationalities get citizen treatment; IRAS's FAQ confirms this for US citizens (no ABSD on a first home). Not shown for other nationalities on the page read."
+    },
+    {
+      "id": "singapore.registration_fees",
+      "slot": "registration_fees",
+      "title": "SLA registration fee for a transfer instrument",
+      "value": 68.3,
+      "unit": "SGD per instrument (incl. GST)",
+      "formula": "Fixed S$68.30 to register the transfer at the Land Titles Registry (a further fee applies for each mortgage, if any).",
+      "applies_to": "Registration of a transfer under the Land Titles Act (titled land, including strata units).",
+      "payer": "buyer (by practice the buyer's lawyer lodges; no statutory payer stated)",
+      "effective_from": null,
+      "effective_from_basis": "SLA fee list last updated 17 September 2025; date the S$68.30 fee began not stated.",
+      "effective_to": null,
+      "sources": [
+        {
+          "id": "sla_fees",
+          "where": "Fees under Land Titles rules, item 3(a) transfer"
+        }
+      ],
+      "kind": "primary",
+      "checked": "2026-12-17",
+      "quote": "Registration or notification of each of the following instruments:",
+      "note": "Lawyers' conveyancing fees are private and left out. Stamp duty on the contract is in transfer_tax."
+    },
+    {
+      "id": "singapore.foreign_ownership_rule",
+      "slot": "foreign_ownership_rule",
+      "title": "Residential Property Act: what a foreigner may buy",
+      "value": "Foreigners may buy condominium units and flat units (and strata landed houses inside approved condominium developments) without approval. Landed homes (houses, vacant residential land, Sentosa Cove landed property) need approval from SLA, assessed case by case (e.g. permanent resident for at least five years, exceptional economic contribution). HDB flats and executive condominiums follow HDB eligibility rules.",
+      "unit": "text",
+      "formula": "Not applicable.",
+      "applies_to": "Foreign person under the Residential Property Act (anyone not a Singapore citizen, company, LLP or society).",
+      "payer": "buyer",
+      "effective_from": "2025-08-20",
+      "effective_from_basis": "SLA page last updated 20 August 2025 (rule under the Residential Property Act).",
+      "effective_to": null,
+      "sources": [
+        {
+          "id": "sla_foreign_ownership",
+          "where": "Types of property for which a foreign person must seek / can purchase without approval"
+        }
+      ],
+      "kind": "primary",
+      "checked": "2026-12-17",
+      "quote": "A foreign person who wishes to purchase a landed residential property, in Singapore, including at Sentosa Cove, is required to seek approval",
+      "note": "Profile assumes a private condominium unit; no approval needed."
+    },
+    {
+      "id": "singapore.annual_property_tax",
+      "slot": "annual_property_tax",
+      "title": "Property tax, non-owner-occupier residential rates",
+      "value": [
+        {
+          "from": 0,
+          "to": 30000,
+          "rate": 0.12
+        },
+        {
+          "from": 30000,
+          "to": 45000,
+          "rate": 0.2
+        },
+        {
+          "from": 45000,
+          "to": 60000,
+          "rate": 0.28
+        },
+        {
+          "from": 60000,
+          "to": null,
+          "rate": 0.36
+        }
+      ],
+      "unit": "share of Annual Value (marginal bands, SGD)",
+      "formula": "Annual Value (AV) = IRAS-estimated gross annual rent, unfurnished, excluding maintenance fees. Apply band rates to AV slices and add up.",
+      "applies_to": "Residential property not occupied by the owner (let or vacant).",
+      "payer": "owner (applies whether occupied, let or vacant)",
+      "effective_from": "2024-01-01",
+      "effective_from_basis": "IRAS table 'Effective 1 Jan 2024' for non-owner-occupier residential rates.",
+      "effective_to": null,
+      "sources": [
+        {
+          "id": "iras_ptax_rates",
+          "where": "Non-Owner-Occupier Residential Tax Rates, Effective 1 Jan 2024"
+        },
+        {
+          "id": "iras_annual_value",
+          "where": "What is Annual Value"
+        },
+        {
+          "id": "iras_rented_out",
+          "where": "Difference between property tax and income tax"
+        }
+      ],
+      "kind": "primary",
+      "checked": "2026-12-17",
+      "quote": "Non-Owner-Occupier Residential Tax rate effective from 1 Jan 2024",
+      "note": "Previous (2023): 11%/16%/21%/27%. Property tax paid during the tenancy is deductible from rental income. AV is set by IRAS, not the actual contract rent. IRAS defines AV as \"the estimated gross annual rent of the property if it were to be rented out\" (What is Annual Value page)."
+    },
+    {
+      "id": "singapore.rent_tax_nonresident",
+      "slot": "rent_tax_nonresident",
+      "title": "Income tax on rental income of a non-resident individual",
+      "value": 0.24,
+      "unit": "share of net rental income",
+      "formula": "24% x (gross rent minus deductible expenses). Expenses: either deemed 15% of gross rent plus mortgage interest, or actual expenses (property tax, repairs, insurance, agent fees, mortgage interest). No personal reliefs.",
+      "applies_to": "Non-resident individual receiving rent from Singapore property.",
+      "payer": "landlord (assessed on yearly tax return)",
+      "effective_from": "2024-01-01",
+      "effective_from_basis": "IRAS: rate is 24% from Year of Assessment 2024 (income year 2023); YA 2024 assessments start 1 Jan 2024.",
+      "effective_to": null,
+      "sources": [
+        {
+          "id": "iras_income_rates",
+          "where": "Non-resident tax rates: director's fee, consultation fees and all other income"
+        },
+        {
+          "id": "iras_rented_out",
+          "where": "Deemed rental expenses"
+        }
+      ],
+      "kind": "primary",
+      "checked": "2026-12-17",
+      "quote": "The tax rate for non-resident individuals is currently at 24%.",
+      "note": "Before YA 2024 the rate was 22%. effective_from is the start of YA 2024 (covers rent earned in 2023)."
+    },
+    {
+      "id": "singapore.sale_tax_seller",
+      "slot": "sale_tax_seller",
+      "title": "Seller's Stamp Duty (SSD) on residential property",
+      "value": 0.0,
+      "unit": "share of the higher of sale price or market value",
+      "formula": "For a home bought on or after 4 Jul 2025: 16% if sold within 1 year, 12% within 2, 8% within 3, 4% within 4, none after 4 years. A five-year hold pays 0.",
+      "applies_to": "Residential property sold within the holding period.",
+      "payer": "seller",
+      "effective_from": "2025-07-04",
+      "effective_from_basis": "IRAS: new holding period and rates apply to residential properties purchased on and after 4 July 2025.",
+      "effective_to": null,
+      "sources": [
+        {
+          "id": "iras_ssd",
+          "where": "SSD rates table 'On and after 4 Jul 2025'"
+        }
+      ],
+      "kind": "primary",
+      "checked": "2026-12-17",
+      "quote": "These changes will take effect for all residential properties purchased on and after 4 July 2025.",
+      "note": "Before the change (bought 11 Mar 2017 to 3 Jul 2025): 12%/8%/4%, none after 3 years. Profile holds 5 years, so value 0.",
+      "bands": [
+        {
+          "held_up_to_years": 1,
+          "rate": 0.16
+        },
+        {
+          "held_up_to_years": 2,
+          "rate": 0.12
+        },
+        {
+          "held_up_to_years": 3,
+          "rate": 0.08
+        },
+        {
+          "held_up_to_years": 4,
+          "rate": 0.04
+        },
+        {
+          "held_over_years": 4,
+          "rate": 0.0
+        }
+      ]
+    },
+    {
+      "id": "singapore.gains_tax_nonresident",
+      "slot": "gains_tax_nonresident",
+      "title": "Tax on gain from selling a home",
+      "value": 0.0,
+      "unit": "share of the gain",
+      "formula": "No income tax on a capital gain from selling Singapore property; tax applies only if IRAS treats the person as trading in properties.",
+      "applies_to": "Individual (resident or not) selling Singapore property held as an investment.",
+      "payer": "seller",
+      "effective_from": null,
+      "effective_from_basis": "General rule stated by IRAS; no start date given.",
+      "effective_to": null,
+      "sources": [
+        {
+          "id": "iras_gains",
+          "where": "Gains generally not taxable"
+        }
+      ],
+      "kind": "primary",
+      "checked": "2026-12-17",
+      "quote": "Gains derived from the sale of a property in Singapore as it is a capital gain.",
+      "note": "IRAS assesses trading by criteria such as frequency of deals, holding period and motive. A five-year buy-to-let is not presumed trading, but IRAS decides case by case. SSD (see sale_tax_seller) is the holding-period charge."
+    }
+  ],
+  "sources": {
+    "iras_bsd": {
+      "title": "Buyer's Stamp Duty (BSD)",
+      "publisher": "Inland Revenue Authority of Singapore",
+      "url": "https://www.iras.gov.sg/taxes/stamp-duty/for-property/buying-or-acquiring-property/buyer%27s-stamp-duty-%28bsd%29",
+      "doc_date": null,
+      "language": "en",
+      "checked": "2026-12-17",
+      "archive": null,
+      "archive_date": null,
+      "check": [
+        "BSD is computed based on the purchase price or market value of the property, whichever is higher.",
+        "On or after 15 Feb 2023",
+        "Next $1,500,000"
+      ]
+    },
+    "iras_absd": {
+      "title": "Additional Buyer's Stamp Duty (ABSD)",
+      "publisher": "Inland Revenue Authority of Singapore",
+      "url": "https://www.iras.gov.sg/taxes/stamp-duty/for-property/buying-or-acquiring-property/additional-buyer%27s-stamp-duty-%28absd%29",
+      "doc_date": null,
+      "language": "en",
+      "checked": "2026-12-17",
+      "archive": null,
+      "archive_date": null,
+      "check": [
+        "ABSD rates on or after 27 Apr 2023",
+        "Foreigners (FR) buying any residential property",
+        "BSD and ABSD must be paid within 14 days after the date of the signed Contract or Agreement."
+      ]
+    },
+    "iras_ssd": {
+      "title": "Seller's Stamp Duty (SSD) for Residential Property",
+      "publisher": "Inland Revenue Authority of Singapore",
+      "url": "https://www.iras.gov.sg/taxes/stamp-duty/for-property/selling-or-disposing-property/seller%27s-stamp-duty-%28ssd%29-for-residential-property",
+      "doc_date": null,
+      "language": "en",
+      "checked": "2026-12-17",
+      "archive": null,
+      "archive_date": null,
+      "check": [
+        "These changes will take effect for all residential properties purchased on and after 4 July 2025.",
+        "No SSD payable"
+      ]
+    },
+    "sla_fees": {
+      "title": "Fees for Property Registration Services",
+      "publisher": "Singapore Land Authority",
+      "url": "https://www.sla.gov.sg/regulatory/property-ownership/fees-for-property-registration-services/",
+      "doc_date": "2025-09-17",
+      "language": "en",
+      "checked": "2026-12-17",
+      "archive": null,
+      "archive_date": null,
+      "check": [
+        "Fees payable (inclusive of GST)",
+        "Registration or notification of each of the following instruments:",
+        "$ 68.30"
+      ]
+    },
+    "sla_foreign_ownership": {
+      "title": "Foreign ownership of property",
+      "publisher": "Singapore Land Authority",
+      "url": "https://www.sla.gov.sg/regulatory/foreign-ownership-of-property/",
+      "doc_date": "2025-08-20",
+      "language": "en",
+      "checked": "2026-12-17",
+      "archive": null,
+      "archive_date": null,
+      "check": [
+        "Types of property for which a foreign person can purchase without approval under the Residential Property Act",
+        "Condominium unit;",
+        "Flat unit;"
+      ]
+    },
+    "iras_ptax_rates": {
+      "title": "Property Tax Rates",
+      "publisher": "Inland Revenue Authority of Singapore",
+      "url": "https://www.iras.gov.sg/taxes/property-tax/property-owners/property-tax-rates",
+      "doc_date": null,
+      "language": "en",
+      "checked": "2026-12-17",
+      "archive": null,
+      "archive_date": null,
+      "check": [
+        "Non-Owner-Occupier Residential Tax Rates (for non-owner-occupied residential properties)",
+        "Effective 1 Jan 2024",
+        "Above $60,000"
+      ]
+    },
+    "iras_annual_value": {
+      "title": "Annual Value",
+      "publisher": "Inland Revenue Authority of Singapore",
+      "url": "https://www.iras.gov.sg/taxes/property-tax/property-owners/annual-value",
+      "doc_date": null,
+      "language": "en",
+      "checked": "2026-12-17",
+      "archive": null,
+      "archive_date": null,
+      "check": [
+        "The AV of buildings is the estimated gross annual rent of the property if it were to be rented out"
+      ]
+    },
+    "iras_rented_out": {
+      "title": "Income from property rented out",
+      "publisher": "Inland Revenue Authority of Singapore",
+      "url": "https://www.iras.gov.sg/taxes/individual-income-tax/my-situation/i-have-rented-out-my-property",
+      "doc_date": null,
+      "language": "en",
+      "checked": "2026-12-17",
+      "archive": null,
+      "archive_date": null,
+      "check": [
+        "Property tax is a tax on property ownership.",
+        "deemed rental expenses calculated based on 15% of the gross rent"
+      ]
+    },
+    "iras_income_rates": {
+      "title": "Individual Income Tax rates",
+      "publisher": "Inland Revenue Authority of Singapore",
+      "url": "https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-residency-and-tax-rates/individual-income-tax-rates",
+      "doc_date": null,
+      "language": "en",
+      "checked": "2026-12-17",
+      "archive": null,
+      "archive_date": null,
+      "check": [
+        "The tax rate for non-resident individuals is currently at 24%.",
+        "Before YA 2024, the tax rate was 22% for non-resident individuals"
+      ]
+    },
+    "iras_gains": {
+      "title": "Gains from sale of property, shares and financial instruments",
+      "publisher": "Inland Revenue Authority of Singapore",
+      "url": "https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/what-is-taxable-what-is-not/gains-from-sale-of-property-shares-and-financial-instruments",
+      "doc_date": null,
+      "language": "en",
+      "checked": "2026-12-17",
+      "archive": null,
+      "archive_date": null,
+      "check": [
+        "Gains derived from the sale of a property in Singapore as it is a capital gain.",
+        "The gains may be taxable if you buy and sell property with a profit-seeking motive"
+      ]
+    }
+  },
+  "gaps": [
+    {
+      "slot": "withholding_on_rent",
+      "why": "IRAS's list of non-resident individual income subject to withholding does not include rent (rent is assessed via the tax return), but no official page states that rent is not subject to withholding.",
+      "tried": [
+        "https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-residency-and-tax-rates/individual-income-tax-rates"
+      ]
+    },
+    {
+      "slot": "withholding_on_sale",
+      "why": "No official page found on withholding from sale proceeds of a non-resident seller; none listed among IRAS withholding types.",
+      "tried": [
+        "https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-residency-and-tax-rates/individual-income-tax-rates"
+      ]
+    },
+    {
+      "slot": "owner_running_charges",
+      "why": "Condominium maintenance fees are set by each management corporation (MCST); no official figure.",
+      "tried": []
+    },
+    {
+      "slot": "other_owner_taxes",
+      "why": "No other recurring owner tax found beyond property tax.",
+      "tried": [
+        "https://www.iras.gov.sg/taxes/property-tax"
+      ]
+    }
+  ],
+  "model": {
+    "terms": [
+      {
+        "id": "buy.bsd",
+        "label": "Buyer's Stamp Duty",
+        "record": "singapore.transfer_tax",
+        "stage": "buy",
+        "calc": {
+          "type": "progressive",
+          "bands": [
+            [
+              180000,
+              0.01
+            ],
+            [
+              360000,
+              0.02
+            ],
+            [
+              1000000,
+              0.03
+            ],
+            [
+              1500000,
+              0.04
+            ],
+            [
+              3000000,
+              0.05
+            ],
+            [
+              null,
+              0.06
+            ]
+          ]
+        }
+      },
+      {
+        "id": "buy.absd",
+        "label": "Additional Buyer's Stamp Duty for a foreigner (60%)",
+        "record": "singapore.foreign_buyer_surcharge",
+        "stage": "buy",
+        "calc": {
+          "type": "rate",
+          "rate": 0.6
+        },
+        "assumption": "Singapore: the buyer's nationality has no free trade agreement giving citizen treatment (US citizens, for example, are treated as citizens)."
+      },
+      {
+        "id": "buy.sla",
+        "label": "Singapore Land Authority registration fee",
+        "record": "singapore.registration_fees",
+        "stage": "buy",
+        "group": "fee",
+        "calc": {
+          "type": "fixed",
+          "amount": 68.3
+        }
+      },
+      {
+        "id": "year.property_tax",
+        "label": "Property tax on a let home (12-36% of Annual Value)",
+        "record": "singapore.annual_property_tax",
+        "stage": "year",
+        "base": "rent",
+        "deductible": true,
+        "calc": {
+          "type": "progressive",
+          "bands": [
+            [
+              30000,
+              0.12
+            ],
+            [
+              45000,
+              0.2
+            ],
+            [
+              60000,
+              0.28
+            ],
+            [
+              null,
+              0.36
+            ]
+          ]
+        },
+        "assumption": "Singapore: Annual Value is taken equal to the assumed rent; IRAS sets its own figure."
+      },
+      {
+        "id": "year.income_tax",
+        "label": "Tax on rent for a non-resident (24% of net rent)",
+        "record": "singapore.rent_tax_nonresident",
+        "stage": "year",
+        "base": "net_rent",
+        "calc": {
+          "type": "rate",
+          "rate": 0.24
+        },
+        "assumption": "Singapore: actual expenses are claimed (property tax, and the building charge if included); no mortgage interest."
+      }
+    ]
+  }
+}

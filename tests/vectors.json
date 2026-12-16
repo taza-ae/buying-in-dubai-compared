@@ -1,0 +1,1729 @@
+{
+ "about": "Shared test cases for python/ and js/. Amounts in local currency except totals_usd.",
+ "hand_checked": [
+  {
+   "place": "dubai",
+   "options": {},
+   "total_local": 163318.68,
+   "working": "buyer 2% of AED 3,672,500 = 73,450; title deed, map, knowledge, innovation and trustee fees 4,720; seller 2% of 3,672,500 x 1.03^5 = 4,257,434.06 -> 85,148.68"
+  },
+  {
+   "place": "london",
+   "options": {},
+   "lines": {
+    "buy.sdlt": 44857.53,
+    "year.income_tax": 40667.9
+   },
+   "working": "price GBP 783,679; SDLT 125,000x2% + 125,000x4% + 533,679x7% = 44,857.53; rent 39,183.95 a year: 37,700x20% + 1,483.95x40% = 8,133.58 x 5"
+  },
+  {
+   "place": "singapore",
+   "options": {},
+   "lines": {
+    "buy.absd": 781614.6,
+    "year.property_tax": 63242.19,
+    "year.income_tax": 62983.33
+   },
+   "working": "price SGD 1,302,691; ABSD 60%; AV = rent 65,134.55: 30,000x12% + 15,000x20% + 15,000x28% + 5,134.55x36% = 12,648.44; rent tax 24% x (65,134.55 - 12,648.44) = 12,596.67"
+  },
+  {
+   "place": "new_york",
+   "options": {},
+   "total_local": 91679.62,
+   "working": "rent 50,000: federal 12,400x10% + 37,600x12% = 5,752; NYS 8,500x3.9% + 3,200x4.4% + 2,200x5.15% + 36,100x5.4% = 2,535; x5 = 41,435. Sale 1,159,274.07: RPTT 1.425% = 16,519.66, NYS 0.4% = 4,637.10. Gain 1,159,274.07 - 1,000,000 - 10,167 - 21,156.76 = 127,950.31: federal (127,950.31-48,350)x15% = 11,940.05; NYS on the same = 6,980.43"
+  },
+  {
+   "place": "paris",
+   "options": {},
+   "lines": {
+    "buy.dmto": 59029.32,
+    "year.income_tax": 55277.75,
+    "year.social": 40171.89
+   },
+   "working": "price EUR 934,230 x 6.3185% = 59,028.82; rent 46,711.50 a year: 29,579x20% + 17,132.50x30% = 11,055.55 a year; social 17.2% of 46,711.50 = 8,034.378 a year, x5 = 40,171.89"
+  }
+ ],
+ "calc": [
+  {
+   "calc": {
+    "type": "progressive",
+    "bands": [
+     [
+      125000,
+      0.02
+     ],
+     [
+      250000,
+      0.04
+     ],
+     [
+      null,
+      0.07
+     ]
+    ]
+   },
+   "base": 300000,
+   "expect": 11000.0
+  },
+  {
+   "calc": {
+    "type": "slab",
+    "bands": [
+     [
+      100000,
+      0.01,
+      0
+     ],
+     [
+      null,
+      0.06,
+      5000
+     ]
+    ]
+   },
+   "base": 200000,
+   "expect": 7000.0
+  },
+  {
+   "calc": {
+    "type": "band_fixed",
+    "bands": [
+     [
+      500000,
+      150
+     ],
+     [
+      null,
+      500
+     ]
+    ]
+   },
+   "base": 500000,
+   "expect": 150
+  },
+  {
+   "calc": {
+    "type": "rate",
+    "rate": 0.04
+   },
+   "base": 3672500,
+   "expect": 146900.0
+  }
+ ],
+ "scenarios": [
+  {
+   "place": "dubai",
+   "options": {},
+   "totals": {
+    "buy": 78170.0,
+    "hold": 0.0,
+    "sell": 85148.68,
+    "all": 163318.68
+   },
+   "totals_usd": {
+    "buy": 21285.23,
+    "hold": 0.0,
+    "sell": 23185.48,
+    "all": 44470.71
+   },
+   "lines": {
+    "buy.transfer": 73450.0,
+    "buy.fees": 4720.0,
+    "sell.transfer": 85148.68
+   },
+   "withheld": {}
+  },
+  {
+   "place": "dubai",
+   "options": {
+    "include_charges": true
+   },
+   "totals": {
+    "buy": 78170.0,
+    "hold": 225858.75,
+    "sell": 85148.68,
+    "all": 389177.43
+   },
+   "totals_usd": {
+    "buy": 21285.23,
+    "hold": 61500.0,
+    "sell": 23185.48,
+    "all": 105970.71
+   },
+   "lines": {
+    "buy.transfer": 73450.0,
+    "buy.fees": 4720.0,
+    "year.charges": 225858.75,
+    "sell.transfer": 85148.68
+   },
+   "withheld": {}
+  },
+  {
+   "place": "dubai",
+   "options": {
+    "price_usd": 400000,
+    "growth": 0.0
+   },
+   "totals": {
+    "buy": 34100.0,
+    "hold": 0.0,
+    "sell": 29380.0,
+    "all": 63480.0
+   },
+   "totals_usd": {
+    "buy": 9285.23,
+    "hold": 0.0,
+    "sell": 8000.0,
+    "all": 17285.23
+   },
+   "lines": {
+    "buy.transfer": 29380.0,
+    "buy.fees": 4720.0,
+    "sell.transfer": 29380.0
+   },
+   "withheld": {}
+  },
+  {
+   "place": "dubai",
+   "options": {
+    "price_usd": 2500000,
+    "gross_yield": 0.04,
+    "growth": 0.05,
+    "years": 10
+   },
+   "totals": {
+    "buy": 188345.0,
+    "hold": 0.0,
+    "sell": 299105.78,
+    "all": 487450.78
+   },
+   "totals_usd": {
+    "buy": 51285.23,
+    "hold": 0.0,
+    "sell": 81444.73,
+    "all": 132729.96
+   },
+   "lines": {
+    "buy.transfer": 183625.0,
+    "buy.fees": 4720.0,
+    "sell.transfer": 299105.78
+   },
+   "withheld": {}
+  },
+  {
+   "place": "dubai",
+   "options": {
+    "gross_yield": 0.07,
+    "growth": -0.02,
+    "agent_buy": 0.02,
+    "agent_sell": 0.02
+   },
+   "totals": {
+    "buy": 151620.0,
+    "hold": 0.0,
+    "sell": 132785.97,
+    "all": 284405.97
+   },
+   "totals_usd": {
+    "buy": 41285.23,
+    "hold": 0.0,
+    "sell": 36156.83,
+    "all": 77442.06
+   },
+   "lines": {
+    "buy.transfer": 73450.0,
+    "buy.fees": 4720.0,
+    "agent_buy": 73450.0,
+    "sell.transfer": 66392.98,
+    "agent_sell": 66392.98
+   },
+   "withheld": {}
+  },
+  {
+   "place": "dubai",
+   "options": {
+    "tax_value_share": 0.6,
+    "include_charges": true
+   },
+   "totals": {
+    "buy": 78170.0,
+    "hold": 225858.75,
+    "sell": 85148.68,
+    "all": 389177.43
+   },
+   "totals_usd": {
+    "buy": 21285.23,
+    "hold": 61500.0,
+    "sell": 23185.48,
+    "all": 105970.71
+   },
+   "lines": {
+    "buy.transfer": 73450.0,
+    "buy.fees": 4720.0,
+    "year.charges": 225858.75,
+    "sell.transfer": 85148.68
+   },
+   "withheld": {}
+  },
+  {
+   "place": "london",
+   "options": {},
+   "totals": {
+    "buy": 45152.53,
+    "hold": 40667.9,
+    "sell": 18400.13,
+    "all": 104220.56
+   },
+   "totals_usd": {
+    "buy": 57616.1,
+    "hold": 51893.57,
+    "sell": 23479.17,
+    "all": 132988.84
+   },
+   "lines": {
+    "buy.sdlt": 44857.53,
+    "buy.land_registry": 295.0,
+    "year.income_tax": 40667.9,
+    "gain.cgt": 18400.13
+   },
+   "withheld": {
+    "withheld.nrl": 39183.95
+   }
+  },
+  {
+   "place": "london",
+   "options": {
+    "include_charges": true
+   },
+   "totals": {
+    "buy": 45152.53,
+    "hold": 40667.9,
+    "sell": 18400.13,
+    "all": 104220.56
+   },
+   "totals_usd": {
+    "buy": 57616.1,
+    "hold": 51893.57,
+    "sell": 23479.17,
+    "all": 132988.84
+   },
+   "lines": {
+    "buy.sdlt": 44857.53,
+    "buy.land_registry": 295.0,
+    "year.income_tax": 40667.9,
+    "gain.cgt": 18400.13
+   },
+   "withheld": {
+    "withheld.nrl": 39183.95
+   }
+  },
+  {
+   "place": "london",
+   "options": {
+    "price_usd": 400000,
+    "growth": 0.0
+   },
+   "totals": {
+    "buy": 12093.01,
+    "hold": 15673.58,
+    "sell": 0.0,
+    "all": 27766.59
+   },
+   "totals_usd": {
+    "buy": 15431.08,
+    "hold": 20000.0,
+    "sell": 0.0,
+    "all": 35431.08
+   },
+   "lines": {
+    "buy.sdlt": 11943.01,
+    "buy.land_registry": 150.0,
+    "year.income_tax": 15673.58,
+    "gain.cgt": 0.0
+   },
+   "withheld": {
+    "withheld.nrl": 15673.58
+   }
+  },
+  {
+   "place": "london",
+   "options": {
+    "price_usd": 2500000,
+    "gross_yield": 0.04,
+    "growth": 0.05,
+    "years": 10
+   },
+   "totals": {
+    "buy": 188537.65,
+    "hold": 238071.6,
+    "sell": 249741.87,
+    "all": 676351.12
+   },
+   "totals_usd": {
+    "buy": 240580.2,
+    "hold": 303787.14,
+    "sell": 318678.78,
+    "all": 863046.12
+   },
+   "lines": {
+    "buy.sdlt": 188037.65,
+    "buy.land_registry": 500.0,
+    "year.income_tax": 238071.6,
+    "gain.cgt": 249741.87
+   },
+   "withheld": {
+    "withheld.nrl": 156735.8
+   }
+  },
+  {
+   "place": "london",
+   "options": {
+    "gross_yield": 0.07,
+    "growth": -0.02,
+    "agent_buy": 0.02,
+    "agent_sell": 0.02
+   },
+   "totals": {
+    "buy": 60826.11,
+    "hold": 72015.06,
+    "sell": 14167.67,
+    "all": 147008.84
+   },
+   "totals_usd": {
+    "buy": 77616.1,
+    "hold": 91893.57,
+    "sell": 18078.42,
+    "all": 187588.09
+   },
+   "lines": {
+    "buy.sdlt": 44857.53,
+    "buy.land_registry": 295.0,
+    "agent_buy": 15673.58,
+    "year.income_tax": 72015.06,
+    "agent_sell": 14167.67,
+    "gain.cgt": 0.0
+   },
+   "withheld": {
+    "withheld.nrl": 54857.53
+   }
+  },
+  {
+   "place": "london",
+   "options": {
+    "tax_value_share": 0.6,
+    "include_charges": true
+   },
+   "totals": {
+    "buy": 45152.53,
+    "hold": 40667.9,
+    "sell": 18400.13,
+    "all": 104220.56
+   },
+   "totals_usd": {
+    "buy": 57616.1,
+    "hold": 51893.57,
+    "sell": 23479.17,
+    "all": 132988.84
+   },
+   "lines": {
+    "buy.sdlt": 44857.53,
+    "buy.land_registry": 295.0,
+    "year.income_tax": 40667.9,
+    "gain.cgt": 18400.13
+   },
+   "withheld": {
+    "withheld.nrl": 39183.95
+   }
+  },
+  {
+   "place": "singapore",
+   "options": {},
+   "totals": {
+    "buy": 818390.54,
+    "hold": 126225.52,
+    "sell": 0.0,
+    "all": 944616.06
+   },
+   "totals_usd": {
+    "buy": 628230.75,
+    "hold": 96895.98,
+    "sell": 0.0,
+    "all": 725126.73
+   },
+   "lines": {
+    "buy.bsd": 36707.64,
+    "buy.absd": 781614.6,
+    "buy.sla": 68.3,
+    "year.property_tax": 63242.19,
+    "year.income_tax": 62983.33
+   },
+   "withheld": {}
+  },
+  {
+   "place": "singapore",
+   "options": {
+    "include_charges": true
+   },
+   "totals": {
+    "buy": 818390.54,
+    "hold": 126225.52,
+    "sell": 0.0,
+    "all": 944616.06
+   },
+   "totals_usd": {
+    "buy": 628230.75,
+    "hold": 96895.98,
+    "sell": 0.0,
+    "all": 725126.73
+   },
+   "lines": {
+    "buy.bsd": 36707.64,
+    "buy.absd": 781614.6,
+    "buy.sla": 68.3,
+    "year.property_tax": 63242.19,
+    "year.income_tax": 62983.33
+   },
+   "withheld": {}
+  },
+  {
+   "place": "singapore",
+   "options": {
+    "price_usd": 400000,
+    "growth": 0.0
+   },
+   "totals": {
+    "buy": 322946.43,
+    "hold": 43145.13,
+    "sell": 0.0,
+    "all": 366091.56
+   },
+   "totals_usd": {
+    "buy": 247907.16,
+    "hold": 33120.0,
+    "sell": 0.0,
+    "all": 281027.16
+   },
+   "lines": {
+    "buy.bsd": 10232.29,
+    "buy.absd": 312645.84,
+    "buy.sla": 68.3,
+    "year.property_tax": 15632.29,
+    "year.income_tax": 27512.83
+   },
+   "withheld": {}
+  },
+  {
+   "place": "singapore",
+   "options": {
+    "price_usd": 2500000,
+    "gross_yield": 0.04,
+    "growth": 0.05,
+    "years": 10
+   },
+   "totals": {
+    "buy": 2089108.45,
+    "hold": 586982.1,
+    "sell": 0.0,
+    "all": 2676090.55
+   },
+   "totals_usd": {
+    "buy": 1603686.87,
+    "hold": 450591.97,
+    "sell": 0.0,
+    "all": 2054278.83
+   },
+   "lines": {
+    "buy.bsd": 135003.65,
+    "buy.absd": 1954036.5,
+    "buy.sla": 68.3,
+    "year.property_tax": 360968.76,
+    "year.income_tax": 226013.34
+   },
+   "withheld": {}
+  },
+  {
+   "place": "singapore",
+   "options": {
+    "gross_yield": 0.07,
+    "growth": -0.02,
+    "agent_buy": 0.02,
+    "agent_sell": 0.02
+   },
+   "totals": {
+    "buy": 844444.36,
+    "hold": 193131.73,
+    "sell": 23550.59,
+    "all": 1061126.68
+   },
+   "totals_usd": {
+    "buy": 648230.75,
+    "hold": 148255.98,
+    "sell": 18078.42,
+    "all": 814565.15
+   },
+   "lines": {
+    "buy.bsd": 36707.64,
+    "buy.absd": 781614.6,
+    "buy.sla": 68.3,
+    "agent_buy": 26053.82,
+    "year.property_tax": 110139.07,
+    "year.income_tax": 82992.67,
+    "agent_sell": 23550.59
+   },
+   "withheld": {}
+  },
+  {
+   "place": "singapore",
+   "options": {
+    "tax_value_share": 0.6,
+    "include_charges": true
+   },
+   "totals": {
+    "buy": 818390.54,
+    "hold": 126225.52,
+    "sell": 0.0,
+    "all": 944616.06
+   },
+   "totals_usd": {
+    "buy": 628230.75,
+    "hold": 96895.98,
+    "sell": 0.0,
+    "all": 725126.73
+   },
+   "lines": {
+    "buy.bsd": 36707.64,
+    "buy.absd": 781614.6,
+    "buy.sla": 68.3,
+    "year.property_tax": 63242.19,
+    "year.income_tax": 62983.33
+   },
+   "withheld": {}
+  },
+  {
+   "place": "riyadh",
+   "options": {},
+   "totals": {
+    "buy": 0.0,
+    "hold": 0.0,
+    "sell": 304309.44,
+    "all": 304309.44
+   },
+   "totals_usd": {
+    "buy": 0.0,
+    "hold": 0.0,
+    "sell": 81149.19,
+    "all": 81149.19
+   },
+   "lines": {
+    "buy.rett": 0.0,
+    "sell.rett": 217363.89,
+    "sell.rega": 86945.56
+   },
+   "withheld": {}
+  },
+  {
+   "place": "riyadh",
+   "options": {
+    "include_charges": true
+   },
+   "totals": {
+    "buy": 0.0,
+    "hold": 0.0,
+    "sell": 304309.44,
+    "all": 304309.44
+   },
+   "totals_usd": {
+    "buy": 0.0,
+    "hold": 0.0,
+    "sell": 81149.19,
+    "all": 81149.19
+   },
+   "lines": {
+    "buy.rett": 0.0,
+    "sell.rett": 217363.89,
+    "sell.rega": 86945.56
+   },
+   "withheld": {}
+  },
+  {
+   "place": "riyadh",
+   "options": {
+    "price_usd": 400000,
+    "growth": 0.0
+   },
+   "totals": {
+    "buy": 0.0,
+    "hold": 0.0,
+    "sell": 105000.0,
+    "all": 105000.0
+   },
+   "totals_usd": {
+    "buy": 0.0,
+    "hold": 0.0,
+    "sell": 28000.0,
+    "all": 28000.0
+   },
+   "lines": {
+    "buy.rett": 0.0,
+    "sell.rett": 75000.0,
+    "sell.rega": 30000.0
+   },
+   "withheld": {}
+  },
+  {
+   "place": "riyadh",
+   "options": {
+    "price_usd": 2500000,
+    "gross_yield": 0.04,
+    "growth": 0.05,
+    "years": 10
+   },
+   "totals": {
+    "buy": 0.0,
+    "hold": 0.0,
+    "sell": 1068962.1,
+    "all": 1068962.1
+   },
+   "totals_usd": {
+    "buy": 0.0,
+    "hold": 0.0,
+    "sell": 285056.56,
+    "all": 285056.56
+   },
+   "lines": {
+    "buy.rett": 0.0,
+    "sell.rett": 763544.36,
+    "sell.rega": 305417.74
+   },
+   "withheld": {}
+  },
+  {
+   "place": "riyadh",
+   "options": {
+    "gross_yield": 0.07,
+    "growth": -0.02,
+    "agent_buy": 0.02,
+    "agent_sell": 0.02
+   },
+   "totals": {
+    "buy": 75000.0,
+    "hold": 0.0,
+    "sell": 305073.27,
+    "all": 380073.27
+   },
+   "totals_usd": {
+    "buy": 20000.0,
+    "hold": 0.0,
+    "sell": 81352.87,
+    "all": 101352.87
+   },
+   "lines": {
+    "buy.rett": 0.0,
+    "agent_buy": 75000.0,
+    "sell.rett": 169485.15,
+    "sell.rega": 67794.06,
+    "agent_sell": 67794.06
+   },
+   "withheld": {}
+  },
+  {
+   "place": "riyadh",
+   "options": {
+    "tax_value_share": 0.6,
+    "include_charges": true
+   },
+   "totals": {
+    "buy": 0.0,
+    "hold": 0.0,
+    "sell": 304309.44,
+    "all": 304309.44
+   },
+   "totals_usd": {
+    "buy": 0.0,
+    "hold": 0.0,
+    "sell": 81149.19,
+    "all": 81149.19
+   },
+   "lines": {
+    "buy.rett": 0.0,
+    "sell.rett": 217363.89,
+    "sell.rega": 86945.56
+   },
+   "withheld": {}
+  },
+  {
+   "place": "abu_dhabi",
+   "options": {},
+   "totals": {
+    "buy": 37600.0,
+    "hold": 0.0,
+    "sell": 42574.34,
+    "all": 80174.34
+   },
+   "totals_usd": {
+    "buy": 10238.26,
+    "hold": 0.0,
+    "sell": 11592.74,
+    "all": 21831.0
+   },
+   "lines": {
+    "buy.transfer": 36725.0,
+    "buy.fees": 875.0,
+    "sell.transfer": 42574.34
+   },
+   "withheld": {}
+  },
+  {
+   "place": "abu_dhabi",
+   "options": {
+    "include_charges": true
+   },
+   "totals": {
+    "buy": 37600.0,
+    "hold": 0.0,
+    "sell": 42574.34,
+    "all": 80174.34
+   },
+   "totals_usd": {
+    "buy": 10238.26,
+    "hold": 0.0,
+    "sell": 11592.74,
+    "all": 21831.0
+   },
+   "lines": {
+    "buy.transfer": 36725.0,
+    "buy.fees": 875.0,
+    "sell.transfer": 42574.34
+   },
+   "withheld": {}
+  },
+  {
+   "place": "abu_dhabi",
+   "options": {
+    "price_usd": 400000,
+    "growth": 0.0
+   },
+   "totals": {
+    "buy": 15565.0,
+    "hold": 0.0,
+    "sell": 14690.0,
+    "all": 30255.0
+   },
+   "totals_usd": {
+    "buy": 4238.26,
+    "hold": 0.0,
+    "sell": 4000.0,
+    "all": 8238.26
+   },
+   "lines": {
+    "buy.transfer": 14690.0,
+    "buy.fees": 875.0,
+    "sell.transfer": 14690.0
+   },
+   "withheld": {}
+  },
+  {
+   "place": "abu_dhabi",
+   "options": {
+    "price_usd": 2500000,
+    "gross_yield": 0.04,
+    "growth": 0.05,
+    "years": 10
+   },
+   "totals": {
+    "buy": 92687.5,
+    "hold": 0.0,
+    "sell": 149552.89,
+    "all": 242240.39
+   },
+   "totals_usd": {
+    "buy": 25238.26,
+    "hold": 0.0,
+    "sell": 40722.37,
+    "all": 65960.62
+   },
+   "lines": {
+    "buy.transfer": 91812.5,
+    "buy.fees": 875.0,
+    "sell.transfer": 149552.89
+   },
+   "withheld": {}
+  },
+  {
+   "place": "abu_dhabi",
+   "options": {
+    "gross_yield": 0.07,
+    "growth": -0.02,
+    "agent_buy": 0.02,
+    "agent_sell": 0.02
+   },
+   "totals": {
+    "buy": 111050.0,
+    "hold": 0.0,
+    "sell": 99589.47,
+    "all": 210639.47
+   },
+   "totals_usd": {
+    "buy": 30238.26,
+    "hold": 0.0,
+    "sell": 27117.62,
+    "all": 57355.88
+   },
+   "lines": {
+    "buy.transfer": 36725.0,
+    "buy.fees": 875.0,
+    "agent_buy": 73450.0,
+    "sell.transfer": 33196.49,
+    "agent_sell": 66392.98
+   },
+   "withheld": {}
+  },
+  {
+   "place": "abu_dhabi",
+   "options": {
+    "tax_value_share": 0.6,
+    "include_charges": true
+   },
+   "totals": {
+    "buy": 37600.0,
+    "hold": 0.0,
+    "sell": 42574.34,
+    "all": 80174.34
+   },
+   "totals_usd": {
+    "buy": 10238.26,
+    "hold": 0.0,
+    "sell": 11592.74,
+    "all": 21831.0
+   },
+   "lines": {
+    "buy.transfer": 36725.0,
+    "buy.fees": 875.0,
+    "sell.transfer": 42574.34
+   },
+   "withheld": {}
+  },
+  {
+   "place": "lisbon",
+   "options": {},
+   "totals": {
+    "buy": 77541.09,
+    "hold": 58389.38,
+    "sell": 8075.6,
+    "all": 144006.06
+   },
+   "totals_usd": {
+    "buy": 83000.0,
+    "hold": 62500.0,
+    "sell": 8644.12,
+    "all": 154144.12
+   },
+   "lines": {
+    "buy.imt": 70067.25,
+    "buy.stamp": 7473.84,
+    "year.income_tax": 58389.38,
+    "gain.irs": 8075.6
+   },
+   "withheld": {}
+  },
+  {
+   "place": "lisbon",
+   "options": {
+    "include_charges": true
+   },
+   "totals": {
+    "buy": 77541.09,
+    "hold": 58389.38,
+    "sell": 8075.6,
+    "all": 144006.06
+   },
+   "totals_usd": {
+    "buy": 83000.0,
+    "hold": 62500.0,
+    "sell": 8644.12,
+    "all": 154144.12
+   },
+   "lines": {
+    "buy.imt": 70067.25,
+    "buy.stamp": 7473.84,
+    "year.income_tax": 58389.38,
+    "gain.irs": 8075.6
+   },
+   "withheld": {}
+  },
+  {
+   "place": "lisbon",
+   "options": {
+    "price_usd": 400000,
+    "growth": 0.0
+   },
+   "totals": {
+    "buy": 31016.44,
+    "hold": 23355.75,
+    "sell": 0.0,
+    "all": 54372.19
+   },
+   "totals_usd": {
+    "buy": 33200.0,
+    "hold": 25000.0,
+    "sell": 0.0,
+    "all": 58200.0
+   },
+   "lines": {
+    "buy.imt": 28026.9,
+    "buy.stamp": 2989.54,
+    "year.income_tax": 23355.75,
+    "gain.irs": 0.0
+   },
+   "withheld": {}
+  },
+  {
+   "place": "lisbon",
+   "options": {
+    "price_usd": 2500000,
+    "gross_yield": 0.04,
+    "growth": 0.05,
+    "years": 10
+   },
+   "totals": {
+    "buy": 193852.73,
+    "hold": 233557.5,
+    "sell": 294436.03,
+    "all": 721846.25
+   },
+   "totals_usd": {
+    "buy": 207500.0,
+    "hold": 250000.0,
+    "sell": 315164.39,
+    "all": 772664.39
+   },
+   "lines": {
+    "buy.imt": 175168.13,
+    "buy.stamp": 18684.6,
+    "year.income_tax": 233557.5,
+    "gain.irs": 294436.03
+   },
+   "withheld": {}
+  },
+  {
+   "place": "lisbon",
+   "options": {
+    "gross_yield": 0.07,
+    "growth": -0.02,
+    "agent_buy": 0.02,
+    "agent_sell": 0.02
+   },
+   "totals": {
+    "buy": 96225.69,
+    "hold": 81745.13,
+    "sell": 16889.4,
+    "all": 194860.21
+   },
+   "totals_usd": {
+    "buy": 103000.0,
+    "hold": 87500.0,
+    "sell": 18078.42,
+    "all": 208578.42
+   },
+   "lines": {
+    "buy.imt": 70067.25,
+    "buy.stamp": 7473.84,
+    "agent_buy": 18684.6,
+    "year.income_tax": 81745.13,
+    "agent_sell": 16889.4,
+    "gain.irs": 0.0
+   },
+   "withheld": {}
+  },
+  {
+   "place": "lisbon",
+   "options": {
+    "tax_value_share": 0.6,
+    "include_charges": true
+   },
+   "totals": {
+    "buy": 77541.09,
+    "hold": 64695.43,
+    "sell": 8075.6,
+    "all": 150312.11
+   },
+   "totals_usd": {
+    "buy": 83000.0,
+    "hold": 69250.0,
+    "sell": 8644.12,
+    "all": 160894.12
+   },
+   "lines": {
+    "buy.imt": 70067.25,
+    "buy.stamp": 7473.84,
+    "year.imi": 8408.07,
+    "year.aimi": 0.0,
+    "year.income_tax": 56287.36,
+    "gain.irs": 8075.6
+   },
+   "withheld": {}
+  },
+  {
+   "place": "madrid",
+   "options": {},
+   "totals": {
+    "buy": 57034.26,
+    "hold": 56053.8,
+    "sell": 17435.23,
+    "all": 130523.29
+   },
+   "totals_usd": {
+    "buy": 61049.49,
+    "hold": 60000.0,
+    "sell": 18662.67,
+    "all": 139712.16
+   },
+   "lines": {
+    "buy.itp": 56053.8,
+    "buy.notary": 625.96,
+    "buy.registry": 354.5,
+    "year.income_tax": 56053.8,
+    "gain.irnr": 17435.23
+   },
+   "withheld": {
+    "withheld.sale": 32490.86
+   }
+  },
+  {
+   "place": "madrid",
+   "options": {
+    "include_charges": true
+   },
+   "totals": {
+    "buy": 57034.26,
+    "hold": 56053.8,
+    "sell": 17435.23,
+    "all": 130523.29
+   },
+   "totals_usd": {
+    "buy": 61049.49,
+    "hold": 60000.0,
+    "sell": 18662.67,
+    "all": 139712.16
+   },
+   "lines": {
+    "buy.itp": 56053.8,
+    "buy.notary": 625.96,
+    "buy.registry": 354.5,
+    "year.income_tax": 56053.8,
+    "gain.irnr": 17435.23
+   },
+   "withheld": {
+    "withheld.sale": 32490.86
+   }
+  },
+  {
+   "place": "madrid",
+   "options": {
+    "price_usd": 400000,
+    "growth": 0.0
+   },
+   "totals": {
+    "buy": 23070.94,
+    "hold": 22421.52,
+    "sell": 0.0,
+    "all": 45492.46
+   },
+   "totals_usd": {
+    "buy": 24695.14,
+    "hold": 24000.0,
+    "sell": 0.0,
+    "all": 48695.14
+   },
+   "lines": {
+    "buy.itp": 22421.52,
+    "buy.notary": 423.02,
+    "buy.registry": 226.4,
+    "year.income_tax": 22421.52,
+    "gain.irnr": 0.0
+   },
+   "withheld": {
+    "withheld.sale": 11210.76
+   }
+  },
+  {
+   "place": "madrid",
+   "options": {
+    "price_usd": 2500000,
+    "gross_yield": 0.04,
+    "growth": 0.05,
+    "years": 10
+   },
+   "totals": {
+    "buy": 141780.6,
+    "hold": 224215.2,
+    "sell": 252139.49,
+    "all": 618135.3
+   },
+   "totals_usd": {
+    "buy": 151761.99,
+    "hold": 240000.0,
+    "sell": 269890.17,
+    "all": 661652.16
+   },
+   "lines": {
+    "buy.itp": 140134.5,
+    "buy.notary": 1025.34,
+    "buy.registry": 620.76,
+    "year.income_tax": 224215.2,
+    "gain.irnr": 252139.49
+   },
+   "withheld": {
+    "withheld.sale": 114132.17
+   }
+  },
+  {
+   "place": "madrid",
+   "options": {
+    "gross_yield": 0.07,
+    "growth": -0.02,
+    "agent_buy": 0.02,
+    "agent_sell": 0.02
+   },
+   "totals": {
+    "buy": 75718.86,
+    "hold": 78475.32,
+    "sell": 16889.4,
+    "all": 171083.58
+   },
+   "totals_usd": {
+    "buy": 81049.49,
+    "hold": 84000.0,
+    "sell": 18078.42,
+    "all": 183127.9
+   },
+   "lines": {
+    "buy.itp": 56053.8,
+    "buy.notary": 625.96,
+    "buy.registry": 354.5,
+    "agent_buy": 18684.6,
+    "year.income_tax": 78475.32,
+    "agent_sell": 16889.4,
+    "gain.irnr": 0.0
+   },
+   "withheld": {
+    "withheld.sale": 25334.1
+   }
+  },
+  {
+   "place": "madrid",
+   "options": {
+    "tax_value_share": 0.6,
+    "include_charges": true
+   },
+   "totals": {
+    "buy": 57034.26,
+    "hold": 67656.94,
+    "sell": 17435.23,
+    "all": 142126.43
+   },
+   "totals_usd": {
+    "buy": 61049.49,
+    "hold": 72420.0,
+    "sell": 18662.67,
+    "all": 152132.16
+   },
+   "lines": {
+    "buy.itp": 56053.8,
+    "buy.notary": 625.96,
+    "buy.registry": 354.5,
+    "year.ibi": 11603.14,
+    "year.income_tax": 56053.8,
+    "gain.irnr": 17435.23
+   },
+   "withheld": {
+    "withheld.sale": 32490.86
+   }
+  },
+  {
+   "place": "paris",
+   "options": {},
+   "totals": {
+    "buy": 69397.65,
+    "hold": 95449.64,
+    "sell": 30331.17,
+    "all": 195178.46
+   },
+   "totals_usd": {
+    "buy": 74283.26,
+    "hold": 102169.32,
+    "sell": 32466.49,
+    "all": 208919.07
+   },
+   "lines": {
+    "buy.dmto": 59029.32,
+    "buy.notary": 9434.1,
+    "buy.csi": 934.23,
+    "year.income_tax": 55277.75,
+    "year.social": 40171.89,
+    "gain.ir": 15086.18,
+    "gain.social": 13656.97,
+    "gain.surtax": 1588.02
+   },
+   "withheld": {}
+  },
+  {
+   "place": "paris",
+   "options": {
+    "include_charges": true
+   },
+   "totals": {
+    "buy": 69397.65,
+    "hold": 95449.64,
+    "sell": 30331.17,
+    "all": 195178.46
+   },
+   "totals_usd": {
+    "buy": 74283.26,
+    "hold": 102169.32,
+    "sell": 32466.49,
+    "all": 208919.07
+   },
+   "lines": {
+    "buy.dmto": 59029.32,
+    "buy.notary": 9434.1,
+    "buy.csi": 934.23,
+    "year.income_tax": 55277.75,
+    "year.social": 40171.89,
+    "gain.ir": 15086.18,
+    "gain.social": 13656.97,
+    "gain.surtax": 1588.02
+   },
+   "withheld": {}
+  },
+  {
+   "place": "paris",
+   "options": {
+    "price_usd": 400000,
+    "growth": 0.0
+   },
+   "totals": {
+    "buy": 28045.08,
+    "hold": 34753.36,
+    "sell": 0.0,
+    "all": 62798.44
+   },
+   "totals_usd": {
+    "buy": 30019.46,
+    "hold": 37200.0,
+    "sell": 0.0,
+    "all": 67219.46
+   },
+   "lines": {
+    "buy.dmto": 23611.73,
+    "buy.notary": 4059.66,
+    "buy.csi": 373.69,
+    "year.income_tax": 18684.6,
+    "year.social": 16068.76,
+    "gain.ir": 0.0,
+    "gain.social": 0.0,
+    "gain.surtax": 0.0
+   },
+   "withheld": {}
+  },
+  {
+   "place": "paris",
+   "options": {
+    "price_usd": 2500000,
+    "gross_yield": 0.04,
+    "growth": 0.05,
+    "years": 10
+   },
+   "totals": {
+    "buy": 172779.07,
+    "hold": 411377.56,
+    "sell": 546933.73,
+    "all": 1131090.36
+   },
+   "totals_usd": {
+    "buy": 184942.76,
+    "hold": 440338.63,
+    "sell": 585437.99,
+    "all": 1210719.38
+   },
+   "lines": {
+    "buy.dmto": 147573.31,
+    "buy.notary": 22870.19,
+    "buy.csi": 2335.58,
+    "year.income_tax": 250690.0,
+    "year.social": 160687.56,
+    "gain.ir": 246249.78,
+    "gain.social": 222920.86,
+    "gain.surtax": 77763.09
+   },
+   "withheld": {}
+  },
+  {
+   "place": "paris",
+   "options": {
+    "gross_yield": 0.07,
+    "growth": -0.02,
+    "agent_buy": 0.02,
+    "agent_sell": 0.02
+   },
+   "totals": {
+    "buy": 88082.25,
+    "hold": 139545.3,
+    "sell": 16889.4,
+    "all": 244516.94
+   },
+   "totals_usd": {
+    "buy": 94283.26,
+    "hold": 149369.32,
+    "sell": 18078.42,
+    "all": 261730.99
+   },
+   "lines": {
+    "buy.dmto": 59029.32,
+    "buy.notary": 9434.1,
+    "buy.csi": 934.23,
+    "agent_buy": 18684.6,
+    "year.income_tax": 83304.65,
+    "year.social": 56240.65,
+    "agent_sell": 16889.4,
+    "gain.ir": 0.0,
+    "gain.social": 0.0,
+    "gain.surtax": 0.0
+   },
+   "withheld": {}
+  },
+  {
+   "place": "paris",
+   "options": {
+    "tax_value_share": 0.6,
+    "include_charges": true
+   },
+   "totals": {
+    "buy": 69397.65,
+    "hold": 95449.64,
+    "sell": 30331.17,
+    "all": 195178.46
+   },
+   "totals_usd": {
+    "buy": 74283.26,
+    "hold": 102169.32,
+    "sell": 32466.49,
+    "all": 208919.07
+   },
+   "lines": {
+    "buy.dmto": 59029.32,
+    "buy.notary": 9434.1,
+    "buy.csi": 934.23,
+    "year.income_tax": 55277.75,
+    "year.social": 40171.89,
+    "gain.ir": 15086.18,
+    "gain.social": 13656.97,
+    "gain.surtax": 1588.02
+   },
+   "withheld": {}
+  },
+  {
+   "place": "new_york",
+   "options": {},
+   "totals": {
+    "buy": 10167.0,
+    "hold": 41435.0,
+    "sell": 40077.62,
+    "all": 91679.62
+   },
+   "totals_usd": {
+    "buy": 10167.0,
+    "hold": 41435.0,
+    "sell": 40077.62,
+    "all": 91679.62
+   },
+   "lines": {
+    "buy.mansion": 10000.0,
+    "buy.recording": 167.0,
+    "year.federal": 28760.0,
+    "year.state": 12675.0,
+    "sell.rptt": 16519.66,
+    "sell.nys": 4637.1,
+    "gain.federal": 11940.05,
+    "gain.state": 6980.82
+   },
+   "withheld": {
+    "withheld.firpta": 173891.11,
+    "withheld.nyc_rent": 75000.0
+   }
+  },
+  {
+   "place": "new_york",
+   "options": {
+    "include_charges": true
+   },
+   "totals": {
+    "buy": 10167.0,
+    "hold": 41435.0,
+    "sell": 40077.62,
+    "all": 91679.62
+   },
+   "totals_usd": {
+    "buy": 10167.0,
+    "hold": 41435.0,
+    "sell": 40077.62,
+    "all": 91679.62
+   },
+   "lines": {
+    "buy.mansion": 10000.0,
+    "buy.recording": 167.0,
+    "year.federal": 28760.0,
+    "year.state": 12675.0,
+    "sell.rptt": 16519.66,
+    "sell.nys": 4637.1,
+    "gain.federal": 11940.05,
+    "gain.state": 6980.82
+   },
+   "withheld": {
+    "withheld.firpta": 173891.11,
+    "withheld.nyc_rent": 75000.0
+   }
+  },
+  {
+   "place": "new_york",
+   "options": {
+    "price_usd": 400000,
+    "growth": 0.0
+   },
+   "totals": {
+    "buy": 167.0,
+    "hold": 15335.0,
+    "sell": 5600.0,
+    "all": 21102.0
+   },
+   "totals_usd": {
+    "buy": 167.0,
+    "hold": 15335.0,
+    "sell": 5600.0,
+    "all": 21102.0
+   },
+   "lines": {
+    "buy.mansion": 0.0,
+    "buy.recording": 167.0,
+    "year.federal": 10760.0,
+    "year.state": 4575.0,
+    "sell.rptt": 4000.0,
+    "sell.nys": 1600.0,
+    "gain.federal": 0.0,
+    "gain.state": 0.0
+   },
+   "withheld": {
+    "withheld.firpta": 60000.0,
+    "withheld.nyc_rent": 30000.0
+   }
+  },
+  {
+   "place": "new_york",
+   "options": {
+    "price_usd": 2500000,
+    "gross_yield": 0.04,
+    "growth": 0.05,
+    "years": 10
+   },
+   "totals": {
+    "buy": 31417.0,
+    "hold": 220437.5,
+    "sell": 449589.53,
+    "all": 701444.03
+   },
+   "totals_usd": {
+    "buy": 31417.0,
+    "hold": 220437.5,
+    "sell": 449589.53,
+    "all": 701444.03
+   },
+   "lines": {
+    "buy.mansion": 31250.0,
+    "buy.recording": 167.0,
+    "year.federal": 167120.0,
+    "year.state": 53317.5,
+    "sell.rptt": 58029.37,
+    "sell.nys": 26469.54,
+    "gain.federal": 257341.63,
+    "gain.state": 107748.99
+   },
+   "withheld": {
+    "withheld.firpta": 610835.49,
+    "withheld.nyc_rent": 300000.0
+   }
+  },
+  {
+   "place": "new_york",
+   "options": {
+    "gross_yield": 0.07,
+    "growth": -0.02,
+    "agent_buy": 0.02,
+    "agent_sell": 0.02
+   },
+   "totals": {
+    "buy": 30167.0,
+    "hold": 68635.0,
+    "sell": 34574.97,
+    "all": 133376.97
+   },
+   "totals_usd": {
+    "buy": 30167.0,
+    "hold": 68635.0,
+    "sell": 34574.97,
+    "all": 133376.97
+   },
+   "lines": {
+    "buy.mansion": 10000.0,
+    "buy.recording": 167.0,
+    "agent_buy": 20000.0,
+    "year.federal": 50560.0,
+    "year.state": 18075.0,
+    "sell.rptt": 12880.87,
+    "sell.nys": 3615.68,
+    "agent_sell": 18078.42,
+    "gain.federal": 0.0,
+    "gain.state": 0.0
+   },
+   "withheld": {
+    "withheld.firpta": 135588.12,
+    "withheld.nyc_rent": 105000.0
+   }
+  },
+  {
+   "place": "new_york",
+   "options": {
+    "tax_value_share": 0.6,
+    "include_charges": true
+   },
+   "totals": {
+    "buy": 10167.0,
+    "hold": 179963.87,
+    "sell": 40077.62,
+    "all": 230208.49
+   },
+   "totals_usd": {
+    "buy": 10167.0,
+    "hold": 179963.87,
+    "sell": 40077.62,
+    "all": 230208.49
+   },
+   "lines": {
+    "buy.mansion": 10000.0,
+    "buy.recording": 167.0,
+    "year.property_tax": 167710.5,
+    "year.federal": 8634.74,
+    "year.state": 3618.63,
+    "sell.rptt": 16519.66,
+    "sell.nys": 4637.1,
+    "gain.federal": 11940.05,
+    "gain.state": 6980.82
+   },
+   "withheld": {
+    "withheld.firpta": 173891.11,
+    "withheld.nyc_rent": 75000.0
+   }
+  },
+  {
+   "place": "dubai",
+   "options": {
+    "dubai_buyer_share": 1.0
+   },
+   "totals": {
+    "buy": 151620.0,
+    "hold": 0.0,
+    "sell": 0.0,
+    "all": 151620.0
+   },
+   "totals_usd": {
+    "buy": 41285.23,
+    "hold": 0.0,
+    "sell": 0.0,
+    "all": 41285.23
+   },
+   "lines": {
+    "buy.transfer": 146900.0,
+    "buy.fees": 4720.0,
+    "sell.transfer": 0.0
+   },
+   "withheld": {}
+  },
+  {
+   "place": "abu_dhabi",
+   "options": {
+    "abu_dhabi_buyer_share": 1.0
+   },
+   "totals": {
+    "buy": 74325.0,
+    "hold": 0.0,
+    "sell": 0.0,
+    "all": 74325.0
+   },
+   "totals_usd": {
+    "buy": 20238.26,
+    "hold": 0.0,
+    "sell": 0.0,
+    "all": 20238.26
+   },
+   "lines": {
+    "buy.transfer": 73450.0,
+    "buy.fees": 875.0,
+    "sell.transfer": 0.0
+   },
+   "withheld": {}
+  },
+  {
+   "place": "riyadh",
+   "options": {
+    "riyadh_buyer_share": 0.5
+   },
+   "totals": {
+    "buy": 93750.0,
+    "hold": 0.0,
+    "sell": 195627.5,
+    "all": 289377.5
+   },
+   "totals_usd": {
+    "buy": 25000.0,
+    "hold": 0.0,
+    "sell": 52167.33,
+    "all": 77167.33
+   },
+   "lines": {
+    "buy.rett": 93750.0,
+    "sell.rett": 108681.94,
+    "sell.rega": 86945.56
+   },
+   "withheld": {}
+  },
+  {
+   "place": "paris",
+   "options": {
+    "paris_rental_value_share": 0.4
+   },
+   "totals": {
+    "buy": 69397.65,
+    "hold": 100505.69,
+    "sell": 30331.17,
+    "all": 200234.51
+   },
+   "totals_usd": {
+    "buy": 74283.26,
+    "hold": 107581.32,
+    "sell": 32466.49,
+    "all": 214331.07
+   },
+   "lines": {
+    "buy.dmto": 59029.32,
+    "buy.notary": 9434.1,
+    "buy.csi": 934.23,
+    "year.taxe_fonciere": 9575.86,
+    "year.income_tax": 52404.99,
+    "year.social": 38524.84,
+    "gain.ir": 15086.18,
+    "gain.social": 13656.97,
+    "gain.surtax": 1588.02
+   },
+   "withheld": {}
+  }
+ ]
+}

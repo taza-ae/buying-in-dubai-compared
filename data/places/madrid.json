@@ -1,0 +1,721 @@
+{
+ "place": "madrid",
+ "name": "Madrid",
+ "country": "Spain",
+ "currency": "EUR",
+ "scope_note": "State taxes of Spain (IRNR, notary and registry tariffs), regional ITP of the Comunidad de Madrid, and municipal taxes of the city of Madrid (IBI, plusvalía, waste fee). Resale home, buyer and seller are non-resident individuals.",
+ "records": [
+  {
+   "id": "madrid.transfer_tax",
+   "slot": "transfer_tax",
+   "title": "Transfer tax on a resale home (ITP, Comunidad de Madrid)",
+   "value": 0.06,
+   "unit": "share of the taxable value",
+   "formula": "6% x taxable base. Base = cadastral reference value (valor de referencia) at the date of the deed, or the declared price if higher.",
+   "applies_to": "Onerous transfer of a resale (second-hand) home in the Comunidad de Madrid, buyer not a large family buying a main home",
+   "payer": "buyer (by law, whatever the contract says)",
+   "effective_from": "2014-01-01",
+   "effective_from_basis": "Art. 28 as amended by Ley 6/2013, in force from 01/01/2014 per the BOE consolidated text",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "boe_madrid_dl1_2010",
+     "where": "Art. 28 (tipo general inmuebles)"
+    },
+    {
+     "id": "boe_itpajd",
+     "where": "Art. 8.a (taxpayer = acquirer); art. 10.2 (base = valor de referencia or higher declared value)"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-17",
+   "quote": "se aplicará el tipo del 6 por 100",
+   "note": "Translation: 'the rate of 6 per 100 shall apply'. Reduced 4% (art. 29) applies only to a large family's main home, not this profile. New homes from a developer pay VAT and AJD instead (out of scope). Ley ITPAJD art. 8: 'the one who acquires' pays."
+  },
+  {
+   "id": "madrid.registration_fees",
+   "slot": "registration_fees",
+   "title": "Notary and Land Registry fees (official tariffs)",
+   "value": {
+    "notary_scale": "see formula",
+    "registry_scale": "see formula",
+    "reduction_each": 0.05
+   },
+   "unit": "EUR",
+   "formula": "Notary (RD 1426/1989, n.2.1) on the deed value: EUR 90.151816 up to 6,010.12; then 4.5 per mil to 30,050.61; 1.5 per mil to 60,101.21; 1 per mil to 150,253.03; 0.5 per mil to 601,012.10; 0.3 per mil to 6,010,121.04; above that free agreement; minus 5%. Registry (RD 1427/1989, n.2.1) on the value: EUR 24.040484 up to 6,010.12; then 1.75 per mil to 30,050.61; 1.25 per mil to 60,101.21; 0.75 per mil to 150,253.03; 0.30 per mil to 601,012.10; 0.20 per mil above; minus 5%. Copies, extra folios and VAT on the fees are charged on top (not computed here).",
+   "bands": [
+    {
+     "scale": "notary",
+     "from": 0,
+     "to": 6010.12,
+     "fixed": 90.151816
+    },
+    {
+     "scale": "notary",
+     "from": 6010.12,
+     "to": 30050.61,
+     "rate": 0.0045
+    },
+    {
+     "scale": "notary",
+     "from": 30050.61,
+     "to": 60101.21,
+     "rate": 0.0015
+    },
+    {
+     "scale": "notary",
+     "from": 60101.21,
+     "to": 150253.03,
+     "rate": 0.001
+    },
+    {
+     "scale": "notary",
+     "from": 150253.03,
+     "to": 601012.1,
+     "rate": 0.0005
+    },
+    {
+     "scale": "notary",
+     "from": 601012.1,
+     "to": 6010121.04,
+     "rate": 0.0003
+    },
+    {
+     "scale": "registry",
+     "from": 0,
+     "to": 6010.12,
+     "fixed": 24.040484
+    },
+    {
+     "scale": "registry",
+     "from": 6010.12,
+     "to": 30050.61,
+     "rate": 0.00175
+    },
+    {
+     "scale": "registry",
+     "from": 30050.61,
+     "to": 60101.21,
+     "rate": 0.00125
+    },
+    {
+     "scale": "registry",
+     "from": 60101.21,
+     "to": 150253.03,
+     "rate": 0.00075
+    },
+    {
+     "scale": "registry",
+     "from": 150253.03,
+     "to": 601012.1,
+     "rate": 0.0003
+    },
+    {
+     "scale": "registry",
+     "from": 601012.1,
+     "to": null,
+     "rate": 0.0002
+    }
+   ],
+   "applies_to": "Deed of sale (escritura) and registration of title of one home",
+   "payer": "buyer in practice; the tariff does not fix who pays (contract)",
+   "effective_from": null,
+   "effective_from_basis": "Notary tariff last amended 17/11/2011; registry tariff last amended 12/12/2026 (certificates only, number 4)",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "boe_arancel_notarios",
+     "where": "Anexo I, número 2.1 (documentos de cuantía)"
+    },
+    {
+     "id": "boe_arancel_registradores",
+     "where": "Anexo I, número 2.1 (inscripciones)"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-17",
+   "quote": "Por los instrumentos de cuantía se percibirán los derechos",
+   "note": "Translation: 'for instruments with a stated value the fees are'. The 5% cut is in both tariffs. RDL 6/1999 art. 2 also cut fees for 'compraventa de viviendas' by 25% (seen only in a search excerpt of the BOE, not saved); not applied here. Who pays the notary is by contract; the Civil Code default was not checked."
+  },
+  {
+   "id": "madrid.foreign_ownership_rule",
+   "slot": "foreign_ownership_rule",
+   "title": "May a foreigner buy a home",
+   "value": "Yes. Foreign investment is liberalised by default; a non-resident's purchase of Spanish real estate above EUR 500,000 must be declared afterwards to the Registro de Inversiones (by the notary's intervention or form D-2A). Residence through property purchase (golden visa) was abolished by Ley Orgánica 1/2025 (arts. 63-67 of Ley 14/2013 emptied), in force three months after its 3 January 2025 publication.",
+   "unit": "text",
+   "formula": "",
+   "applies_to": "Non-resident individuals",
+   "payer": "buyer",
+   "effective_from": null,
+   "effective_from_basis": "RD 571/2023 in force; LO 1/2025 golden visa repeal effective three months after publication",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "boe_rd571_2023",
+     "where": "Art. 4.h and art. 5; preamble on 'régimen general de liberalización'"
+    },
+    {
+     "id": "boe_lo1_2025",
+     "where": "Disposición final vigesimoprimera; disposición final trigésima octava"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-17",
+   "quote": "La adquisición de bienes inmuebles sitos en España por no residentes, cuyo importe supere los 500.000 euros",
+   "note": "Translation: 'acquisition of real estate in Spain by non-residents above EUR 500,000' (an object of foreign investment that must be declared). Restrictions in military/defence zones exist in other laws and were not checked."
+  },
+  {
+   "id": "madrid.annual_property_tax",
+   "slot": "annual_property_tax",
+   "title": "IBI (municipal property tax), city of Madrid",
+   "value": 0.00414,
+   "unit": "share of the cadastral taxable value (base liquidable)",
+   "formula": "0.414% x base liquidable (cadastral value after statutory reductions). State law allows 0.4%-1.10% for urban property.",
+   "applies_to": "Residential urban property in the municipality of Madrid",
+   "payer": "owner (holder of the right on 1 January)",
+   "effective_from": null,
+   "effective_from_basis": "Madrid tax agency page does not state the year; the rate is the one in force at 17/12/2026",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "madrid_atm_ibi_tipos",
+     "where": "Tipos impositivos"
+    },
+    {
+     "id": "boe_lrhl",
+     "where": "Art. 72.1 (range); art. 63 (taxpayer)"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-17",
+   "quote": "Bien inmueble de naturaleza urbana: 0,414%.",
+   "note": "Translation: 'urban property: 0.414%'. Higher differentiated rates apply only to non-residential uses. A 2027 draft ordinance lowering the general rate to 0.4% was announced by the city (press note on diario.madrid.es refused with 403; not verified). Note: some madrid.es pages refuse curl (403)."
+  },
+  {
+   "id": "madrid.rent_tax_nonresident",
+   "slot": "rent_tax_nonresident",
+   "title": "Tax on rental income of a non-resident individual (IRNR)",
+   "value": {
+    "non_eu_eea": 0.24,
+    "eu_eea": 0.19
+   },
+   "unit": "share of the rent (non-EU: gross; EU/EEA: net)",
+   "formula": "Non-EU/EEA resident: 24% x gross rent, no expenses deducted. Resident of an EU/EEA state with tax information exchange: 19% x (rent - expenses directly related, as allowed by IRPF law).",
+   "applies_to": "Rent from a Spanish home let by a non-resident individual without a permanent establishment",
+   "payer": "landlord",
+   "effective_from": null,
+   "effective_from_basis": "",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "boe_irnr",
+     "where": "Art. 24.1 (gross base), art. 24.6 (EU deductions), art. 25.1.a (rates)"
+    },
+    {
+     "id": "boe_irpf",
+     "where": "Art. 85 (imputed income when not let)"
+    },
+    {
+     "id": "boe_rdl29_2026",
+     "where": "Art. 6 (new IRPF art. 23.2 rent reductions)"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-17",
+   "quote": "Con carácter general el 24 por 100",
+   "note": "Translation: 'as a general rule 24 per 100'. The IRPF rent reductions (art. 23.2, amended by RDL 29/2026) are not applied to non-residents: art. 24.1 IRNR excludes 'las reducciones'. When the home is not let, a non-resident owes tax on imputed income (art. 24.5 IRNR, art. 85 IRPF: a share of cadastral value). A tax treaty may change the result."
+  },
+  {
+   "id": "madrid.withholding_on_rent",
+   "slot": "withholding_on_rent",
+   "title": "Withholding by the tenant on rent paid to a non-resident landlord",
+   "value": "Only when the tenant is an entity, or a resident individual paying the rent in the course of a business; a private individual tenant does not withhold.",
+   "unit": "text",
+   "formula": "Withholding equals the IRNR due (24% or 19%) when it applies.",
+   "applies_to": "Long lease of a home to a private individual",
+   "payer": "tenant if entity/business",
+   "effective_from": null,
+   "effective_from_basis": "",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "boe_irnr",
+     "where": "Art. 31.1 and 31.2"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-17",
+   "quote": "Las personas físicas residentes en territorio español que realicen actividades económicas",
+   "note": "Translation: 'resident individuals carrying on economic activities' (one of the listed withholders). The landlord then self-assesses quarterly (form not checked)."
+  },
+  {
+   "id": "madrid.sale_tax_seller",
+   "slot": "sale_tax_seller",
+   "title": "Municipal land value gains tax (IIVTNU, 'plusvalía municipal'), city of Madrid",
+   "value": 0.29,
+   "unit": "share of the taxable land value increase",
+   "formula": "29% x base. Base (objective method) = cadastral land value at sale x Madrid coefficient for whole years held (3 years: 0.14 in 2026; legal maxima in LRHL art. 107.4, e.g. 5 years: 0.19). Or, if lower, the real gain x (cadastral land value / total cadastral value). No tax if there is no gain.",
+   "applies_to": "Sale of an urban home in Madrid",
+   "payer": "seller; when the seller is a non-resident individual, the buyer pays as substitute (sustituto del contribuyente)",
+   "effective_from": "2026-01-01",
+   "effective_from_basis": "Madrid page states the 29% rate 'para el año 2026'",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "madrid_atm_plusvalia_calculo",
+     "where": "Tipo de gravamen; Quién paga"
+    },
+    {
+     "id": "boe_lrhl",
+     "where": "Arts. 106.2, 107, 108.1"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-17",
+   "quote": "para el año 2026, el tipo es del 29%",
+   "note": "Translation: 'for 2026 the rate is 29%'. Madrid's own 5-year coefficient (ordinance) was not retrieved: madrid.es ordinance pages refused curl (403). In practice the buyer may deduct it from the price; not sourced."
+  },
+  {
+   "id": "madrid.gains_tax_nonresident",
+   "slot": "gains_tax_nonresident",
+   "title": "Capital gains tax for a non-resident seller (IRNR)",
+   "value": 0.19,
+   "unit": "share of the gain",
+   "formula": "19% x (sale value - acquisition value), both computed under IRPF rules (costs and taxes inherent to purchase and sale included). No relief for holding period.",
+   "applies_to": "Gain on sale of a Spanish home by a non-resident individual",
+   "payer": "seller",
+   "effective_from": null,
+   "effective_from_basis": "",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "boe_irnr",
+     "where": "Art. 24.4 (base under IRPF rules), art. 25.1.f.3.º (19%)"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-17",
+   "quote": "El 19 por ciento cuando se trate de:",
+   "note": "Translation: '(19% for) gains arising on transfers of assets'. The 3% withheld by the buyer is credited. A tax treaty may change the result."
+  },
+  {
+   "id": "madrid.withholding_on_sale",
+   "slot": "withholding_on_sale",
+   "title": "Buyer withholds 3% of the price from a non-resident seller",
+   "value": 0.03,
+   "unit": "share of the price",
+   "formula": "Buyer retains 3% of the agreed price and pays it to the tax agency on account of the seller's IRNR; if unpaid, the property stays charged with it.",
+   "applies_to": "Purchase from a non-resident individual seller without permanent establishment",
+   "payer": "buyer withholds",
+   "effective_from": null,
+   "effective_from_basis": "",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "boe_irnr",
+     "where": "Art. 25.2"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-17",
+   "quote": "el adquirente estará obligado a retener e ingresar el 3 por ciento",
+   "note": "Translation: 'the acquirer must withhold and pay 3 per cent'."
+  },
+  {
+   "id": "madrid.other_owner_taxes",
+   "slot": "other_owner_taxes",
+   "title": "Municipal waste fee (Tasa de Gestión de Residuos, TGR), city of Madrid",
+   "value": "Yearly fee charged to the owner as substitute: basic tariff on cadastral value plus a generation tariff by neighbourhood and number of registered residents, times a separation-quality coefficient.",
+   "unit": "text",
+   "formula": "Fee = Tarifa Básica + Tarifa por Generación x Coeficiente de Calidad en Separación (ordinance art. 9). Amounts by simulator; not computed.",
+   "applies_to": "Homes in the municipality of Madrid, let or empty",
+   "payer": "owner as substitute of the occupant (tenant is the beneficiary)",
+   "effective_from": "2025-01-01",
+   "effective_from_basis": "Page: 2025 notified individually, by roll from 2026",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "madrid_atm_tgr_general",
+     "where": "Obligación de pago; Cuota"
+    },
+    {
+     "id": "madrid_atm_tgr_nulidad",
+     "where": "Situación de la sentencia"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-17",
+   "quote": "La Agencia Tributaria de Madrid se dirige a los propietarios de la vivienda",
+   "note": "Translation: 'the Madrid tax agency addresses the owners of the home'. The 2024 ordinance was annulled by the Madrid High Court; the city appealed and the ruling is not final ('La sentencia todavía no es firme'). Whether the landlord can pass it to the tenant is a lease matter, not checked."
+  },
+  {
+   "id": "madrid.foreign_buyer_surcharge",
+   "slot": "foreign_buyer_surcharge",
+   "title": "Extra tax or fee for a foreign or non-resident buyer",
+   "value": 0,
+   "unit": "share of the price",
+   "formula": "none",
+   "applies_to": "a foreign individual who lives abroad buying a home",
+   "payer": "n/a",
+   "effective_from": null,
+   "effective_from_basis": "rate table in force when checked",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "boe_madrid_dl1_2010",
+     "where": "Art. 28 (tipo general inmuebles)"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-17",
+   "evidence": "absence",
+   "quote": "se aplicará el tipo del 6 por 100",
+   "note": "The regional rate applies to every buyer; a tax on non-EU buyers has been announced by the national government but is not in any law read on the BOE."
+  }
+ ],
+ "sources": {
+  "boe_madrid_dl1_2010": {
+   "title": "Decreto Legislativo 1/2010 de la Comunidad de Madrid, texto refundido en materia de tributos cedidos (consolidated)",
+   "publisher": "Agencia Estatal Boletín Oficial del Estado (BOE), text of the Comunidad de Madrid",
+   "url": "https://www.boe.es/buscar/act.php?id=BOCM-m-2010-90068",
+   "doc_date": "2026-07-10",
+   "language": "es",
+   "checked": "2026-12-17",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "Artículo 28. Tipo de gravamen aplicable a inmuebles",
+    "se aplicará el tipo del 6 por 100"
+   ]
+  },
+  "boe_itpajd": {
+   "title": "Real Decreto Legislativo 1/1993, Ley del ITP y AJD (consolidated)",
+   "publisher": "BOE",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1993-25359",
+   "doc_date": null,
+   "language": "es",
+   "checked": "2026-12-17",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "En las transmisiones de bienes y derechos de toda clase, el que los adquiere",
+    "su valor será el valor de referencia previsto en la normativa reguladora del catastro inmobiliario"
+   ]
+  },
+  "boe_arancel_notarios": {
+   "title": "Real Decreto 1426/1989, Arancel de los Notarios (consolidated)",
+   "publisher": "BOE",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1989-28111",
+   "doc_date": "2011-11-17",
+   "language": "es",
+   "checked": "2026-12-17",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "Por los instrumentos de cuantía se percibirán los derechos",
+    "se aplicará una rebaja del 5 por 100 del importe del arancel a percibir por el notario"
+   ]
+  },
+  "boe_arancel_registradores": {
+   "title": "Real Decreto 1427/1989, Arancel de los Registradores de la Propiedad (consolidated)",
+   "publisher": "BOE",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1989-28112",
+   "doc_date": "2026-12-12",
+   "language": "es",
+   "checked": "2026-12-17",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "Por la inscripción, anotación o cancelación de cada finca o derecho",
+    "Por el valor que exceda de 601.012,10 euros 0,20 por 1.000"
+   ]
+  },
+  "boe_rd571_2023": {
+   "title": "Real Decreto 571/2023, sobre inversiones exteriores (consolidated)",
+   "publisher": "BOE",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2023-15549",
+   "doc_date": null,
+   "language": "es",
+   "checked": "2026-12-17",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "La adquisición de bienes inmuebles sitos en España por no residentes, cuyo importe supere los 500.000 euros",
+    "régimen general de liberalización"
+   ]
+  },
+  "boe_lo1_2025": {
+   "title": "Ley Orgánica 1/2025, de medidas en materia de eficiencia del Servicio Público de Justicia (consolidated)",
+   "publisher": "BOE",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2025-76",
+   "doc_date": null,
+   "language": "es",
+   "checked": "2026-12-17",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "Se dejan sin contenido los artículos 63, 64, 65, 66 y 67",
+    "La presente ley entrará en vigor a los tres meses de su publicación"
+   ]
+  },
+  "madrid_atm_ibi_tipos": {
+   "title": "Impuesto sobre Bienes Inmuebles (IBI). Tipos de gravamen",
+   "publisher": "Agencia Tributaria Madrid (Ayuntamiento de Madrid)",
+   "url": "https://agenciatributaria.madrid.es/portales/contribuyente/es/Impuestos-tasas-y-precios-publicos/Bienes-Inmuebles-IBI-/Mas-informacion/Impuesto-sobre-Bienes-Inmuebles-IBI-Tipos-de-gravamen/?vgnextfmt=default&vgnextoid=077c9636cdf68310VgnVCM2000000c205a0aRCRD&vgnextchannel=59e1e5bcc9c78710VgnVCM1000008a4a900aRCRD",
+   "doc_date": null,
+   "language": "es",
+   "checked": "2026-12-17",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "Bien inmueble de naturaleza urbana: 0,414%."
+   ]
+  },
+  "boe_lrhl": {
+   "title": "Real Decreto Legislativo 2/2004, texto refundido de la Ley Reguladora de las Haciendas Locales (consolidated)",
+   "publisher": "BOE",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2004-4214",
+   "doc_date": null,
+   "language": "es",
+   "checked": "2026-12-17",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "el máximo será el 1,10 por ciento para los urbanos",
+    "sin que dicho tipo pueda exceder del 30 por ciento",
+    "cuando el contribuyente sea una persona física no residente en España"
+   ]
+  },
+  "boe_irnr": {
+   "title": "Real Decreto Legislativo 5/2004, texto refundido de la Ley del Impuesto sobre la Renta de no Residentes (consolidated)",
+   "publisher": "BOE",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2004-4527",
+   "doc_date": null,
+   "language": "es",
+   "checked": "2026-12-17",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "Con carácter general el 24 por 100",
+    "el adquirente estará obligado a retener e ingresar el 3 por ciento",
+    "Ganancias patrimoniales que se pongan de manifiesto con ocasión de transmisiones de elementos patrimoniales"
+   ]
+  },
+  "boe_irpf": {
+   "title": "Ley 35/2006 del IRPF (consolidated)",
+   "publisher": "BOE",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764",
+   "doc_date": null,
+   "language": "es",
+   "checked": "2026-12-17",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "Artículo 85. Imputación de rentas inmobiliarias"
+   ]
+  },
+  "boe_rdl29_2026": {
+   "title": "Real Decreto-ley 29/2026, medidas urgentes para la protección de la función social de la vivienda (consolidated)",
+   "publisher": "BOE",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2026-20823",
+   "doc_date": "2026-11-13",
+   "language": "es",
+   "checked": "2026-12-17",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "ha sido convalidado por Acuerdo del Congreso de los Diputados"
+   ]
+  },
+  "madrid_atm_plusvalia_calculo": {
+   "title": "Cómo se calcula la plusvalía",
+   "publisher": "Agencia Tributaria Madrid (Ayuntamiento de Madrid)",
+   "url": "https://agenciatributaria.madrid.es/portales/contribuyente/es/Tributos/Incremento-de-Valor-de-los-Terrenos-de-Naturaleza-Urbana-Plusvalia-/Mas-informacion/Como-se-calcula-la-plusvalia/?vgnextfmt=default&vgnextoid=2de796815ebfc910VgnVCM200000f921e388RCRD&vgnextchannel=3b12e5bcc9c78710VgnVCM1000008a4a900aRCRD",
+   "doc_date": null,
+   "language": "es",
+   "checked": "2026-12-17",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "para el año 2026, el tipo es del 29%",
+    "Si el vendedor es una persona física no residente en España, el obligado al pago es el comprador"
+   ]
+  },
+  "madrid_atm_tgr_general": {
+   "title": "Tasa de Gestión de Residuos (TGR). Información general",
+   "publisher": "Agencia Tributaria Madrid (Ayuntamiento de Madrid)",
+   "url": "https://agenciatributaria.madrid.es/portales/contribuyente/es/Tributos/Gestion-de-Residuos-TGR-/Mas-informacion/Tasa-de-Gestion-de-Residuos-TGR-Informacion-general/?vgnextfmt=default&vgnextoid=0de2b31207ab3910VgnVCM2000001f4a900aRCRD&vgnextchannel=58d928b40fab3910VgnVCM2000001f4a900aRCRD",
+   "doc_date": null,
+   "language": "es",
+   "checked": "2026-12-17",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "La Agencia Tributaria de Madrid se dirige a los propietarios de la vivienda",
+    "La T arifa B ásica, que se establece sobre el valor catastral."
+   ]
+  },
+  "madrid_atm_tgr_nulidad": {
+   "title": "Información sobre la nulidad de la Ordenanza Fiscal 8/2024, reguladora de la Tasa de Gestión de Residuos",
+   "publisher": "Agencia Tributaria Madrid (Ayuntamiento de Madrid)",
+   "url": "https://agenciatributaria.madrid.es/portales/contribuyente/es/Tributos/Gestion-de-Residuos-TGR-/Mas-informacion/Informacion-sobre-la-nulidad-de-la-Ordenanza-Fiscal-8-2024-reguladora-de-la-Tasa-de-Gestion-de-Residuos/?vgnextfmt=default&vgnextoid=4ed2e7bf8b34d910VgnVCM100000891ecb1aRCRD&vgnextchannel=58d928b40fab3910VgnVCM2000001f4a900aRCRD",
+   "doc_date": null,
+   "language": "es",
+   "checked": "2026-12-17",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "La sentencia todavía no es firme"
+   ]
+  }
+ },
+ "gaps": [
+  {
+   "slot": "owner_running_charges",
+   "why": "Community charges are set by each owners' community; no official figure.",
+   "tried": []
+  },
+  {
+   "slot": "sale_tax_seller",
+   "why": "Madrid's own plusvalía coefficient for a 5-year holding not retrieved (ordinance on madrid.es refused curl with 403); legal maximum used as reference.",
+   "tried": [
+    "https://www.madrid.es/FWProjects/contribuyente/contenidos/06InformacionDocumentacion/01OrdenanzasFiscales/03Publicaciones/OOFF.Libro2026.pdf",
+    "https://sede.madrid.es/portal/site/tramites/menuitem.5dd4485239c96e10f7a72106a8a409a0/?vgnextoid=46b01da538b60810VgnVCM1000001d4a900aRCRD&vgnextchannel=6b3d814231ede410VgnVCM1000000b205a0aRCRD&vgnextfmt=default"
+   ]
+  }
+ ],
+ "model": {
+  "terms": [
+   {
+    "id": "buy.itp",
+    "label": "Transfer tax (ITP), Comunidad de Madrid 6%",
+    "record": "madrid.transfer_tax",
+    "stage": "buy",
+    "calc": {
+     "type": "rate",
+     "rate": 0.06
+    },
+    "assumption": "Madrid: the base is the price; the official reference value is used instead when it is higher."
+   },
+   {
+    "id": "buy.notary",
+    "label": "Notary fee, official scale less 5% (before VAT and copies)",
+    "record": "madrid.registration_fees",
+    "stage": "buy",
+    "group": "fee",
+    "calc": {
+     "type": "progressive",
+     "bands": [
+      [
+       6010.12,
+       0.0142500025
+      ],
+      [
+       30050.61,
+       0.004275
+      ],
+      [
+       60101.21,
+       0.001425
+      ],
+      [
+       150253.03,
+       0.00095
+      ],
+      [
+       601012.1,
+       0.000475
+      ],
+      [
+       null,
+       0.000285
+      ]
+     ]
+    }
+   },
+   {
+    "id": "buy.registry",
+    "label": "Land registry fee, official scale less 5% (before VAT)",
+    "record": "madrid.registration_fees",
+    "stage": "buy",
+    "group": "fee",
+    "calc": {
+     "type": "progressive",
+     "bands": [
+      [
+       6010.12,
+       0.0038000006
+      ],
+      [
+       30050.61,
+       0.0016625
+      ],
+      [
+       60101.21,
+       0.0011875
+      ],
+      [
+       150253.03,
+       0.0007125
+      ],
+      [
+       601012.1,
+       0.000285
+      ],
+      [
+       null,
+       0.00019
+      ]
+     ]
+    }
+   },
+   {
+    "id": "year.ibi",
+    "label": "IBI, Madrid rate 0.414% of the cadastral value",
+    "record": "madrid.annual_property_tax",
+    "stage": "year",
+    "base": "price",
+    "base_share": {
+     "option": "tax_value_share"
+    },
+    "calc": {
+     "type": "rate",
+     "rate": 0.00414
+    }
+   },
+   {
+    "id": "year.income_tax",
+    "label": "Non-resident income tax on rent (24% of gross rent)",
+    "record": "madrid.rent_tax_nonresident",
+    "stage": "year",
+    "base": "rent",
+    "calc": {
+     "type": "rate",
+     "rate": 0.24
+    },
+    "assumption": "Madrid: the owner lives outside the EU and EEA, so 24% of the gross rent with no expenses; an EU or EEA resident pays 19% of net rent."
+   },
+   {
+    "id": "gain.irnr",
+    "label": "Non-resident tax on the gain (19%)",
+    "record": "madrid.gains_tax_nonresident",
+    "stage": "gain",
+    "calc": {
+     "type": "rate",
+     "rate": 0.19
+    }
+   },
+   {
+    "id": "withheld.sale",
+    "label": "3% of the price withheld by the buyer on account of the seller's tax",
+    "record": "madrid.withholding_on_sale",
+    "stage": "withheld_sale",
+    "calc": {
+     "type": "rate",
+     "rate": 0.03
+    }
+   }
+  ]
+ },
+ "long_name": "Madrid (Spain)"
+}

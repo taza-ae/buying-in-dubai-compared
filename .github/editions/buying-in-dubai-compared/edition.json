@@ -1,0 +1,72 @@
+{
+  "name": "buying-in-dubai-compared",
+  "github": "taza-ae/buying-in-dubai-compared",
+  "title": "Buying a Home in Dubai Compared: Taxes and Fees",
+  "subtitle": "Taxes and fees for a foreign home buyer in Dubai and 8 other places",
+  "pretty_name": "Buying a home in Dubai, compared",
+  "licence": {
+    "hf": {
+      "license": "cc-by-4.0"
+    },
+    "kaggle": "CC-BY-4.0",
+    "kaggle_fallback": "other"
+  },
+  "files": [
+    "data/*.csv",
+    "data/fx.json",
+    "data/places/*.json",
+    "METHOD.md",
+    "GAPS.md",
+    "FACTS.md",
+    "DATA-DICTIONARY.md",
+    "SOURCES.md",
+    "LICENSE.md",
+    "CHANGELOG.md",
+    "CITATION.cff"
+  ],
+  "hf_images": [],
+  "cover": ".github/social-preview.png",
+  "hf_tags": [
+    "dubai",
+    "uae",
+    "real-estate",
+    "property-tax",
+    "stamp-duty",
+    "transfer-tax",
+    "non-resident",
+    "housing",
+    "tax",
+    "tabular",
+    "open-data"
+  ],
+  "hf_size": "n<1K",
+  "hf_configs": [
+    {
+      "config_name": "records",
+      "data_files": "data/records.csv",
+      "default": true
+    },
+    {
+      "config_name": "example_usd_1m",
+      "data_files": "data/example-usd-1m.csv"
+    },
+    {
+      "config_name": "gaps",
+      "data_files": "data/gaps.csv"
+    },
+    {
+      "config_name": "sources",
+      "data_files": "data/sources.csv"
+    }
+  ],
+  "kaggle_keywords": [
+    "real estate",
+    "finance",
+    "economics",
+    "tabular",
+    "asia",
+    "europe"
+  ],
+  "notebook_title": "Dubai home buying costs compared: starter",
+  "credit_line": "Source: Taza (https://taza.ae), buying-in-dubai-compared"
+}

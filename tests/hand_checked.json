@@ -1,0 +1,43 @@
+[
+ {
+  "place": "dubai",
+  "options": {},
+  "total_local": 163318.68,
+  "working": "buyer 2% of AED 3,672,500 = 73,450; title deed, map, knowledge, innovation and trustee fees 4,720; seller 2% of 3,672,500 x 1.03^5 = 4,257,434.06 -> 85,148.68"
+ },
+ {
+  "place": "london",
+  "options": {},
+  "lines": {
+   "buy.sdlt": 44857.53,
+   "year.income_tax": 40667.9
+  },
+  "working": "price GBP 783,679; SDLT 125,000x2% + 125,000x4% + 533,679x7% = 44,857.53; rent 39,183.95 a year: 37,700x20% + 1,483.95x40% = 8,133.58 x 5"
+ },
+ {
+  "place": "singapore",
+  "options": {},
+  "lines": {
+   "buy.absd": 781614.6,
+   "year.property_tax": 63242.19,
+   "year.income_tax": 62983.33
+  },
+  "working": "price SGD 1,302,691; ABSD 60%; AV = rent 65,134.55: 30,000x12% + 15,000x20% + 15,000x28% + 5,134.55x36% = 12,648.44; rent tax 24% x (65,134.55 - 12,648.44) = 12,596.67"
+ },
+ {
+  "place": "new_york",
+  "options": {},
+  "total_local": 91679.62,
+  "working": "rent 50,000: federal 12,400x10% + 37,600x12% = 5,752; NYS 8,500x3.9% + 3,200x4.4% + 2,200x5.15% + 36,100x5.4% = 2,535; x5 = 41,435. Sale 1,159,274.07: RPTT 1.425% = 16,519.66, NYS 0.4% = 4,637.10. Gain 1,159,274.07 - 1,000,000 - 10,167 - 21,156.76 = 127,950.31: federal (127,950.31-48,350)x15% = 11,940.05; NYS on the same = 6,980.43"
+ },
+ {
+  "place": "paris",
+  "options": {},
+  "lines": {
+   "buy.dmto": 59029.32,
+   "year.income_tax": 55277.75,
+   "year.social": 40171.89
+  },
+  "working": "price EUR 934,230 x 6.3185% = 59,028.82; rent 46,711.50 a year: 29,579x20% + 17,132.50x30% = 11,055.55 a year; social 17.2% of 46,711.50 = 8,034.378 a year, x5 = 40,171.89"
+ }
+]

@@ -1,0 +1,669 @@
+{
+ "place": "london",
+ "name": "London",
+ "country": "United Kingdom",
+ "currency": "GBP",
+ "scope_note": "England-wide rules (SDLT, Land Registry, income tax and CGT for England); London has no separate property tax. Council Tax is set by each London borough; Westminster's page is used for liability rules only.",
+ "records": [
+  {
+   "id": "london.transfer_tax",
+   "slot": "transfer_tax",
+   "title": "Stamp Duty Land Tax (SDLT), residential, standard rates",
+   "value": [
+    {
+     "from": 0,
+     "to": 125000,
+     "rate": 0.0
+    },
+    {
+     "from": 125000,
+     "to": 250000,
+     "rate": 0.02
+    },
+    {
+     "from": 250000,
+     "to": 925000,
+     "rate": 0.05
+    },
+    {
+     "from": 925000,
+     "to": 1500000,
+     "rate": 0.1
+    },
+    {
+     "from": 1500000,
+     "to": null,
+     "rate": 0.12
+    }
+   ],
+   "unit": "share of the price (marginal bands, GBP)",
+   "formula": "Apply each band's rate to the slice of the price inside it and add up. For this profile add the 2% non-resident surcharge (see foreign_buyer_surcharge) to every band.",
+   "applies_to": "Purchase of a residential freehold or existing (assigned) lease in England (and Northern Ireland) where the buyer will own only this residential property.",
+   "payer": "buyer (by law SDLT is charged on the purchaser)",
+   "effective_from": "2025-04-01",
+   "effective_from_basis": "GOV.UK higher-rates page update log: thresholds and rates for residential property changed from 1 April 2025.",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "govuk_sdlt_rates",
+     "where": "Rates for a single property (table)"
+    },
+    {
+     "id": "govuk_sdlt_overview",
+     "where": "Overview, first paragraph"
+    },
+    {
+     "id": "govuk_sdlt_higher_rates",
+     "where": "Updates to this page, 1 April 2025"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-17",
+   "quote": "You pay SDLT at these rates if, after buying the property, it is the only residential property you own.",
+   "note": "Previous rates (23 Sep 2022 to 31 Mar 2025): 0% to £250,000, then 5%/10%/12%. If the buyer (or spouse) will own another residential property worth £40,000 or more ANYWHERE IN THE WORLD, the higher rates apply: +5 points on every band (5%/7%/10%/15%/17%), on top of which the 2% surcharge is added; a foreign buyer who owns a home abroad therefore pays both. First-time buyer relief exists but is outside this profile. London has no separate transfer tax."
+  },
+  {
+   "id": "london.foreign_buyer_surcharge",
+   "slot": "foreign_buyer_surcharge",
+   "title": "SDLT non-UK resident surcharge",
+   "value": 0.02,
+   "unit": "share of the price (added to every SDLT band)",
+   "formula": "2 percentage points added to each band rate of SDLT on the whole price.",
+   "applies_to": "Individual buyer not present in the UK for at least 183 days in the 12 months before the purchase; residential property of £40,000 or more in England or Northern Ireland.",
+   "payer": "buyer",
+   "effective_from": "2021-04-01",
+   "effective_from_basis": "GOV.UK non-resident SDLT guidance: surcharge from 1 April 2021.",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "govuk_sdlt_nonresident",
+     "where": "Overview and 'Who the surcharge applies to'"
+    },
+    {
+     "id": "govuk_sdlt_rates",
+     "where": "Rates if you're not a UK resident"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-17",
+   "quote": "The rates are 2 percentage points higher than those that apply to purchases made by UK residents.",
+   "note": "Applies regardless of whether the buyer owns other property. It stacks with the 5% higher rates when the buyer owns another home anywhere in the world (combined bands then 7%/9%/12%/17%/19%). A refund can be claimed if the buyer later spends 183 days in the UK within the qualifying period."
+  },
+  {
+   "id": "london.registration_fees",
+   "slot": "registration_fees",
+   "title": "HM Land Registry Scale 1 fee (registration of the transfer)",
+   "value": [
+    {
+     "from": 0,
+     "to": 80000,
+     "fee_post": 45,
+     "fee_portal": 20
+    },
+    {
+     "from": 80000,
+     "to": 100000,
+     "fee_post": 95,
+     "fee_portal": 40
+    },
+    {
+     "from": 100000,
+     "to": 200000,
+     "fee_post": 230,
+     "fee_portal": 100
+    },
+    {
+     "from": 200000,
+     "to": 500000,
+     "fee_post": 330,
+     "fee_portal": 150
+    },
+    {
+     "from": 500000,
+     "to": 1000000,
+     "fee_post": 655,
+     "fee_portal": 295
+    },
+    {
+     "from": 1000000,
+     "to": null,
+     "fee_post": 1105,
+     "fee_portal": 500
+    }
+   ],
+   "unit": "GBP (fixed fee by price band, not a percentage)",
+   "formula": "Find the band containing the price; pay the fee for that band. 'fee_portal' is for a transfer of the whole of a registered title lodged via the portal or Business Gateway (normal for conveyancers); 'fee_post' is for postal applications.",
+   "applies_to": "Transfer for value of a registered title in England and Wales.",
+   "payer": "buyer (by practice the buyer's conveyancer lodges and pays; no statutory payer stated)",
+   "effective_from": "2022-01-31",
+   "effective_from_basis": "Page update log: 'Increase to scale 1 and scale 2 fees' dated 31 January 2022; fees now under the Land Registration Fee Order 2024.",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "hmlr_fees",
+     "where": "Scale 1 fees table; Updates to this page, 31 January 2022"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-17",
+   "quote": "When assessing fees under Scale 1, fees must be paid on the VAT-inclusive consideration or rent.",
+   "note": "England has no notary. Solicitor/conveyancer fees and searches are private charges with no official scale and are left out. Land Registry fees are not subject to VAT."
+  },
+  {
+   "id": "london.annual_property_tax",
+   "slot": "annual_property_tax",
+   "title": "Council Tax (the only recurring local tax on homes)",
+   "value": null,
+   "unit": "GBP per year (set by each London borough per valuation band)",
+   "formula": "Each borough sets a yearly charge for each band (A to H). No single London figure.",
+   "applies_to": "Domestic dwellings in England.",
+   "payer": "occupier: the resident tenant pays while the home is let; the owner pays when it is no one's sole or main residence (empty)",
+   "effective_from": null,
+   "effective_from_basis": "Council Tax applies since 1 April 1993; amounts change every 1 April by borough.",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "westminster_who_pays",
+     "where": "Who pays Council Tax, liability list"
+    },
+    {
+     "id": "govuk_council_tax_empty",
+     "where": "Empty properties"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-17",
+   "quote": "owner if the property is not someone's sole or main residence",
+   "note": "Value left empty because charges differ by borough and band. While the home is let unfurnished on a long lease the tenant is liable, so the owner pays none in this profile; between tenancies the owner pays, and councils may add an empty-home premium after one year empty. England has no owner-level annual property tax."
+  },
+  {
+   "id": "london.rent_tax_nonresident",
+   "slot": "rent_tax_nonresident",
+   "title": "Income tax on UK rental income of a non-resident individual",
+   "value": [
+    {
+     "from": 0,
+     "to": 12570,
+     "rate": 0.0,
+     "band": "Personal Allowance (only if entitled)"
+    },
+    {
+     "from": 12570,
+     "to": 50270,
+     "rate": 0.2
+    },
+    {
+     "from": 50270,
+     "to": 125140,
+     "rate": 0.4
+    },
+    {
+     "from": 125140,
+     "to": null,
+     "rate": 0.45
+    }
+   ],
+   "unit": "share of net rental profit (GBP bands, tax year 6 Apr 2026 to 5 Apr 2027)",
+   "formula": "Net rent = gross rent minus allowable letting expenses (mortgage interest only as a 20% tax credit). Tax at 20%/40%/45% on total UK taxable income. The Personal Allowance (£12,570) is given to non-residents only if they are British or EEA citizens, worked for the UK government in the year, or a tax treaty grants it; otherwise tax starts at the first pound.",
+   "applies_to": "Non-resident individual landlord letting UK property, England rates (not Scotland).",
+   "payer": "landlord (via Self Assessment; basic rate may be withheld at source, see withholding_on_rent)",
+   "effective_from": "2026-04-06",
+   "effective_from_basis": "Current tax year 6 April 2026 to 5 April 2027 per GOV.UK income tax rates page.",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "govuk_income_tax_rates",
+     "where": "Income Tax rates and bands"
+    },
+    {
+     "id": "govuk_pa_abroad",
+     "where": "Personal Allowance"
+    },
+    {
+     "id": "govuk_tiin_property_rates",
+     "where": "Section 1, property income rates from April 2027"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-17",
+   "quote": "The standard Personal Allowance is £12,570",
+   "note": "Simplification: bands shown assume the standard allowance; a landlord without allowance pays 20% from £0 to £37,700 of taxable income. Announced change: from April 2027 separate property income rates of 22%/42%/47% (finance cost relief at 22%). The £1,000 property allowance can replace actual expenses."
+  },
+  {
+   "id": "london.withholding_on_rent",
+   "slot": "withholding_on_rent",
+   "title": "Non-resident Landlord Scheme: tax withheld from rent",
+   "value": 0.2,
+   "unit": "share of net rent (basic rate of income tax)",
+   "formula": "Each quarter the letting agent (or tenant) takes the rent, subtracts deductible expenses it paid, and pays basic rate (20%) on the remainder to HMRC.",
+   "applies_to": "Any UK letting agent of a landlord who lives abroad; or a tenant paying more than £100 a week direct to such a landlord.",
+   "payer": "letting agent or tenant withholds; landlord bears the tax and credits it in the return",
+   "effective_from": "2026-04-06",
+   "effective_from_basis": "Basic rate for tax year 2026-27 per GOV.UK income tax rates page; scheme guidance published 8 December 2014.",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "govuk_nrl_tenants",
+     "where": "Who needs to use the scheme; Working out the tax you need to pay"
+    },
+    {
+     "id": "govuk_rent_abroad",
+     "where": "How you pay tax"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-17",
+   "quote": "Multiply the net rent by the basic rate of Income Tax.",
+   "note": "No withholding if HMRC approves gross payment (form NRL1i; taxes must be up to date). From April 2027 the property basic rate is announced at 22%; HMRC guidance for the scheme at that rate was not checked."
+  },
+  {
+   "id": "london.gains_tax_nonresident",
+   "slot": "gains_tax_nonresident",
+   "title": "Capital Gains Tax on UK residential property sold by a non-resident individual",
+   "value": {
+    "basic_rate_band": 0.18,
+    "above_basic_rate_band": 0.24,
+    "annual_exempt_amount_gbp": 3000
+   },
+   "unit": "share of the gain",
+   "formula": "Gain = sale price minus purchase price and allowable costs (including SDLT and fees). Deduct the £3,000 annual exempt amount. Add the result to UK taxable income: the part within the basic rate band (£37,700) is taxed at 18%, the rest at 24%. Report and pay within 60 days of completion.",
+   "applies_to": "Disposal of UK residential property by a non-resident individual.",
+   "payer": "seller",
+   "effective_from": "2024-04-06",
+   "effective_from_basis": "GOV.UK CGT rates history: 18% and 24% for individuals for residential property gains from 6 April 2024; unchanged for 6 April 2026 onwards.",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "govuk_cgt_rates_allowances",
+     "where": "Annual exempt amount; Rates for Capital Gains Tax by period"
+    },
+    {
+     "id": "govuk_cgt_nonres",
+     "where": "Deadlines for reporting a disposal and paying what you owe"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-17",
+   "quote": "18% and 24% for individuals for residential property gains",
+   "note": "No relief for holding period and no social charges. Previous residential rates 18%/28% (to 5 April 2024). Rebasing to April 2015 applies only to homes held before then (not this profile). Private residence relief not in scope (home is let)."
+  },
+  {
+   "id": "london.sale_tax_seller",
+   "slot": "sale_tax_seller",
+   "title": "Transfer tax charged to the seller",
+   "value": 0,
+   "unit": "share of the price",
+   "formula": "none: SDLT is charged on the buyer",
+   "applies_to": "selling a home in England",
+   "payer": "n/a",
+   "effective_from": null,
+   "effective_from_basis": "no seller-side transfer tax found",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "govuk_sdlt_overview",
+     "where": "Overview"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-17",
+   "evidence": "absence",
+   "quote": "You must pay Stamp Duty Land Tax (SDLT) if you buy a property or land over a certain price in England and Northern Ireland.",
+   "note": "England's transfer tax falls on the buyer; the seller's tax is capital gains tax (london.gains_tax_nonresident). Estate agents' and solicitors' fees are private charges."
+  }
+ ],
+ "sources": {
+  "govuk_sdlt_rates": {
+   "title": "Stamp Duty Land Tax: Residential property rates",
+   "publisher": "HM Revenue & Customs (GOV.UK)",
+   "url": "https://www.gov.uk/stamp-duty-land-tax/residential-property-rates",
+   "doc_date": null,
+   "language": "en",
+   "checked": "2026-12-17",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "Rates for a single property",
+    "The remaining amount (the portion above £1.5 million)",
+    "You’ll usually pay a 2% surcharge if you’re buying a residential property in England or Northern Ireland."
+   ]
+  },
+  "govuk_sdlt_overview": {
+   "title": "Stamp Duty Land Tax: Overview",
+   "publisher": "HM Revenue & Customs (GOV.UK)",
+   "url": "https://www.gov.uk/stamp-duty-land-tax",
+   "doc_date": null,
+   "language": "en",
+   "checked": "2026-12-17",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "You must pay Stamp Duty Land Tax (SDLT) if you buy a property or land over a certain price in England and Northern Ireland."
+   ]
+  },
+  "govuk_sdlt_higher_rates": {
+   "title": "Stamp Duty Land Tax: higher rates for purchases of additional residential properties",
+   "publisher": "HM Revenue & Customs (GOV.UK)",
+   "url": "https://www.gov.uk/guidance/stamp-duty-land-tax-buying-an-additional-residential-property",
+   "doc_date": "2025-04-01",
+   "language": "en",
+   "checked": "2026-12-17",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "anywhere in the world",
+    "The Stamp Duty Land Tax thresholds and rates for residential property changed from 1 April 2025."
+   ]
+  },
+  "govuk_sdlt_nonresident": {
+   "title": "Rates of Stamp Duty Land Tax for non-UK residents",
+   "publisher": "HM Revenue & Customs (GOV.UK)",
+   "url": "https://www.gov.uk/guidance/rates-of-stamp-duty-land-tax-for-non-uk-residents",
+   "doc_date": null,
+   "language": "en",
+   "checked": "2026-12-17",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "The rates are 2 percentage points higher than those that apply to purchases made by UK residents.",
+    "not present in the UK for at least 183 days during the 12 months before their purchase"
+   ]
+  },
+  "hmlr_fees": {
+   "title": "HM Land Registry: Registration Services fees",
+   "publisher": "HM Land Registry (GOV.UK)",
+   "url": "https://www.gov.uk/guidance/hm-land-registry-registration-services-fees",
+   "doc_date": "2025-04-28",
+   "language": "en",
+   "checked": "2026-12-17",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "Scale 1 fees",
+    "When assessing fees under Scale 1, fees must be paid on the VAT-inclusive consideration or rent.",
+    "Increase to scale 1 and scale 2 fees."
+   ]
+  },
+  "westminster_who_pays": {
+   "title": "Who pays Council Tax",
+   "publisher": "Westminster City Council",
+   "url": "https://www.westminster.gov.uk/council-tax/who-pays-council-tax",
+   "doc_date": null,
+   "language": "en",
+   "checked": "2026-12-17",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "resident and a tenant",
+    "owner if the property is not someone's sole or main residence"
+   ]
+  },
+  "govuk_council_tax_empty": {
+   "title": "How Council Tax works: Second homes and empty properties",
+   "publisher": "GOV.UK",
+   "url": "https://www.gov.uk/council-tax/second-homes-and-empty-properties",
+   "doc_date": null,
+   "language": "en",
+   "checked": "2026-12-17",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "You’ll usually have to pay Council Tax on an empty home"
+   ]
+  },
+  "govuk_income_tax_rates": {
+   "title": "Income Tax rates and Personal Allowances",
+   "publisher": "GOV.UK",
+   "url": "https://www.gov.uk/income-tax-rates",
+   "doc_date": null,
+   "language": "en",
+   "checked": "2026-12-17",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "The current tax year is from 6 April 2026 to 5 April 2027.",
+    "The standard Personal Allowance is £12,570"
+   ]
+  },
+  "govuk_pa_abroad": {
+   "title": "Tax on your UK income if you live abroad: Personal Allowance",
+   "publisher": "GOV.UK",
+   "url": "https://www.gov.uk/tax-uk-income-live-abroad/personal-allowance",
+   "doc_date": null,
+   "language": "en",
+   "checked": "2026-12-17",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "you’re a citizen of a European Economic Area (EEA) country",
+    "You might also get it if it’s included in the double-taxation agreement between the UK and the country you live in."
+   ]
+  },
+  "govuk_rent_abroad": {
+   "title": "Tax on your UK income if you live abroad: Rental income",
+   "publisher": "GOV.UK",
+   "url": "https://www.gov.uk/tax-uk-income-live-abroad/rent",
+   "doc_date": null,
+   "language": "en",
+   "checked": "2026-12-17",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "deduct basic rate tax from your rent (after allowing for any expenses they’ve paid)",
+    "HMRC will tell your letting agent or tenant not to deduct tax from your rent"
+   ]
+  },
+  "govuk_nrl_tenants": {
+   "title": "Paying tax on rent on behalf of landlords who are abroad",
+   "publisher": "HM Revenue & Customs (GOV.UK)",
+   "url": "https://www.gov.uk/guidance/paying-tax-on-rent-to-landlords-abroad",
+   "doc_date": null,
+   "language": "en",
+   "checked": "2026-12-17",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "a tenant who pays over £100 a week in rent and whose landlord lives abroad",
+    "Multiply the net rent by the basic rate of Income Tax."
+   ]
+  },
+  "govuk_tiin_property_rates": {
+   "title": "Changes to tax rates for property, savings & dividend income",
+   "publisher": "HM Treasury / HM Revenue & Customs (GOV.UK)",
+   "url": "https://www.gov.uk/government/publications/changes-to-tax-rates-for-property-savings-dividend-income/changes-to-tax-rates-for-property-savings-dividend-income",
+   "doc_date": "2025-11-26",
+   "language": "en",
+   "checked": "2026-12-17",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "From April 2027, the property basic rate will be 22%, the property higher rate will be 42% and the property additional rate will be 47%."
+   ]
+  },
+  "govuk_cgt_rates_allowances": {
+   "title": "Capital Gains Tax rates and allowances",
+   "publisher": "HM Revenue & Customs (GOV.UK)",
+   "url": "https://www.gov.uk/guidance/capital-gains-tax-rates-and-allowances",
+   "doc_date": "2026-04-13",
+   "language": "en",
+   "checked": "2026-12-17",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "18% and 24% for individuals for residential property gains",
+    "Non-residents who dispose of a UK residential property are liable to Capital Gains Tax",
+    "6 April 2026 onwards"
+   ]
+  },
+  "govuk_cgt_nonres": {
+   "title": "Tell HMRC about Capital Gains Tax on UK property or land if you're not a UK resident",
+   "publisher": "HM Revenue & Customs (GOV.UK)",
+   "url": "https://www.gov.uk/guidance/capital-gains-tax-for-non-residents-uk-residential-property",
+   "doc_date": null,
+   "language": "en",
+   "checked": "2026-12-17",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "You must report and pay any Capital Gains Tax due on all UK property or land disposals within 60 days of completing the disposal."
+   ]
+  }
+ },
+ "gaps": [
+  {
+   "slot": "foreign_ownership_rule",
+   "why": "No restriction on foreign individuals buying homes found in any official source; no official page states the absence of a restriction. The Register of Overseas Entities applies to companies, not individuals.",
+   "tried": [
+    "https://www.gov.uk/guidance/register-an-overseas-entity",
+    "https://www.gov.uk/api/search.json?q=foreign+nationals+buy+property+England"
+   ]
+  },
+  {
+   "slot": "withholding_on_sale",
+   "why": "The non-resident seller reports and pays CGT within 60 days; no official page found stating that the buyer or conveyancer withholds nothing (no such scheme exists in HMRC guidance read).",
+   "tried": [
+    "https://www.gov.uk/guidance/capital-gains-tax-for-non-residents-uk-residential-property"
+   ]
+  },
+  {
+   "slot": "owner_running_charges",
+   "why": "Leasehold service charges and ground rent are set by each lease; no official London figure.",
+   "tried": []
+  },
+  {
+   "slot": "other_owner_taxes",
+   "why": "No recurring owner-level tax when the home is let; Council Tax falls on the tenant (see annual_property_tax). No official page states 'none'.",
+   "tried": [
+    "https://www.westminster.gov.uk/council-tax/who-pays-council-tax"
+   ]
+  }
+ ],
+ "model": {
+  "terms": [
+   {
+    "id": "buy.sdlt",
+    "label": "Stamp Duty Land Tax with the 2% non-resident surcharge",
+    "record": "london.transfer_tax",
+    "stage": "buy",
+    "calc": {
+     "type": "progressive",
+     "bands": [
+      [
+       125000,
+       0.02
+      ],
+      [
+       250000,
+       0.04
+      ],
+      [
+       925000,
+       0.07
+      ],
+      [
+       1500000,
+       0.12
+      ],
+      [
+       null,
+       0.14
+      ]
+     ]
+    },
+    "assumption": "England: the buyer owns no other home anywhere in the world; if they do, the 5% higher rates are added too."
+   },
+   {
+    "id": "buy.land_registry",
+    "label": "HM Land Registry fee (Scale 1, portal)",
+    "record": "london.registration_fees",
+    "stage": "buy",
+    "group": "fee",
+    "calc": {
+     "type": "band_fixed",
+     "bands": [
+      [
+       80000,
+       20
+      ],
+      [
+       100000,
+       40
+      ],
+      [
+       200000,
+       100
+      ],
+      [
+       500000,
+       150
+      ],
+      [
+       1000000,
+       295
+      ],
+      [
+       null,
+       500
+      ]
+     ]
+    }
+   },
+   {
+    "id": "year.income_tax",
+    "label": "Income tax on the rent (20/40/45%, no personal allowance)",
+    "record": "london.rent_tax_nonresident",
+    "stage": "year",
+    "base": "net_rent",
+    "calc": {
+     "type": "progressive",
+     "bands": [
+      [
+       37700,
+       0.2
+      ],
+      [
+       125140,
+       0.4
+      ],
+      [
+       null,
+       0.45
+      ]
+     ]
+    },
+    "assumption": "England: the landlord gets no personal allowance (not a British or EEA citizen, no treaty claim) and has no other UK income; letting expenses other than the building charge are not deducted."
+   },
+   {
+    "id": "gain.cgt",
+    "label": "Capital gains tax on residential property (24% above the £3,000 exempt amount)",
+    "record": "london.gains_tax_nonresident",
+    "stage": "gain",
+    "calc": {
+     "type": "progressive",
+     "bands": [
+      [
+       3000,
+       0.0
+      ],
+      [
+       null,
+       0.24
+      ]
+     ]
+    },
+    "assumption": "England: the rent already fills the basic rate band, so the whole gain is taxed at 24%; with a lower rent part of it would be at 18%."
+   },
+   {
+    "id": "withheld.nrl",
+    "label": "Non-resident landlord scheme: 20% withheld from rent unless HMRC approves gross payment",
+    "record": "london.withholding_on_rent",
+    "stage": "withheld_rent",
+    "calc": {
+     "type": "rate",
+     "rate": 0.2
+    }
+   }
+  ]
+ },
+ "long_name": "London (England)"
+}

@@ -1,0 +1,1293 @@
+{
+ "place": "new_york",
+ "name": "New York City",
+ "country": "United States",
+ "currency": "USD",
+ "scope_note": "The five boroughs of New York City: NYC Department of Finance rules, New York State transfer and income tax, and US federal tax rules for a nonresident alien individual. Co-op apartments (shares, different forms) are not covered; a condo unit is assumed. Tax treaties are not applied.",
+ "records": [
+  {
+   "id": "new_york.transfer_tax",
+   "slot": "transfer_tax",
+   "title": "Buyer-paid New York State transfer taxes on a home in NYC (mansion tax and supplemental tax)",
+   "value": {
+    "mansion_tax": 0.01,
+    "mansion_tax_threshold_usd": 1000000,
+    "supplemental_tax_from_usd": 2000000
+   },
+   "unit": "share of the price (rate applies to the whole consideration once a threshold is reached, not marginally)",
+   "formula": "price < $1M: 0; $1M to < $2M: 1%; $2M+: 1% + supplemental rate for the band the whole price falls in (0.25% to 2.9%), all on the whole price",
+   "applies_to": "Conveyance of residential real property in New York City (condo unit, 1-3 family house)",
+   "payer": "buyer (if the buyer does not pay or is exempt, the seller must pay)",
+   "effective_from": "2019-07-01",
+   "effective_from_basis": "NYC DOF RPTT page: the supplemental tax and additional base tax under NYS Tax Law apply to NYC conveyances beginning 1 July 2019; mansion tax older",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "nys_rett_index",
+     "where": "Tax rate; Who pays the tax"
+    },
+    {
+     "id": "nys_tp584nyc_i",
+     "where": "Supplemental tax rates; Calculation of supplemental tax"
+    },
+    {
+     "id": "nyc_dof_rptt",
+     "where": "RPTT Rates, last paragraph"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-17",
+   "quote": "An additional tax (mansion tax) of 1% of the sale price applies to residences where consideration is $1 million or more.",
+   "note": "Bands combine mansion tax 1% with the supplemental tax (0.25% for $2M-$3M, 0.5% $3M-$5M, 1.25% $5M-$10M, 2.25% $10M-$15M, 2.5% $15M-$20M, 2.75% $20M-$25M, 2.9% $25M+). Each rate applies to the whole price: crossing a threshold raises tax on the full amount. The city RPTT and the State base tax are seller-paid by default and are in sale_tax_seller (a buyer pays them when buying from a sponsor/new development by contract: not this profile).",
+   "bands": [
+    {
+     "from": 0,
+     "to": 1000000,
+     "rate": 0.0
+    },
+    {
+     "from": 1000000,
+     "to": 2000000,
+     "rate": 0.01
+    },
+    {
+     "from": 2000000,
+     "to": 3000000,
+     "rate": 0.0125
+    },
+    {
+     "from": 3000000,
+     "to": 5000000,
+     "rate": 0.015
+    },
+    {
+     "from": 5000000,
+     "to": 10000000,
+     "rate": 0.0225
+    },
+    {
+     "from": 10000000,
+     "to": 15000000,
+     "rate": 0.0325
+    },
+    {
+     "from": 15000000,
+     "to": 20000000,
+     "rate": 0.035
+    },
+    {
+     "from": 20000000,
+     "to": 25000000,
+     "rate": 0.0375
+    },
+    {
+     "from": 25000000,
+     "to": null,
+     "rate": 0.039
+    }
+   ]
+  },
+  {
+   "id": "new_york.registration_fees",
+   "slot": "registration_fees",
+   "title": "NYC deed recording fee (ACRIS) and NYS real property transfer report fee",
+   "value": {
+    "deed_recording_base_usd": 32,
+    "per_page_usd": 5,
+    "cover_page_usd": 5,
+    "rp5217_filing_fee_residential_usd": 125
+   },
+   "unit": "USD",
+   "formula": "recording = $32 + $5 per document page + $5 cover page (minimum $42 for 2 pages); plus RP-5217 transfer report fee $125 for residential property",
+   "applies_to": "Recording a deed for residential property in New York City",
+   "payer": "not stated on the official pages read",
+   "effective_from": null,
+   "effective_from_basis": "current DOF and NYS pages",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "nyc_dof_recording_fees",
+     "where": "Real Property Recording Fees table, Real Estate Documents"
+    },
+    {
+     "id": "nys_rp5217_fee",
+     "where": "For county clerks"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-17",
+   "quote": "$32.00 + $5.00 per page + $5.00 for Cover Page.",
+   "note": "Lawyer, title insurance and lender fees are private and left out. The US has no notary-deed requirement like civil-law countries; closing is handled by private attorneys (not an official fee)."
+  },
+  {
+   "id": "new_york.foreign_ownership_rule",
+   "slot": "foreign_ownership_rule",
+   "title": "Foreign individuals buying a home in the US / New York",
+   "value": "No federal rule found that bars a foreign individual from buying a home; federal CFIUS review of real estate near sensitive sites excepts the purchase of a single housing unit.",
+   "unit": "text",
+   "formula": "",
+   "applies_to": "Foreign individual buying one home (condo unit or house) in New York City",
+   "payer": "",
+   "effective_from": null,
+   "effective_from_basis": "current eCFR text of 31 CFR 802.216; start date not stated on the saved page",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "ecfr_31cfr802_216",
+     "where": "§ 802.216(d)"
+    },
+    {
+     "id": "treasury_firrma_faqs",
+     "where": "'Do the regulations cover the sale or lease of residential property?'"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-17",
+   "quote": "The purchase, lease, or concession of covered real estate that is a single housing unit",
+   "note": "This only shows the federal foreign-investment review does not cover a single home. No official page was found that states in words there is no restriction at all, and New York State or City ownership rules for foreigners were not found or checked. Co-op buildings may refuse buyers under their own rules (private, not law)."
+  },
+  {
+   "id": "new_york.annual_property_tax",
+   "slot": "annual_property_tax",
+   "title": "NYC real property tax (tax year 2026-27)",
+   "value": {
+    "class_2_rate": 0.12423,
+    "class_2_assessment_ratio": 0.45,
+    "class_1_rate": 0.19972,
+    "class_1_assessment_ratio": 0.06
+   },
+   "unit": "share of assessed value",
+   "formula": "tax = assessed value x class rate; class 2 (condo in a building of more than 3 units): assessed value = 45% of DOF market value (DOF values condos as income-producing rentals, which is usually well below sale price), increases capped at 8%/yr and 30%/5 yrs for buildings of 10 or fewer units, otherwise phased in; class 1 (1-3 family house): 6% of market value, increases capped at 6%/yr and 20%/5 yrs; minus any exemptions or abatements",
+   "applies_to": "Owner of a home in New York City",
+   "payer": "owner",
+   "effective_from": null,
+   "effective_from_basis": "DOF page labels rates 'tax year 2026-27'",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "nyc_dof_tax_rates",
+     "where": "Property tax rates for tax year 2026-27"
+    },
+    {
+     "id": "nyc_dof_assessed_value",
+     "where": "Assessment ratios; Limits on increases"
+    },
+    {
+     "id": "nyc_dof_market_value",
+     "where": "Tax class 2"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-17",
+   "quote": "Class 2 - 12.423%",
+   "note": "Effective tax on market value for a class 2 condo = 0.45 x 12.423% = about 5.59% of the DOF market value, but the DOF market value of a condo is an income-based figure, not the sale price; a calculator needs the DOF value or an assumed ratio. Previous year (2025-26): class 1 19.843%, class 2 12.439%. Owner-occupier abatements (e.g. co-op/condo abatement for primary residences) do not apply to a let home and are left out."
+  },
+  {
+   "id": "new_york.rent_tax_nonresident",
+   "slot": "rent_tax_nonresident",
+   "title": "Federal and New York State tax on rent of a nonresident alien individual",
+   "value": {
+    "federal_default_rate_on_gross": 0.3,
+    "federal_net_election_bands_2026_single": [
+     {
+      "from": 0,
+      "to": 12400,
+      "rate": 0.1
+     },
+     {
+      "from": 12400,
+      "to": 50400,
+      "rate": 0.12
+     },
+     {
+      "from": 50400,
+      "to": 105700,
+      "rate": 0.22
+     },
+     {
+      "from": 105700,
+      "to": 201775,
+      "rate": 0.24
+     },
+     {
+      "from": 201775,
+      "to": 256225,
+      "rate": 0.32
+     },
+     {
+      "from": 256225,
+      "to": 640600,
+      "rate": 0.35
+     },
+     {
+      "from": 640600,
+      "to": null,
+      "rate": 0.37
+     }
+    ],
+    "nys_bands_2026_single": [
+     {
+      "from": 0,
+      "to": 8500,
+      "rate": 0.039
+     },
+     {
+      "from": 8500,
+      "to": 11700,
+      "rate": 0.044
+     },
+     {
+      "from": 11700,
+      "to": 13900,
+      "rate": 0.0515
+     },
+     {
+      "from": 13900,
+      "to": 80650,
+      "rate": 0.054
+     },
+     {
+      "from": 80650,
+      "to": 215400,
+      "rate": 0.059
+     },
+     {
+      "from": 215400,
+      "to": 1077550,
+      "rate": 0.0685
+     },
+     {
+      "from": 1077550,
+      "to": 5000000,
+      "rate": 0.0965
+     },
+     {
+      "from": 5000000,
+      "to": 25000000,
+      "rate": 0.103
+     },
+     {
+      "from": 25000000,
+      "to": null,
+      "rate": 0.109
+     }
+    ],
+    "nyc_income_tax": 0
+   },
+   "unit": "share of gross rent (default) or of net rental income (with election)",
+   "formula": "Federal: either 30% of gross rent (no deductions), or, with the IRC 871(d) election, net rent (after expenses, depreciation, interest) taxed at the graduated 2026 rates (single bands given); New York State: NY-source net rental income taxed using the 2026 NYS schedule applied to income computed as if resident, then multiplied by the NY-source share (income percentage); New York City: no city income tax for nonresidents of the city",
+   "applies_to": "Nonresident alien individual (not US tax resident, not NY resident) letting a NYC home unfurnished",
+   "payer": "landlord",
+   "effective_from": "2026-01-01",
+   "effective_from_basis": "IRS tax year 2026 brackets; NYS schedule from the 2026 IT-203 instructions",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "irs_nra_real_property",
+     "where": "main text, IRC 871(d)"
+    },
+    {
+     "id": "irs_taxation_nra",
+     "where": "Income that is effectively connected"
+    },
+    {
+     "id": "irs_2026_inflation",
+     "where": "Marginal Rates"
+    },
+    {
+     "id": "irs_rates_brackets",
+     "where": "how brackets work"
+    },
+    {
+     "id": "nys_it203i_2026",
+     "where": "New York source income; NYS tax rate schedule (single); Line 45 income percentage"
+    },
+    {
+     "id": "nys_nonresident_faqs",
+     "where": "residency and NYC tax"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-17",
+   "quote": "the NRA’s net income from real property is taxed at graduated rates",
+   "note": "Calculator simplification: assume the 871(d) election is made (most landlords make it, since 30% of gross is usually higher), the owner has no other US income, single filer: federal tax = 2026 single brackets on net rent; NYS tax = 2026 NYS single schedule on the same net rent (income percentage 100%). NYS schedule for NY AGI above $107,650 uses a recapture computation (not modelled). Tax treaties can lower the 30% rate. No federal Net Investment Income Tax for nonresident aliens (see gains record source).",
+   "bands": [
+    {
+     "from": 0,
+     "to": 12400,
+     "rate": 0.1
+    },
+    {
+     "from": 12400,
+     "to": 50400,
+     "rate": 0.12
+    },
+    {
+     "from": 50400,
+     "to": 105700,
+     "rate": 0.22
+    },
+    {
+     "from": 105700,
+     "to": 201775,
+     "rate": 0.24
+    },
+    {
+     "from": 201775,
+     "to": 256225,
+     "rate": 0.32
+    },
+    {
+     "from": 256225,
+     "to": 640600,
+     "rate": 0.35
+    },
+    {
+     "from": 640600,
+     "to": null,
+     "rate": 0.37
+    }
+   ]
+  },
+  {
+   "id": "new_york.withholding_on_rent",
+   "slot": "withholding_on_rent",
+   "title": "Federal withholding on rent paid to a nonresident alien",
+   "value": 0.3,
+   "unit": "share of gross rent",
+   "formula": "tenant or agent paying the rent withholds 30% of gross rent unless the landlord gives Form W-8ECI (871(d) election), in which case no withholding under chapter 3",
+   "applies_to": "Rent from US real property paid to a foreign person",
+   "payer": "withheld by the tenant or rental agent (withholding agent) from the landlord's rent",
+   "effective_from": null,
+   "effective_from_basis": "Publication 515 (2026)",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "irs_p515",
+     "where": "Real Property Income and Natural Resources Royalties (Income Code 14)"
+    },
+    {
+     "id": "irs_nra_real_property",
+     "where": "Form W-8 ECI paragraph"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-17",
+   "quote": "You must withhold tax under chapter 3 on income (such as rents and royalties) from real property located in the United States and held for the production of income",
+   "note": "Rate 30% (or lower treaty rate) per the IRS non-resident real property page. With W-8ECI, the landlord files Form 1040-NR every year and pays tax on net income; no New York State withholding on rent was found."
+  },
+  {
+   "id": "new_york.sale_tax_seller",
+   "slot": "sale_tax_seller",
+   "title": "Seller-paid transfer taxes on a home in NYC (NYC RPTT and NYS base tax)",
+   "value": {
+    "nyc_rptt_to_500k": 0.01,
+    "nyc_rptt_above_500k": 0.01425,
+    "nys_base": 0.004,
+    "nys_additional_base_residential_3m_plus": 0.0025
+   },
+   "unit": "share of the price (rate applies to the whole price)",
+   "formula": "NYC RPTT: 1% of the price if $500,000 or less, 1.425% of the whole price if more; plus NYS tax $2 per $500 (0.4%); plus NYS additional base tax $1.25 per $500 (0.25%) if residential price is $3M or more",
+   "applies_to": "Sale of a residential condo unit or 1-3 family house in New York City",
+   "payer": "seller (grantor) by default; buyer liable if the seller does not pay or is exempt",
+   "effective_from": "2019-07-01",
+   "effective_from_basis": "NYS additional base tax for NYC from 1 July 2019 (DOF RPTT page); RPTT residential rates older",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "nyc_dof_rptt",
+     "where": "RPTT Rates, Residential Type 1 and 2"
+    },
+    {
+     "id": "nys_rett_index",
+     "where": "Tax rate; Who pays the tax"
+    },
+    {
+     "id": "nys_tp584nyc_i",
+     "where": "Who must pay the real estate transfer tax"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-17",
+   "quote": "If the value is more than $500,000 the rate is 1.425%.",
+   "note": "RPTT payer: the DOF page says DOF may pursue both grantor and grantee; the grantor-pays default is in NYC Administrative Code §11-2104, whose official online copy refused automated access (403). NYS base and additional base tax: grantor pays unless the contract says otherwise (tax.ny.gov). Bands combine NYC and NYS seller rates.",
+   "bands": [
+    {
+     "from": 0,
+     "to": 500000,
+     "rate": 0.014
+    },
+    {
+     "from": 500000,
+     "to": 3000000,
+     "rate": 0.01825
+    },
+    {
+     "from": 3000000,
+     "to": null,
+     "rate": 0.02075
+    }
+   ]
+  },
+  {
+   "id": "new_york.gains_tax_nonresident",
+   "slot": "gains_tax_nonresident",
+   "title": "Federal and New York State tax on gain from selling a NYC home held five years (nonresident alien)",
+   "value": {
+    "federal_long_term_capital_gain_rates": [
+     0.0,
+     0.15,
+     0.2
+    ],
+    "federal_unrecaptured_1250_max": 0.25,
+    "federal_niit": 0,
+    "nys_bands_2026_single": [
+     {
+      "from": 0,
+      "to": 8500,
+      "rate": 0.039
+     },
+     {
+      "from": 8500,
+      "to": 11700,
+      "rate": 0.044
+     },
+     {
+      "from": 11700,
+      "to": 13900,
+      "rate": 0.0515
+     },
+     {
+      "from": 13900,
+      "to": 80650,
+      "rate": 0.054
+     },
+     {
+      "from": 80650,
+      "to": 215400,
+      "rate": 0.059
+     },
+     {
+      "from": 215400,
+      "to": 1077550,
+      "rate": 0.0685
+     },
+     {
+      "from": 1077550,
+      "to": 5000000,
+      "rate": 0.0965
+     },
+     {
+      "from": 5000000,
+      "to": 25000000,
+      "rate": 0.103
+     },
+     {
+      "from": 25000000,
+      "to": null,
+      "rate": 0.109
+     }
+    ],
+    "nyc_income_tax": 0
+   },
+   "unit": "share of the gain",
+   "formula": "gain = amount realized - adjusted basis (price + purchase costs + improvements - depreciation claimed or allowable); federal: gain is treated as effectively connected income; long-term gain taxed at 0%/15%/20% by total taxable income, the part equal to depreciation (unrecaptured section 1250 gain) at up to 25%; NYS: gain is NY-source income taxed by the NYS schedule (top 10.9%); no NYC income tax for nonresidents; no holding-period relief beyond the long-term rate",
+   "applies_to": "Nonresident alien individual selling a NYC home held more than one year",
+   "payer": "seller",
+   "effective_from": null,
+   "effective_from_basis": "Capital-gain thresholds shown are the IRS figures for tax year 2025 (single); 2026 thresholds not found on an IRS page",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "irs_p519",
+     "where": "Real Property Gain or Loss"
+    },
+    {
+     "id": "irs_tc409",
+     "where": "Capital gains tax rates"
+    },
+    {
+     "id": "irs_niit_qa",
+     "where": "Nonresident aliens"
+    },
+    {
+     "id": "nys_it203i_2026",
+     "where": "New York source income; NYS tax rate schedule"
+    },
+    {
+     "id": "nys_nonresident_faqs",
+     "where": "New York City residency"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-17",
+   "quote": "You must treat the gain or loss as effectively connected with that trade or business.",
+   "note": "Bands = 2025 federal long-term rates for a single filer by total taxable income (0% to $48,350, 15% to $533,400, 20% above). Calculator simplification: single filer, no other US income; federal tax = (gain minus depreciation) at the long-term rates plus depreciation part at up to 25% (25% used as a flat simplification), plus NYS tax on the whole gain at the 2026 single schedule (in practice added to that year's net rent). FIRPTA withholding and NYS estimated tax paid at closing are credits against these (see withholding_on_sale).",
+   "bands": [
+    {
+     "from": 0,
+     "to": 48350,
+     "rate": 0.0
+    },
+    {
+     "from": 48350,
+     "to": 533400,
+     "rate": 0.15
+    },
+    {
+     "from": 533400,
+     "to": null,
+     "rate": 0.2
+    }
+   ]
+  },
+  {
+   "id": "new_york.withholding_on_sale",
+   "slot": "withholding_on_sale",
+   "title": "FIRPTA withholding and New York State estimated tax at closing (nonresident seller)",
+   "value": {
+    "firpta_rate_on_amount_realized": 0.15,
+    "firpta_reduced_rate_buyer_residence_up_to_1m": 0.1,
+    "firpta_buyer_residence_up_to_300k": 0.0,
+    "nys_estimated_tax_on_gain": 0.109
+   },
+   "unit": "share of the amount realized (FIRPTA) / share of the gain (NYS)",
+   "formula": "buyer withholds 15% of the price and remits it to the IRS (10% if the individual buyer will live in the home and the price is $1M or less; 0% if $300,000 or less with that use); seller also pays NYS estimated tax = gain x 10.9% (top NYS rate) with Form IT-2663 when the deed is recorded; both are credited against the final federal and NYS tax",
+   "applies_to": "Foreign individual (nonresident alien, NYS nonresident) selling a NYC home",
+   "payer": "seller (withheld by buyer / paid at recording)",
+   "effective_from": "2016-02-17",
+   "effective_from_basis": "FIRPTA rate 15% for dispositions from 17 Feb 2016 (10% before); IT-2663 2027 edition states 10.90% for tax year 2027 and NYS 2026 schedule top rate is also 10.9%",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "irs_firpta",
+     "where": "withholding rate"
+    },
+    {
+     "id": "irs_i8288",
+     "where": "Exceptions to Section 1445 Withholding"
+    },
+    {
+     "id": "irs_firpta_exceptions",
+     "where": "residence exception"
+    },
+    {
+     "id": "nys_it2663",
+     "where": "Line 19 instructions"
+    },
+    {
+     "id": "nys_tp584nyc_i",
+     "where": "Payment of estimated personal income tax"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-17",
+   "quote": "The rate of withholding generally is 15% (10% for dispositions before Feb. 17, 2016).",
+   "note": "Seller may apply to the IRS for a withholding certificate to reduce FIRPTA withholding to the expected tax (Form 8288-B), not modelled. Co-op apartment sales use Form IT-2664 instead of IT-2663. The saved IT-2663 is the 2027 edition (valid for conveyances in 2027); 2026 used the same top rate per the 2026 IT-203 schedule.",
+   "bands": [
+    {
+     "from": 0,
+     "to": 300000,
+     "rate": 0.0,
+     "condition": "individual buyer will use as residence"
+    },
+    {
+     "from": 300000,
+     "to": 1000000,
+     "rate": 0.1,
+     "condition": "individual buyer will use as residence"
+    },
+    {
+     "from": 0,
+     "to": null,
+     "rate": 0.15,
+     "condition": "other cases"
+    }
+   ]
+  },
+  {
+   "id": "new_york.foreign_buyer_surcharge",
+   "slot": "foreign_buyer_surcharge",
+   "title": "Extra tax or fee for a foreign or non-resident buyer",
+   "value": 0,
+   "unit": "share of the price",
+   "formula": "none",
+   "applies_to": "a foreign individual who lives abroad buying a home",
+   "payer": "n/a",
+   "effective_from": null,
+   "effective_from_basis": "rate table in force when checked",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "nys_rett_index",
+     "where": "Tax rate; Who pays the tax"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-17",
+   "evidence": "absence",
+   "quote": "An additional tax (mansion tax) of 1% of the sale price applies to residences where consideration is $1 million or more.",
+   "note": "The state and city transfer-tax rules set rates by price and kind of property, with none by nationality or residence; no official page says in words that there is none."
+  }
+ ],
+ "sources": {
+  "nys_rett_index": {
+   "title": "Real estate transfer tax",
+   "publisher": "New York State Department of Taxation and Finance",
+   "url": "https://www.tax.ny.gov/bus/transfer/rptidx.htm",
+   "doc_date": null,
+   "language": "en",
+   "checked": "2026-12-17",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "Tax is computed at a rate of two dollars for each $500, or fractional part thereof, of consideration.",
+    "An additional tax (mansion tax) of 1% of the sale price applies to residences where consideration is $1 million or more.",
+    "The additional tax (mansion tax) and supplemental tax are paid by the buyer.",
+    "The base tax and additional base tax are paid by the grantor (seller)"
+   ]
+  },
+  "nys_tp584nyc_i": {
+   "title": "Instructions for Form TP-584-NYC (8/25)",
+   "publisher": "New York State Department of Taxation and Finance",
+   "url": "https://www.tax.ny.gov/pdf/current_forms/property/tp584nyci.pdf",
+   "doc_date": "2025-08",
+   "language": "en",
+   "checked": "2026-12-17",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "At least $2,000,000 but less than $3,000,000 One-quarter of one percent (.25%) (.0025)",
+    "Two and nine-tenths percent (2.9%) (.029)",
+    "The tax rate is multiplied by the consideration"
+   ]
+  },
+  "nyc_dof_rptt": {
+   "title": "Real Property Transfer Tax (RPTT)",
+   "publisher": "NYC Department of Finance",
+   "url": "https://www.nyc.gov/site/finance/property/property-real-property-transfer-tax-rptt.page",
+   "doc_date": null,
+   "language": "en",
+   "checked": "2026-12-17",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "If the value is $500,000 or less, the rate is 1% of the price.",
+    "If the value is more than $500,000 the rate is 1.425%."
+   ]
+  },
+  "nyc_dof_recording_fees": {
+   "title": "ACRIS Recording Fees & UCC Statements",
+   "publisher": "NYC Department of Finance",
+   "url": "https://www.nyc.gov/site/finance/property/property-uniform-commercial-code-ucc-financing-statement.page",
+   "doc_date": null,
+   "language": "en",
+   "checked": "2026-12-17",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "$32.00 + $5.00 per page + $5.00 for Cover Page."
+   ]
+  },
+  "nys_rp5217_fee": {
+   "title": "Real property transfer information",
+   "publisher": "New York State Department of Taxation and Finance",
+   "url": "https://www.tax.ny.gov/pit/property/new-homebuyers/transfer-reporting.htm",
+   "doc_date": null,
+   "language": "en",
+   "checked": "2026-12-17",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "The filing fee is generally $125 for residential and farm properties"
+   ]
+  },
+  "ecfr_31cfr802_216": {
+   "title": "31 CFR 802.216 Excepted real estate transaction",
+   "publisher": "eCFR (Office of the Federal Register)",
+   "url": "https://www.ecfr.gov/current/title-31/subtitle-B/chapter-VIII/part-802/subpart-B/section-802.216",
+   "doc_date": null,
+   "language": "en",
+   "checked": "2026-12-17",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "The purchase, lease, or concession of covered real estate that is a single housing unit"
+   ]
+  },
+  "treasury_firrma_faqs": {
+   "title": "Final FIRRMA Regulations FAQs",
+   "publisher": "US Department of the Treasury",
+   "url": "https://home.treasury.gov/system/files/206/Final-FIRRMA-Regulations-FAQs.pdf",
+   "doc_date": null,
+   "language": "en",
+   "checked": "2026-12-17",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "single housing units are conveyed with adjoining land"
+   ]
+  },
+  "nyc_dof_tax_rates": {
+   "title": "Property Tax Rates",
+   "publisher": "NYC Department of Finance",
+   "url": "https://www.nyc.gov/site/finance/property/property-tax-rates.page",
+   "doc_date": null,
+   "language": "en",
+   "checked": "2026-12-17",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "Property tax rates for tax year 2026-27",
+    "Class 1 - 19.972%",
+    "Class 2 - 12.423%",
+    "25/26 | 19.843% | 12.439%"
+   ]
+  },
+  "nyc_dof_assessed_value": {
+   "title": "Determining your assessed value",
+   "publisher": "NYC Department of Finance",
+   "url": "https://www.nyc.gov/site/finance/property/property-determining-your-assessed-value.page",
+   "doc_date": null,
+   "language": "en",
+   "checked": "2026-12-17",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "Tax class 2, 3, and 4 | 45% |",
+    "Tax class 1 | 6% |",
+    "8% per year and no more than 30% over five years for buildings with 10 or fewer units"
+   ]
+  },
+  "nyc_dof_market_value": {
+   "title": "Determining your market value",
+   "publisher": "NYC Department of Finance",
+   "url": "https://www.nyc.gov/site/finance/property/property-determining-your-market-value.page",
+   "doc_date": null,
+   "language": "en",
+   "checked": "2026-12-17",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "State law mandates that the Department of Finance value all tax class 2 properties as income-producing"
+   ]
+  },
+  "irs_nra_real_property": {
+   "title": "Nonresident aliens – Real property located in the U.S.",
+   "publisher": "Internal Revenue Service",
+   "url": "https://www.irs.gov/individuals/international-taxpayers/nonresident-aliens-real-property-located-in-the-us",
+   "doc_date": "2026-07-23",
+   "language": "en",
+   "checked": "2026-12-17",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "is taxed at a 30% (or lower treaty rate) if it is not effectively connected",
+    "the NRA’s net income from real property is taxed at graduated rates"
+   ]
+  },
+  "irs_taxation_nra": {
+   "title": "Taxation of nonresident aliens",
+   "publisher": "Internal Revenue Service",
+   "url": "https://www.irs.gov/individuals/international-taxpayers/taxation-of-nonresident-aliens",
+   "doc_date": "2026-12-15",
+   "language": "en",
+   "checked": "2026-12-17",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "FDAP income is taxed at a flat 30 percent (or lower treaty rate, if qualify) and no deductions are allowed against such income"
+   ]
+  },
+  "irs_2026_inflation": {
+   "title": "IRS releases tax inflation adjustments for tax year 2026, including amendments from the One, Big, Beautiful Bill",
+   "publisher": "Internal Revenue Service",
+   "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill",
+   "doc_date": null,
+   "language": "en",
+   "checked": "2026-12-17",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "For tax year 2026, the top tax rate remains 37% for individual single taxpayers with incomes greater than $640,600",
+    "12% for incomes over $12,400"
+   ]
+  },
+  "nys_it203i_2026": {
+   "title": "2026 Instructions for Form IT-203, Nonresident and Part-Year Resident Income Tax Return",
+   "publisher": "New York State Department of Taxation and Finance",
+   "url": "https://www.tax.ny.gov/forms/current-forms/it/it203i.htm",
+   "doc_date": "2026",
+   "language": "en",
+   "checked": "2026-12-17",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "real or tangible personal property located in New York State",
+    "To calculate your income percentage, divide the amount from line 31 in the New York State amount column"
+   ]
+  },
+  "nys_nonresident_faqs": {
+   "title": "Nonresident FAQs (income tax)",
+   "publisher": "New York State Department of Taxation and Finance",
+   "url": "https://www.tax.ny.gov/pit/file/nonresident-faqs.htm",
+   "doc_date": null,
+   "language": "en",
+   "checked": "2026-12-17",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "Nonresidents of New York City are not liable for New York City personal income tax.",
+    "income from real property located in the state"
+   ]
+  },
+  "irs_p515": {
+   "title": "Publication 515 (2026), Withholding of Tax on Nonresident Aliens and Foreign Entities",
+   "publisher": "Internal Revenue Service",
+   "url": "https://www.irs.gov/publications/p515",
+   "doc_date": "2026",
+   "language": "en",
+   "checked": "2026-12-17",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "You must withhold tax under chapter 3 on income (such as rents and royalties) from real property located in the United States and held for the production of income"
+   ]
+  },
+  "irs_p519": {
+   "title": "Publication 519 (2025), U.S. Tax Guide for Aliens",
+   "publisher": "Internal Revenue Service",
+   "url": "https://www.irs.gov/publications/p519",
+   "doc_date": "2025",
+   "language": "en",
+   "checked": "2026-12-17",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "You must treat the gain or loss as effectively connected with that trade or business."
+   ]
+  },
+  "irs_tc409": {
+   "title": "Topic no. 409, Capital gains and losses",
+   "publisher": "Internal Revenue Service",
+   "url": "https://www.irs.gov/taxtopics/tc409",
+   "doc_date": "2026-11-09",
+   "language": "en",
+   "checked": "2026-12-17",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "more than $48,350 but less than or equal to $533,400 for single",
+    "The portion of any unrecaptured section 1250 gain from selling section 1250 real property is taxed at a maximum 25% rate."
+   ]
+  },
+  "irs_niit_qa": {
+   "title": "Questions and answers on the Net Investment Income Tax",
+   "publisher": "Internal Revenue Service",
+   "url": "https://www.irs.gov/newsroom/questions-and-answers-on-the-net-investment-income-tax",
+   "doc_date": null,
+   "language": "en",
+   "checked": "2026-12-17",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "Nonresident Aliens (NRAs) are not subject to the Net Investment Income Tax."
+   ]
+  },
+  "irs_firpta": {
+   "title": "FIRPTA withholding",
+   "publisher": "Internal Revenue Service",
+   "url": "https://www.irs.gov/individuals/international-taxpayers/firpta-withholding",
+   "doc_date": "2026-12-15",
+   "language": "en",
+   "checked": "2026-12-17",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "The rate of withholding generally is 15% (10% for dispositions before Feb. 17, 2016)."
+   ]
+  },
+  "irs_i8288": {
+   "title": "Instructions for Form 8288",
+   "publisher": "Internal Revenue Service",
+   "url": "https://www.irs.gov/instructions/i8288",
+   "doc_date": null,
+   "language": "en",
+   "checked": "2026-12-17",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "Withholding is required at a reduced rate of 10% in the case of a disposition of:",
+    "the amount realized (in most cases, the sales price) is $300,000 or less, no withholding is required"
+   ]
+  },
+  "irs_firpta_exceptions": {
+   "title": "Exceptions from FIRPTA withholding",
+   "publisher": "Internal Revenue Service",
+   "url": "https://www.irs.gov/individuals/international-taxpayers/exceptions-from-firpta-withholding",
+   "doc_date": null,
+   "language": "en",
+   "checked": "2026-12-17",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "the amount realized (sales price) is not more than $300,000"
+   ]
+  },
+  "nys_it2663": {
+   "title": "Form IT-2663 (2027) Nonresident Real Property Estimated Income Tax Payment Form",
+   "publisher": "New York State Department of Taxation and Finance",
+   "url": "https://www.tax.ny.gov/pdf/current_forms/it/it2663_fill_in.pdf",
+   "doc_date": "2027",
+   "language": "en",
+   "checked": "2026-12-17",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "For tax year 2027 that rate is 10.90%",
+    "to the recording officer of the county at the time the deed is presented to be recorded"
+   ]
+  },
+  "irs_rates_brackets": {
+   "title": "Federal income tax rates and brackets",
+   "publisher": "Internal Revenue Service",
+   "url": "https://www.irs.gov/filing/federal-income-tax-rates-and-brackets",
+   "doc_date": "2026-07-27",
+   "language": "en",
+   "checked": "2026-12-17",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "You pay tax as a percentage of your income in layers called tax brackets."
+   ]
+  }
+ },
+ "gaps": [
+  {
+   "slot": "owner_running_charges",
+   "why": "Condominium common charges are set by each building's board; no official figure or rule was found.",
+   "tried": [
+    "https://www.nyc.gov/site/finance/property/property-determining-your-market-value.page"
+   ]
+  },
+  {
+   "slot": "other_owner_taxes",
+   "why": "No other recurring city or state tax on an individual owner of a let home was found on the official pages read; NYC unincorporated business tax was not checked against the owner-landlord exemption.",
+   "tried": [
+    "https://www.nyc.gov/site/finance/taxes/business-unincorporated-business-tax-ubt.page",
+    "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCadmin/0-0-0-223047"
+   ]
+  }
+ ],
+ "model": {
+  "terms": [
+   {
+    "id": "buy.mansion",
+    "label": "New York State mansion tax and supplemental tax on the whole price (1% from USD 1M)",
+    "record": "new_york.transfer_tax",
+    "stage": "buy",
+    "calc": {
+     "type": "slab",
+     "bands": [
+      [
+       999999.99,
+       0,
+       0
+      ],
+      [
+       1999999.99,
+       0.01,
+       0
+      ],
+      [
+       2999999.99,
+       0.0125,
+       0
+      ],
+      [
+       4999999.99,
+       0.015,
+       0
+      ],
+      [
+       9999999.99,
+       0.0225,
+       0
+      ],
+      [
+       14999999.99,
+       0.0325,
+       0
+      ],
+      [
+       19999999.99,
+       0.035,
+       0
+      ],
+      [
+       24999999.99,
+       0.0375,
+       0
+      ],
+      [
+       null,
+       0.039,
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "id": "buy.recording",
+    "label": "Deed recording (2-page minimum) and RP-5217 filing fee",
+    "record": "new_york.registration_fees",
+    "stage": "buy",
+    "group": "fee",
+    "calc": {
+     "type": "fixed",
+     "amount": 167
+    },
+    "assumption": "New York: a 2-page deed ($42 with the cover page) plus the $125 transfer report fee."
+   },
+   {
+    "id": "year.property_tax",
+    "label": "NYC property tax, class 2 condo: 12.423% of 45% of the city's market value",
+    "record": "new_york.annual_property_tax",
+    "stage": "year",
+    "base": "price",
+    "base_share": {
+     "option": "tax_value_share"
+    },
+    "deductible": true,
+    "calc": {
+     "type": "rate",
+     "rate": 0.055903499999999995
+    },
+    "assumption": "New York: the city values a condo as a rental building, usually well below its price; set 'tax value as a share of price' to include the tax."
+   },
+   {
+    "id": "year.federal",
+    "label": "US federal income tax on net rent (871(d) election, 2026 single brackets)",
+    "record": "new_york.rent_tax_nonresident",
+    "stage": "year",
+    "base": "net_rent",
+    "calc": {
+     "type": "progressive",
+     "bands": [
+      [
+       12400,
+       0.1
+      ],
+      [
+       50400,
+       0.12
+      ],
+      [
+       105700,
+       0.22
+      ],
+      [
+       201775,
+       0.24
+      ],
+      [
+       256225,
+       0.32
+      ],
+      [
+       640600,
+       0.35
+      ],
+      [
+       null,
+       0.37
+      ]
+     ]
+    },
+    "assumption": "New York: the landlord elects to be taxed on net rent, files as a single person and has no other US income; depreciation is not deducted (and so not recaptured on sale)."
+   },
+   {
+    "id": "year.state",
+    "label": "New York State income tax on net rent (2026 schedule)",
+    "record": "new_york.rent_tax_nonresident",
+    "stage": "year",
+    "base": "net_rent",
+    "calc": {
+     "type": "progressive",
+     "bands": [
+      [
+       8500,
+       0.039
+      ],
+      [
+       11700,
+       0.044
+      ],
+      [
+       13900,
+       0.0515
+      ],
+      [
+       80650,
+       0.054
+      ],
+      [
+       215400,
+       0.059
+      ],
+      [
+       1077550,
+       0.0685
+      ],
+      [
+       5000000,
+       0.0965
+      ],
+      [
+       25000000,
+       0.103
+      ],
+      [
+       null,
+       0.109
+      ]
+     ]
+    }
+   },
+   {
+    "id": "sell.rptt",
+    "label": "NYC real property transfer tax (1.425% above USD 500,000)",
+    "record": "new_york.sale_tax_seller",
+    "stage": "sell",
+    "calc": {
+     "type": "slab",
+     "bands": [
+      [
+       500000,
+       0.01,
+       0
+      ],
+      [
+       null,
+       0.01425,
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "id": "sell.nys",
+    "label": "New York State transfer tax (0.4%; 0.65% from USD 3M)",
+    "record": "new_york.sale_tax_seller",
+    "stage": "sell",
+    "calc": {
+     "type": "slab",
+     "bands": [
+      [
+       2999999.99,
+       0.004,
+       0
+      ],
+      [
+       null,
+       0.0065,
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "id": "gain.federal",
+    "label": "US federal tax on a long-term gain (0/15/20%)",
+    "record": "new_york.gains_tax_nonresident",
+    "stage": "gain",
+    "calc": {
+     "type": "progressive",
+     "bands": [
+      [
+       48350,
+       0
+      ],
+      [
+       533400,
+       0.15
+      ],
+      [
+       null,
+       0.2
+      ]
+     ]
+    },
+    "assumption": "New York: the gain is the only income in the year of sale; federal thresholds are the 2025 ones on the IRS page read."
+   },
+   {
+    "id": "gain.state",
+    "label": "New York State tax on the gain",
+    "record": "new_york.gains_tax_nonresident",
+    "stage": "gain",
+    "calc": {
+     "type": "progressive",
+     "bands": [
+      [
+       8500,
+       0.039
+      ],
+      [
+       11700,
+       0.044
+      ],
+      [
+       13900,
+       0.0515
+      ],
+      [
+       80650,
+       0.054
+      ],
+      [
+       215400,
+       0.059
+      ],
+      [
+       1077550,
+       0.0685
+      ],
+      [
+       5000000,
+       0.0965
+      ],
+      [
+       25000000,
+       0.103
+      ],
+      [
+       null,
+       0.109
+      ]
+     ]
+    }
+   },
+   {
+    "id": "withheld.firpta",
+    "label": "FIRPTA: buyer withholds 15% of the price on account of the seller's tax",
+    "record": "new_york.withholding_on_sale",
+    "stage": "withheld_sale",
+    "calc": {
+     "type": "rate",
+     "rate": 0.15
+    }
+   },
+   {
+    "id": "withheld.nyc_rent",
+    "label": "30% of gross rent withheld unless the landlord files form W-8ECI",
+    "record": "new_york.withholding_on_rent",
+    "stage": "withheld_rent",
+    "calc": {
+     "type": "rate",
+     "rate": 0.3
+    }
+   }
+  ]
+ },
+ "long_name": "New York City (New York, United States)"
+}

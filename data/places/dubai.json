@@ -1,0 +1,509 @@
+{
+ "place": "dubai",
+ "name": "Dubai",
+ "country": "United Arab Emirates",
+ "currency": "AED",
+ "scope_note": "Emirate of Dubai; a completed home in a freehold area registered with the Dubai Land Department (DLD).",
+ "records": [
+  {
+   "id": "dubai.transfer_tax",
+   "slot": "transfer_tax",
+   "title": "DLD fee for registering a sale (transfer fee)",
+   "value": 0.04,
+   "unit": "share of the sale value",
+   "formula": "0.04 × sale value, shared equally by seller and buyer unless agreed otherwise",
+   "applies_to": "registering the sale of real property in Dubai",
+   "payer": "seller and buyer in equal shares unless agreed otherwise (ECR 30/2013 art. 3(1)); the DLD service page lists Seller 2%, Buyer 2%",
+   "effective_from": "2013-09-18",
+   "effective_from_basis": "date of issue of Executive Council Resolution 30 of 2013",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "ecr30_2013",
+     "where": "Schedule, item 1; art. 3(1)"
+    },
+    {
+     "id": "dld_sale",
+     "where": "Fees"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-17",
+   "evidence": "stated",
+   "quote": "the Fee for the sale of Real Property will be shared equally by the seller and purchaser",
+   "note": "In practice the sale contract often puts the whole 4% on the buyer; the law's default is half each. The calculator lets the reader set the buyer's share."
+  },
+  {
+   "id": "dubai.foreign_buyer_surcharge",
+   "slot": "foreign_buyer_surcharge",
+   "title": "Extra fee for a foreign buyer",
+   "value": 0,
+   "unit": "share of the sale value",
+   "formula": "none",
+   "applies_to": "a foreign individual buying in a freehold area",
+   "payer": "n/a",
+   "effective_from": "2013-09-18",
+   "effective_from_basis": "fee schedule of ECR 30/2013",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "dld_sale",
+     "where": "Required Documents; Fees"
+    },
+    {
+     "id": "ecr30_2013",
+     "where": "Schedule"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-17",
+   "evidence": "absence",
+   "quote": "Or a valid passport for non-resident foreigners.",
+   "note": "The fee schedule and the sale page set one set of fees for every buyer and name non-resident foreigners among those who may register a sale; neither sets a different rate by nationality or residence."
+  },
+  {
+   "id": "dubai.registration_fees",
+   "slot": "registration_fees",
+   "title": "Other government and trustee fees on a sale",
+   "value": {
+    "title_deed": 250,
+    "map_apartment_or_villa": 250,
+    "knowledge": 10,
+    "innovation": 10,
+    "trustee_fee_before_vat": 4000,
+    "vat_rate_on_trustee_fee": 0.05
+   },
+   "unit": "AED per sale",
+   "formula": "250 + 250 + 10 + 10 + 4,000 × 1.05 = AED 4,720 for a sale of AED 500,000 or more (trustee fee AED 2,000 + VAT below that)",
+   "applies_to": "a sale registered through a Real Estate Registration Trustee office",
+   "payer": "listed by DLD per sale; the buyer usually pays them, which the calculator assumes",
+   "effective_from": null,
+   "effective_from_basis": "not stated on the page; in force when checked",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "dld_sale",
+     "where": "Fees, Additional Fees, Service Partner Fees"
+    },
+    {
+     "id": "uae_taxation",
+     "where": "VAT rate"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-17",
+   "evidence": "stated",
+   "quote": "AED 4,000 + VAT If the sale value is AED 500,000 or more",
+   "note": "Who pays these lines is not fixed by the page; the calculator puts them on the buyer."
+  },
+  {
+   "id": "dubai.foreign_ownership_rule",
+   "slot": "foreign_ownership_rule",
+   "title": "Where foreigners may own",
+   "value": "Non-UAE nationals may own freehold, or hold usufruct or leasehold up to 99 years, in areas designated by the Ruler (Regulation 3 of 2006 lists them). Outside those areas ownership is limited to UAE and GCC nationals and companies they own.",
+   "unit": "text",
+   "formula": null,
+   "applies_to": "real property in the Emirate of Dubai",
+   "payer": "n/a",
+   "effective_from": "2006-03-13",
+   "effective_from_basis": "Law No. 7 of 2006 on Real Property Registration (date of issue as printed in the law)",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "law7_2006",
+     "where": "Article (4)"
+    },
+    {
+     "id": "uae_expat_buying",
+     "where": "Buying property in Dubai"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-17",
+   "evidence": "stated",
+   "quote": "non-UAE nationals may, in certain areas determined by the Ruler, be",
+   "note": "Freehold areas are listed in Regulation No. 3 of 2006 and later amendments; this repository does not list them."
+  },
+  {
+   "id": "dubai.annual_property_tax",
+   "slot": "annual_property_tax",
+   "title": "Yearly tax on owning a home",
+   "value": 0,
+   "unit": "share of the value",
+   "formula": "none",
+   "applies_to": "owner of a home in Dubai",
+   "payer": "n/a",
+   "effective_from": null,
+   "effective_from_basis": "no such tax found in the laws and official pages read",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "uae_taxation",
+     "where": "Taxation in the UAE"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-17",
+   "evidence": "absence",
+   "quote": "corporate tax on the net income or profit of corporations and businesses",
+   "note": "The official list of UAE taxes (VAT, excise, corporate tax) has no yearly tax on owning a home. Dubai Municipality's housing fee is a separate charge: see dubai.other_owner_taxes."
+  },
+  {
+   "id": "dubai.rent_tax_nonresident",
+   "slot": "rent_tax_nonresident",
+   "title": "Tax on rent received by an individual",
+   "value": 0,
+   "unit": "share of the rent",
+   "formula": "none: no personal income tax, and a natural person's real estate investment income is not business income for Corporate Tax",
+   "applies_to": "an individual (resident or not) who lets a home without needing a licence",
+   "payer": "n/a",
+   "effective_from": "2023-06-01",
+   "effective_from_basis": "UAE Corporate Tax applies to financial years starting on or after 1 June 2023; the FTA page states the treatment of natural persons",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "uae_taxation",
+     "where": "first paragraph"
+    },
+    {
+     "id": "fta_natural_person",
+     "where": "Basis of Taxation - Natural Person"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-17",
+   "evidence": "stated",
+   "quote": "The UAE does not levy income tax on individuals.",
+   "note": "'Real Estate Investment' means investment activity of a natural person that does not need a licence (Cabinet Decision 49 of 2023). Letting through a licensed business, or a holiday-home business, is treated differently and is not covered here."
+  },
+  {
+   "id": "dubai.withholding_on_rent",
+   "slot": "withholding_on_rent",
+   "title": "Tax withheld from rent paid to a non-resident owner",
+   "value": 0,
+   "unit": "share of the rent",
+   "formula": "none",
+   "applies_to": "rent paid to an individual owner",
+   "payer": "n/a",
+   "effective_from": null,
+   "effective_from_basis": "follows from dubai.rent_tax_nonresident",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "fta_natural_person",
+     "where": "Basis of Taxation - Natural Person"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-17",
+   "evidence": "absence",
+   "quote": "Real Estate Investment Income",
+   "note": "No official page read sets a withholding on such rent; with no tax due there is nothing to withhold."
+  },
+  {
+   "id": "dubai.sale_tax_seller",
+   "slot": "sale_tax_seller",
+   "title": "Seller's share of the DLD transfer fee",
+   "value": 0.02,
+   "unit": "share of the sale value",
+   "formula": "half of the 4% fee unless the contract agrees otherwise (see dubai.transfer_tax)",
+   "applies_to": "selling a registered home",
+   "payer": "seller by the legal default",
+   "effective_from": "2013-09-18",
+   "effective_from_basis": "ECR 30/2013",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "dld_sale",
+     "where": "Fees"
+    },
+    {
+     "id": "ecr30_2013",
+     "where": "art. 3(1)"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-17",
+   "evidence": "stated",
+   "quote": "Seller: 2% of the sale value",
+   "note": "The same fee as dubai.transfer_tax seen from the seller's side; the calculator uses the buyer's share chosen by the reader and gives the rest to the seller."
+  },
+  {
+   "id": "dubai.gains_tax_nonresident",
+   "slot": "gains_tax_nonresident",
+   "title": "Tax on the gain when an individual sells",
+   "value": 0,
+   "unit": "share of the gain",
+   "formula": "none",
+   "applies_to": "an individual selling a home held as a personal investment",
+   "payer": "n/a",
+   "effective_from": "2023-06-01",
+   "effective_from_basis": "as for dubai.rent_tax_nonresident",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "fta_natural_person",
+     "where": "Basis of Taxation - Natural Person"
+    },
+    {
+     "id": "uae_taxation",
+     "where": "first paragraph"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-17",
+   "evidence": "stated",
+   "quote": "Sources generating the following income streams are not considered as Business or Business Activities:",
+   "note": "The FTA page names Real Estate Investment Income among income that is not business income of a natural person. A developer or trader in property is not covered."
+  },
+  {
+   "id": "dubai.withholding_on_sale",
+   "slot": "withholding_on_sale",
+   "title": "Part of the price withheld from a non-resident seller",
+   "value": 0,
+   "unit": "share of the price",
+   "formula": "none",
+   "applies_to": "a non-resident individual seller",
+   "payer": "n/a",
+   "effective_from": null,
+   "effective_from_basis": "no such rule found",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "dld_sale",
+     "where": "Fees"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-17",
+   "evidence": "absence",
+   "quote": "Seller: 2% of the sale value",
+   "note": "The DLD sale page lists the seller's fee and no withholding."
+  },
+  {
+   "id": "dubai.owner_running_charges",
+   "slot": "owner_running_charges",
+   "title": "Building service charge paid by the owner of a flat",
+   "value": 0.0123,
+   "unit": "share of the price per year (city figure for finished apartment buildings)",
+   "formula": "service charge per sq ft × size ÷ price; across 659 finished apartment buildings it equals 1.23 percentage points of yield and 17.0% of the rent at the September to November 2026 level",
+   "applies_to": "owner of a flat in a building with an owners' association; villas usually pay a smaller community charge",
+   "payer": "owner (the tenant does not pay it)",
+   "effective_from": "2026-09-01",
+   "effective_from_basis": "period of the figure: September to November 2026",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "taza_yields_study",
+     "where": "What changed with the service charge"
+    }
+   ],
+   "kind": "derived",
+   "checked": "2026-12-17",
+   "evidence": "stated",
+   "quote": "the charge takes 17.0% of the rent at today's level",
+   "note": "Not an official figure: Taza's calculation from the DLD service-charge register (open data, budget file of 22 September 2026) and registered sales and rents. Each building's charge is set by its approved budget; buildings range widely."
+  },
+  {
+   "id": "dubai.other_owner_taxes",
+   "slot": "other_owner_taxes",
+   "title": "Dubai Municipality housing fee while the home is let",
+   "value": 0,
+   "unit": "share of the yearly rent, for the owner",
+   "formula": "tenant pays 5% of the yearly rent through the electricity and water bill; the owner pays nothing while the home is let",
+   "applies_to": "a let home",
+   "payer": "tenant",
+   "effective_from": null,
+   "effective_from_basis": "in force when checked; no start date on the page",
+   "effective_to": null,
+   "sources": [
+    {
+     "id": "uae_leasing",
+     "where": "Registering lease agreements (Dubai)"
+    }
+   ],
+   "kind": "primary",
+   "checked": "2026-12-17",
+   "evidence": "stated",
+   "quote": "Tenants must pay housing fees to Dubai Municipality, which is calculated at the rate of 5 per cent of the yearly rental charges.",
+   "note": "Dubai Municipality also bills owned homes on a rental value when the owner lives in them; that case is not part of the let-out scenario."
+  }
+ ],
+ "sources": {
+  "ecr30_2013": {
+   "title": "Executive Council Resolution No. (30) of 2013 Approving Fees of the Land Department",
+   "publisher": "Dubai Legislation Portal (Supreme Legislation Committee)",
+   "url": "https://dlp.dubai.gov.ae/Legislation%20Reference/2013/ECR%2030%20of%202013.html",
+   "doc_date": "2013-09-18",
+   "language": "English translation; the Arabic text prevails",
+   "checked": "2026-12-17",
+   "archive": "https://web.archive.org/web/20261011190203/https://dlp.dubai.gov.ae/Legislation%20Reference/2013/ECR%2030%20of%202013.html",
+   "archive_date": "2026-10-11",
+   "check": [
+    "4% of the",
+    "shared equally by the seller and purchaser"
+   ]
+  },
+  "dld_sale": {
+   "title": "Property Sale Registration (e-service page, Fees section)",
+   "publisher": "Dubai Land Department",
+   "url": "https://dubailand.gov.ae/en/eservices/request-for-sale-registration",
+   "doc_date": null,
+   "language": "English",
+   "checked": "2026-12-17",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "Seller: 2% of the sale value",
+    "Buyer: 2% of the sale value",
+    "AED 250 Title Deed Certificate Issuance Fee",
+    "AED 4,000 + VAT If the sale value is AED 500,000 or more"
+   ]
+  },
+  "law7_2006": {
+   "title": "Law No. (7) of 2006 Concerning Real Property Registration in the Emirate of Dubai",
+   "publisher": "Dubai Legislation Portal (Supreme Legislation Committee)",
+   "url": "https://dlp.dubai.gov.ae/Legislation%20Reference/2006/Law%20No.%20(7)%20of%202006.html",
+   "doc_date": "2006-03-13",
+   "language": "English translation; the Arabic text prevails",
+   "checked": "2026-12-17",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "non-UAE nationals may, in certain areas determined by the Ruler, be",
+    "Freehold ownership of Real Property without time restrictions"
+   ]
+  },
+  "uae_expat_buying": {
+   "title": "Expatriates buying a property in the UAE",
+   "publisher": "The UAE Government portal (u.ae)",
+   "url": "https://u.ae/en/information-and-services/moving-to-the-uae/expatriates-buying-a-property-in-the-uae",
+   "doc_date": null,
+   "language": "English",
+   "checked": "2026-12-17",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "In Dubai, foreign ownership is permitted in areas designated as freehold."
+   ]
+  },
+  "uae_taxation": {
+   "title": "Taxation",
+   "publisher": "The UAE Government portal (u.ae)",
+   "url": "https://u.ae/en/information-and-services/finance-and-investment/taxation",
+   "doc_date": null,
+   "language": "English",
+   "checked": "2026-12-17",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "The UAE does not levy income tax on individuals."
+   ]
+  },
+  "fta_natural_person": {
+   "title": "Basis of taxation for natural persons (Corporate Tax)",
+   "publisher": "Federal Tax Authority",
+   "url": "https://tax.gov.ae/en/taxes/corporate.tax/corporate.tax.topics/basis.of.taxation.natural.person.aspx",
+   "doc_date": "2024-05-06",
+   "language": "English",
+   "checked": "2026-12-17",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "Real Estate Investment Income",
+    "A Natural Person is subject to Corporate Tax only if:"
+   ]
+  },
+  "uae_leasing": {
+   "title": "Leasing a property in the UAE",
+   "publisher": "The UAE Government portal (u.ae)",
+   "url": "https://u.ae/en/information-and-services/moving-to-the-uae/leasing-a-property-in-the-uae",
+   "doc_date": null,
+   "language": "English",
+   "checked": "2026-12-17",
+   "archive": "https://web.archive.org/web/20261213194325/https://u.ae/en/information-and-services/moving-to-the-uae/leasing-a-property-in-the-uae",
+   "archive_date": "2026-12-13",
+   "check": [
+    "Tenants must pay housing fees to Dubai Municipality"
+   ]
+  },
+  "taza_yields_study": {
+   "title": "How Dubai held: rental yields 2026 (study)",
+   "publisher": "Taza (calculation from Dubai Land Department open data)",
+   "url": "https://taza.ae/research/dubai-net-yields-2026/",
+   "doc_date": "2026-12",
+   "language": "English",
+   "checked": "2026-12-17",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "the charge takes 17.0% of the rent at today's level"
+   ]
+  }
+ },
+ "gaps": [],
+ "model": {
+  "options": {
+   "dubai_buyer_share": {
+    "default": 0.5,
+    "about": "buyer's part of the 4% DLD fee; 0.5 is the law's default, 1 if the contract puts it all on the buyer"
+   }
+  },
+  "terms": [
+   {
+    "id": "buy.transfer",
+    "label": "DLD transfer fee, buyer's part of 4%",
+    "record": "dubai.transfer_tax",
+    "stage": "buy",
+    "calc": {
+     "type": "rate",
+     "rate": 0.04
+    },
+    "share": {
+     "option": "dubai_buyer_share",
+     "default": 0.5
+    }
+   },
+   {
+    "id": "buy.fees",
+    "label": "Title deed, map, knowledge, innovation and trustee fees (AED 4,720)",
+    "record": "dubai.registration_fees",
+    "stage": "buy",
+    "group": "fee",
+    "calc": {
+     "type": "fixed",
+     "amount": 4720
+    }
+   },
+   {
+    "id": "year.charges",
+    "label": "Building service charge (city figure, 1.23% of the price a year)",
+    "record": "dubai.owner_running_charges",
+    "stage": "year",
+    "base": "price",
+    "group": "charge",
+    "deductible": true,
+    "calc": {
+     "type": "rate",
+     "rate": 0.0123
+    },
+    "assumption": "Dubai service charge: Taza's city figure for finished apartment buildings, not an official rate; each building's budget differs."
+   },
+   {
+    "id": "sell.transfer",
+    "label": "DLD transfer fee, seller's part of 4%",
+    "record": "dubai.sale_tax_seller",
+    "stage": "sell",
+    "calc": {
+     "type": "rate",
+     "rate": 0.04
+    },
+    "share": {
+     "option": "dubai_buyer_share",
+     "default": 0.5,
+     "complement": true
+    }
+   }
+  ]
+ }
+}

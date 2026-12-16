@@ -1,0 +1,10 @@
+place,currency,price_local,buy_usd,hold_5y_usd,sell_usd,total_usd,total_share_of_price,with_building_charges_usd,not_found_in_official_sources,not_computed_without_tax_value
+dubai,AED,3672500.0,21285.23,0.0,23185.48,44470.71,0.044471,105970.71,,
+london,GBP,783679.0,57616.1,51893.57,23479.17,132988.84,0.132989,,,
+singapore,SGD,1302691.0,628230.75,96895.98,0.0,725126.73,0.725127,,,
+riyadh,SAR,3750000.0,0.0,0.0,81149.19,81149.19,0.081149,,foreign_buyer_surcharge registration_fees annual_property_tax rent_tax_nonresident gains_tax_nonresident,
+abu_dhabi,AED,3672500.0,10238.26,0.0,11592.74,21831.0,0.021831,,,
+lisbon,EUR,934230.0,83000.0,62500.0,8644.12,154144.12,0.154144,,registration_fees,year.imi year.aimi
+madrid,EUR,934230.0,61049.49,60000.0,18662.67,139712.16,0.139712,,sale_tax_seller,year.ibi
+paris,EUR,934230.0,74283.26,102169.32,32466.49,208919.07,0.208919,,,year.taxe_fonciere
+new_york,USD,1000000.0,10167.0,41435.0,40077.62,91679.62,0.09168,,,year.property_tax

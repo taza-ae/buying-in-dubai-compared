@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "buying-in-dubai-compared"
+version = "1.0.0"
+description = "Taxes and government fees a foreign buyer pays to buy, hold, let and sell a home in Dubai and eight other places, each figure with its official source."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT (code); CC BY 4.0 (data)" }
+authors = [{ name = "Taza", email = "info@taza.ae" }]
+keywords = ["dubai", "uae", "real estate", "property tax", "stamp duty", "transfer tax", "non-resident", "foreign buyer"]
+classifiers = ["Programming Language :: Python :: 3", "Operating System :: OS Independent"]
+
+[project.urls]
+Homepage = "https://taza.ae/"
+Source = "https://github.com/taza-ae/buying-in-dubai-compared"
+Calculator = "https://taza-ae.github.io/buying-in-dubai-compared/"
+
+[tool.setuptools]
+packages = ["buying_in_dubai_compared"]
+
+[tool.setuptools.package-data]
+buying_in_dubai_compared = ["places.json"]

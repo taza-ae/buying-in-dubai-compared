@@ -1,0 +1,76 @@
+{
+ "about": "Local currency per US dollar used to turn the USD 1,000,000 example into each currency. EUR, GBP and SGD: European Central Bank euro reference rates of the date below, crossed through the US dollar rate. AED and SAR: the official dollar pegs.",
+ "date": "2026-12-16",
+ "rates": {
+  "USD": {
+   "per_usd": 1.0,
+   "source": null
+  },
+  "AED": {
+   "per_usd": 3.6725,
+   "source": "uae_factsheet",
+   "quote": "1 USD = AED 3.6725."
+  },
+  "SAR": {
+   "per_usd": 3.75,
+   "source": "sama_peg",
+   "quote": "maintaining the peg at SAR 3.7500 per USD"
+  },
+  "EUR": {
+   "per_usd": 0.93423,
+   "source": "ecb_daily",
+   "quote": "currency='USD' rate='1.0704'"
+  },
+  "GBP": {
+   "per_usd": 0.783679,
+   "source": "ecb_daily",
+   "quote": "currency='GBP' rate='0.83885'"
+  },
+  "SGD": {
+   "per_usd": 1.302691,
+   "source": "ecb_daily",
+   "quote": "currency='SGD' rate='1.3944'"
+  }
+ },
+ "sources": {
+  "ecb_daily": {
+   "title": "Euro foreign exchange reference rates (daily XML)",
+   "publisher": "European Central Bank",
+   "url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+   "doc_date": "2026-12-16",
+   "language": "English",
+   "checked": "2026-12-17",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "currency='USD'"
+   ]
+  },
+  "uae_factsheet": {
+   "title": "Fact sheet",
+   "publisher": "The UAE Government portal (u.ae)",
+   "url": "https://u.ae/en/about-the-uae/fact-sheet",
+   "doc_date": null,
+   "language": "English",
+   "checked": "2026-12-17",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "1 USD = AED 3.6725."
+   ]
+  },
+  "sama_peg": {
+   "title": "SAMA Governor Statement on USD/SAR Exchange Rate",
+   "publisher": "Saudi Central Bank (SAMA)",
+   "url": "https://www.sama.gov.sa/en-US/MediaCenter/News/pages/news11012016.aspx",
+   "doc_date": "2016-01-11",
+   "language": "English",
+   "checked": "2026-12-17",
+   "archive": null,
+   "archive_date": null,
+   "check": [
+    "maintaining the peg at SAR 3.7500 per USD"
+   ]
+  }
+ }
+}

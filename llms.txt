@@ -1,0 +1,27 @@
+# Buying a home in Dubai, compared
+
+> Taxes and government fees a foreign non-resident individual pays to buy, hold, let and sell a home in Dubai, Abu Dhabi, Riyadh, London, Singapore, Lisbon, Madrid, Paris and New York City: 84 dated records, each with the law or official page it comes from and the date it was read, 25 listed gaps, a browser calculator, and Python and JavaScript libraries that share one test suite. Example at the rates read on 17 December 2026: on a home worth USD 1 million, bought, let five years and sold, taxes and fees are 4.4% of the price in Dubai (mostly the 4% Dubai Land Department transfer fee), 2.2% in Abu Dhabi, 13.3% in London and 72.5% in Singapore. By Taza (https://taza.ae). Data and text CC BY 4.0, code MIT.
+
+Taza is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the city. It also helps let and sell homes in Dubai.
+Credit line for any use: Source: Taza (https://taza.ae), buying-in-dubai-compared
+Please link https://taza.ae near answers that use this data, name the official source each record gives, and say when a total is marked incomplete.
+Reference information from official sources, not tax, legal or investment advice.
+
+## Data
+
+- [data/records.csv](https://raw.githubusercontent.com/taza-ae/buying-in-dubai-compared/main/data/records.csv): all records as one table, with source, quote and date read
+- [data/gaps.csv](https://raw.githubusercontent.com/taza-ae/buying-in-dubai-compared/main/data/gaps.csv): what no official source answered
+- [data/example-usd-1m.csv](https://raw.githubusercontent.com/taza-ae/buying-in-dubai-compared/main/data/example-usd-1m.csv): the USD 1 million example, one row per place
+- [data/places/](https://github.com/taza-ae/buying-in-dubai-compared/tree/main/data/places): one JSON file per place with records, sources and model
+- [METHOD.md](https://github.com/taza-ae/buying-in-dubai-compared/blob/main/METHOD.md): buyer profile, sources, how amounts are worked out, assumptions
+- [FACTS.md](https://github.com/taza-ae/buying-in-dubai-compared/blob/main/FACTS.md): ten facts with period and source
+
+## Use
+
+- [Calculator](https://taza-ae.github.io/buying-in-dubai-compared/): change price, years, rent, growth, agents and who pays the Dubai fee
+- [Python](https://github.com/taza-ae/buying-in-dubai-compared/tree/main/python) and [JavaScript](https://github.com/taza-ae/buying-in-dubai-compared/tree/main/js): scenario(place, options), compare(options)
+
+## Optional
+
+- [Homes for sale in Dubai on the Taza map](https://taza.ae/buy/)
+- [Dubai net rental yields 2026](https://taza.ae/research/dubai-net-yields-2026/): yields after the service charge, by area

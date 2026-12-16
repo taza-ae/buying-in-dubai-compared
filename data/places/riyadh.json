@@ -1,0 +1,447 @@
+{
+  "place": "riyadh",
+  "name": "Riyadh",
+  "country": "Saudi Arabia",
+  "currency": "SAR",
+  "scope_note": "National taxes (RETT, income tax) apply Kingdom-wide; the non-Saudi ownership fee and zones are those for Riyadh city under the 2025 Law and 2026 Regulations.",
+  "records": [
+    {
+      "id": "riyadh.transfer_tax",
+      "slot": "transfer_tax",
+      "title": "Real Estate Transaction Tax (RETT)",
+      "value": 0.05,
+      "unit": "share of the price",
+      "formula": "5% x the agreed price, or the fair market value on the transaction date if it is higher",
+      "applies_to": "every transfer of real estate ownership, including resale homes; no VAT on a resale home",
+      "payer": "seller (assignor) by law; buyer jointly liable only if he caused non-payment",
+      "effective_from": "2025-04-10",
+      "effective_from_basis": "RETT Law (Royal Decree M/84, 19/03/1446H) in force 12 Shawwal 1446H = 10 April 2025 per ZATCA page",
+      "effective_to": null,
+      "sources": [
+        {
+          "id": "zatca_rett_law_page",
+          "where": "page text"
+        },
+        {
+          "id": "zatca_rett_guideline",
+          "where": "4.2 Tax Base; 4.5 Person Liable for Tax Payment"
+        },
+        {
+          "id": "zatca_rett_regulation_page",
+          "where": "page text"
+        }
+      ],
+      "kind": "primary",
+      "checked": "2026-12-17",
+      "quote": "The Real Estate Transaction Tax (RETT) is a tax imposed at a rate of 5% on real estate transactions.",
+      "note": "Rate unchanged from the 2020 RETT (Royal Order A/84 and Ministerial Resolution 712), now under the 2025 Law. Who bears it in a contract is a matter between the parties; ZATCA collects from the seller. State-borne relief on a first home (up to SAR 1,000,000) is for Saudi citizens only, so not for this profile."
+    },
+    {
+      "id": "riyadh.foreign_ownership_rule",
+      "slot": "foreign_ownership_rule",
+      "title": "Where and how a non-Saudi may own a home",
+      "value": "A non-Saudi natural person, resident or not, may own real estate within the geographical zones set by the Council of Ministers (Riyadh city zones are shown on REGA's Saudi Properties portal). Ownership is valid only once registered in the Real Estate Registry. A non-resident must first obtain a Saudi digital identity, open a bank account in the Kingdom and get a Saudi phone number in his name; applications go through REGA's electronic portal.",
+      "unit": "text",
+      "formula": "",
+      "applies_to": "non-Saudi natural persons; residents may also own one home for their own residence outside the zones (not Makkah, Madinah)",
+      "payer": "",
+      "effective_from": "2026-01-22",
+      "effective_from_basis": "Law of Real Estate Ownership by Non-Saudis (Royal Decree M/14, 1447H) entered into force 22 January 2026 per REGA; Implementing Regulations approved by the Council of Ministers (Umm Al-Qura decision 4001280)",
+      "effective_to": null,
+      "sources": [
+        {
+          "id": "rega_nonsaudi_law",
+          "where": "Articles 2, 8"
+        },
+        {
+          "id": "rega_nonsaudi_regulation_ar",
+          "where": "Article 2 (non-resident natural person), Article 6 (portal)"
+        },
+        {
+          "id": "rega_news_in_force",
+          "where": "page text"
+        },
+        {
+          "id": "rega_nonsaudi_page",
+          "where": "zones paragraph"
+        },
+        {
+          "id": "uqn_regulation_approval",
+          "where": "title"
+        },
+        {
+          "id": "rega_nonsaudi_qa",
+          "where": "Which categories are allowed"
+        }
+      ],
+      "kind": "primary",
+      "checked": "2026-12-17",
+      "quote": "A non-Saudi may own real estate or acquire other rights in rem over real estate in the Kingdom within the geographical area determined by the Council of Ministers",
+      "note": "The list of Riyadh zones sits in an interactive map at saudiproperties.rega.gov.sa/zones that loads by script; not read, so zone names are not recorded. Article 2 of the Regulations in Arabic: يحصل على الهوية الرقمية = obtain the digital identity. The 2000 law (Royal Decree M/15) is superseded."
+    },
+    {
+      "id": "riyadh.withholding_on_rent",
+      "slot": "withholding_on_rent",
+      "title": "Withholding tax on rent paid to a non-resident",
+      "value": 0.05,
+      "unit": "share of the gross rent",
+      "formula": "5% of each rent payment, withheld by the payer, only when the payer is a resident company/entity or a resident natural person paying in the course of his business activity",
+      "applies_to": "rent from immovable property in the Kingdom paid by a resident to a non-resident without a permanent establishment",
+      "payer": "tenant withholds (if a resident legal person, or an individual paying for his business); a private individual tenant does not withhold",
+      "effective_from": null,
+      "effective_from_basis": "Income Tax Law (Royal Decree M/1, 1425H) Article 68 and Regulations Article 63, as explained in ZATCA guideline May 2026",
+      "effective_to": null,
+      "sources": [
+        {
+          "id": "zatca_wht_guideline",
+          "where": "2.1 (natural persons), Income from immovable property, 3. Tax Withholding Rates"
+        }
+      ],
+      "kind": "primary",
+      "checked": "2026-12-17",
+      "quote": "Rent 5%",
+      "note": "Rate line in the table: Rent 5%. Guideline: rent of immovable property in the Kingdom paid by a resident to a non-resident falls within withholding. For this profile the outcome depends on who the tenant is; a double tax treaty may change the rate. The guideline also says: 'amounts paid to non-residents by natural persons for personal use are not subject to Tax Withholding provisions', so a private tenant withholds nothing."
+    },
+    {
+      "id": "riyadh.withholding_on_sale",
+      "slot": "withholding_on_sale",
+      "title": "Withholding on the sale price paid to a non-resident seller",
+      "value": 0.0,
+      "unit": "share of the price",
+      "formula": "none: capital gains are outside withholding",
+      "applies_to": "sale of immovable property by a non-resident",
+      "payer": "",
+      "effective_from": null,
+      "effective_from_basis": "ZATCA withholding guideline, May 2026",
+      "effective_to": null,
+      "sources": [
+        {
+          "id": "zatca_wht_guideline",
+          "where": "Income arising from the disposal of immovable property"
+        }
+      ],
+      "kind": "primary",
+      "checked": "2026-12-17",
+      "quote": "Capital gains shall not be subject to Tax Withholding, as they are declared as part of income subject to Income Tax.",
+      "note": "The guideline says such gains are declared and taxed under the general rules; see gap on gains_tax_nonresident. RETT 5% is still paid on the sale."
+    },
+    {
+      "id": "riyadh.sale_tax_seller",
+      "slot": "sale_tax_seller",
+      "title": "Taxes and fees charged on the sale: RETT and REGA non-Saudi disposal fee",
+      "value": {
+        "rett": 0.05,
+        "rega_non_saudi_disposal_fee_riyadh": 0.02
+      },
+      "unit": "share of the price",
+      "formula": "RETT 5% of the higher of price and fair market value, plus 2% REGA fee on the value of a disposition by a non-Saudi of real rights in Riyadh city (0% outside the four listed cities)",
+      "applies_to": "a non-Saudi selling a home in Riyadh city",
+      "payer": "seller: RETT is due from the assignor; the REGA fee is charged on the non-Saudi's disposition",
+      "effective_from": "2026-01-22",
+      "effective_from_basis": "REGA fee: Law Article 9 and Regulations Article 9, effective with the Law on 22 January 2026; RETT Law since 10 April 2025",
+      "effective_to": null,
+      "sources": [
+        {
+          "id": "rega_nonsaudi_regulation_ar",
+          "where": "Article 9 table (Riyadh 2%), Article 10 (0% cases)"
+        },
+        {
+          "id": "zatca_rett_guideline",
+          "where": "4.5 Person Liable for Tax Payment"
+        },
+        {
+          "id": "rega_nonsaudi_law",
+          "where": "Article 9 (cap 5%)"
+        },
+        {
+          "id": "rega_nonsaudi_qa",
+          "where": "Fees and Market Oversight"
+        }
+      ],
+      "kind": "primary",
+      "checked": "2026-12-17",
+      "quote": "على قيمة تصرف غير السعودي بالحقوق العينية على العقار في المملكة",
+      "note": "Arabic quote: 'on the value of the non-Saudi's disposition of real rights over real estate in the Kingdom'. Table row: مدينة الرياض / جميع أنواع الحقوق العينية / جميع أنواع الاستعمالات / 2 % = Riyadh city, all real rights, all uses, 2%. Same 2% for Makkah, Madinah and Jeddah governorate. The law caps the fee at 5%; REGA's Q&A describes RETT 5% plus a fee up to 5% as a 10% total."
+    },
+    {
+      "id": "riyadh.other_owner_taxes",
+      "slot": "other_owner_taxes",
+      "title": "Vacant property fee (only if the home stands empty)",
+      "value": {
+        "max_rate_of_building_value": 0.05
+      },
+      "unit": "share of the building value per year",
+      "formula": "annual fee set as a share of market rent, capped at 5% of building value, only for buildings vacant 6+ months in a year inside a zone the Ministry announces, and only above a minimum count of vacant units per owner set by decision",
+      "applies_to": "owners of vacant buildings in announced zones; a home let on a lease is not vacant",
+      "payer": "owner",
+      "effective_from": null,
+      "effective_from_basis": "Implementing Regulations of Vacant Property Fees under the White Lands and Vacant Properties Fees Law (Umm Al-Qura 4000950)",
+      "effective_to": null,
+      "sources": [
+        {
+          "id": "uqn_vacant_regulation",
+          "where": "Articles 6, 7, 8"
+        }
+      ],
+      "kind": "primary",
+      "checked": "2026-12-17",
+      "quote": "الرسم السنوي على العقارات الشاغرة بنسبة من أجرة المثل، وبما لا يزيد على 5٪ من قيمة المبنى",
+      "note": "Translation: 'annual fee on vacant properties as a share of market rent, not exceeding 5% of the building value'. Article 7: a building is vacant when unused for six months in the reference year. For this profile (let for five years) it does not apply. The White Land fee applies to undeveloped land only."
+    }
+  ],
+  "sources": {
+    "zatca_rett_law_page": {
+      "title": "Real Estate Transaction Tax Law",
+      "publisher": "Zakat, Tax and Customs Authority (ZATCA)",
+      "url": "https://zatca.gov.sa/en/RulesRegulations/Taxes/Pages/RETTRegulation.aspx",
+      "doc_date": null,
+      "language": "en",
+      "checked": "2026-12-17",
+      "archive": null,
+      "archive_date": null,
+      "check": [
+        "is a tax imposed at a rate of 5% on real estate transactions",
+        "which came into effect on 12 Shawwal 1446 AH, corresponding to 10 April 2025"
+      ]
+    },
+    "zatca_rett_regulation_page": {
+      "title": "Implementing Regulation of the Real Estate Transaction Tax Law",
+      "publisher": "ZATCA",
+      "url": "https://zatca.gov.sa/en/RulesRegulations/Taxes/Pages/New-RETT.aspx",
+      "doc_date": null,
+      "language": "en",
+      "checked": "2026-12-17",
+      "archive": null,
+      "archive_date": null,
+      "check": [
+        "approving the Implementing Regulation of the Real Estate Transaction Tax Law"
+      ]
+    },
+    "zatca_rett_guideline": {
+      "title": "Detailed Guideline for the Real Estate Transaction Tax, Version 6",
+      "publisher": "ZATCA",
+      "url": "https://zatca.gov.sa/en/HelpCenter/guidelines/Documents/Detailed-Guideline-for-RETT-In-accordance-with-provision-of-RETT-Law-and-its-Implementing-Regulations.pdf",
+      "doc_date": "2026-05",
+      "language": "en",
+      "checked": "2026-12-17",
+      "archive": null,
+      "archive_date": null,
+      "check": [
+        "The general rule is that the tax collection is the responsibility of the Assignor (Seller)",
+        "4.2. Tax Base for Tax Calculation"
+      ]
+    },
+    "rega_nonsaudi_law": {
+      "title": "Law of Real Estate Ownership by Non-Saudis (English translation)",
+      "publisher": "Real Estate General Authority (REGA)",
+      "url": "https://rega.gov.sa/en/laws-and-decisions/regulations-and-by-laws/rules/law-of-real-estate-ownership-and-investment-by-non-saudis/",
+      "doc_date": null,
+      "language": "en",
+      "checked": "2026-12-17",
+      "archive": null,
+      "archive_date": null,
+      "check": [
+        "such fee shall not exceed 5% of the value of the disposition",
+        "within the geographical area determined by the Council of Ministers"
+      ]
+    },
+    "rega_nonsaudi_regulation_ar": {
+      "title": "اللائحة التنفيذية لنظام تملك غير السعوديين للعقار (Implementing Regulations of the Law of Real Estate Ownership by Non-Saudis)",
+      "publisher": "REGA",
+      "url": "https://rega.gov.sa/%D8%A7%D9%84%D8%A3%D9%86%D8%B8%D9%85%D8%A9-%D9%88%D8%A7%D9%84%D9%82%D8%B1%D8%A7%D8%B1%D8%A7%D8%AA/%D8%A7%D9%84%D8%A3%D9%86%D8%B8%D9%85%D8%A9-%D9%88%D8%A7%D9%84%D9%84%D9%88%D8%A7%D8%A6%D8%AD-%D9%88%D8%A7%D9%84%D8%A3%D8%AF%D9%84%D8%A9/%D8%A7%D9%84%D9%84%D9%88%D8%A7%D8%A6%D8%AD/%D8%A7%D9%84%D9%84%D8%A7%D8%A6%D8%AD%D8%A9-%D8%A7%D9%84%D8%AA%D9%86%D9%81%D9%8A%D8%B0%D9%8A%D8%A9-%D9%84%D9%86%D8%B8%D8%A7%D9%85-%D8%AA%D9%85%D9%84%D9%83-%D8%BA%D9%8A%D8%B1-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D9%8A%D9%86-%D9%84%D9%84%D8%B9%D9%82%D8%A7%D8%B1/",
+      "doc_date": null,
+      "language": "ar",
+      "checked": "2026-12-17",
+      "archive": null,
+      "archive_date": null,
+      "check": [
+        "على قيمة تصرف غير السعودي بالحقوق العينية على العقار في المملكة",
+        "يحصل على الهوية الرقمية"
+      ]
+    },
+    "uqn_regulation_approval": {
+      "title": "الموافقة على اللائحة التنفيذية لنظام تملك غير السعوديين للعقار (Council of Ministers approval, Umm Al-Qura)",
+      "publisher": "Umm Al-Qura official gazette",
+      "url": "https://www.uqn.gov.sa/decisions-and-regulations/4001280",
+      "doc_date": null,
+      "language": "ar",
+      "checked": "2026-12-17",
+      "archive": null,
+      "archive_date": null,
+      "check": [
+        "الموافقة على اللائحة التنفيذية لنظام تملك غير السعوديين للعقار"
+      ]
+    },
+    "rega_nonsaudi_qa": {
+      "title": "Updated Law of Real Estate Ownership by Non-Saudis: Q&A",
+      "publisher": "REGA",
+      "url": "https://rega.gov.sa/media/z1kaovag/qa-about-updated-law-of-real-estate-ownership-by-non-saudis.pdf",
+      "doc_date": null,
+      "language": "en",
+      "checked": "2026-12-17",
+      "archive": null,
+      "archive_date": null,
+      "check": [
+        "Royal Decree No. (M/14) was issued",
+        "A non-Saudi natural person (whether residing in the Kingdom or not)"
+      ]
+    },
+    "rega_nonsaudi_page": {
+      "title": "Non-Saudi Real Estate Ownership in Saudi Arabia",
+      "publisher": "REGA",
+      "url": "https://rega.gov.sa/en/rega-services/platforms/non-saudi-real-estate-ownership-in-saudi-arabia/",
+      "doc_date": null,
+      "language": "en",
+      "checked": "2026-12-17",
+      "archive": null,
+      "archive_date": null,
+      "check": [
+        "Explore the geographical zones for real estate ownership by non-Saudis"
+      ]
+    },
+    "rega_news_in_force": {
+      "title": "REGA: Non-Saudi Property Ownership System Enters into Force as of Today",
+      "publisher": "REGA",
+      "url": "https://rega.gov.sa/en/media-center/news-announcements/rega-non-saudi-property-ownership-system-enters-into-force-as-of-today/",
+      "doc_date": "2026-01-22",
+      "language": "en",
+      "checked": "2026-12-17",
+      "archive": null,
+      "archive_date": null,
+      "check": [
+        "corresponding to 22 January 2026"
+      ]
+    },
+    "zatca_wht_guideline": {
+      "title": "General Guideline for Withholding Tax, Second Version",
+      "publisher": "ZATCA",
+      "url": "https://zatca.gov.sa/en/HelpCenter/guidelines/Documents/General-Guideline-for-Withholding-Tax-In-accordance-with-the-provisions-of-the-Income-Tax-Law-and-its-Implementing-Regulations.pdf",
+      "doc_date": "2026-05",
+      "language": "en",
+      "checked": "2026-12-17",
+      "archive": null,
+      "archive_date": null,
+      "check": [
+        "amounts paid to non-residents by natural persons for personal use are not subject to Tax Withholding provisions",
+        "Capital gains shall not be subject to Tax Withholding"
+      ]
+    },
+    "uqn_vacant_regulation": {
+      "title": "اللائحة التنفيذية لرسوم العقارات الشاغرة (Implementing Regulations of Vacant Property Fees)",
+      "publisher": "Umm Al-Qura official gazette",
+      "url": "https://www.uqn.gov.sa/decisions-and-regulations/4000950",
+      "doc_date": null,
+      "language": "ar",
+      "checked": "2026-12-17",
+      "archive": null,
+      "archive_date": null,
+      "check": [
+        "وبما لا يزيد على 5٪ من قيمة المبنى",
+        "شاغرة عند عدم استغلالها لمدة (ستة) أشهر"
+      ]
+    }
+  },
+  "gaps": [
+    {
+      "slot": "foreign_buyer_surcharge",
+      "why": "The REGA fee (Law Art. 9, Regs Art. 9) is levied on 'the disposition by a non-Saudi'. The fetched official texts do not state whether a non-Saudi's purchase counts as his disposition; REGA's Q&A speaks of a 10% total 'for non-Saudi real estate ownership'. A REGA spokesperson post on X reportedly says the 2% applies only when a non-Saudi disposes, but it could not be fetched. Recorded under sale_tax_seller; on purchase it is left open.",
+      "tried": [
+        "https://rega.gov.sa/media/z1kaovag/qa-about-updated-law-of-real-estate-ownership-by-non-saudis.pdf",
+        "https://x.com/SpokespRega/status/2074166125999346048 (needs script; oEmbed returned nothing)",
+        "https://laws.boe.gov.sa/ (connection timed out)"
+      ]
+    },
+    {
+      "slot": "registration_fees",
+      "why": "No official fee scale for registering a resale home in the Real Estate Registry was found in a readable page; rer.sa loads by script.",
+      "tried": [
+        "https://rer.sa/",
+        "https://laws.boe.gov.sa/ (timed out)"
+      ]
+    },
+    {
+      "slot": "annual_property_tax",
+      "why": "No official page found stating a general annual tax on built homes, or stating that there is none. Official texts found cover only White Land fees (undeveloped land) and vacant-property fees (see other_owner_taxes).",
+      "tried": [
+        "https://www.uqn.gov.sa/decisions-and-regulations/4000950",
+        "https://idlelands.momah.gov.sa/ar/guide/86011 (no response to curl)"
+      ]
+    },
+    {
+      "slot": "rent_tax_nonresident",
+      "why": "ZATCA guideline says non-residents with Saudi-source income are taxed through withholding (rent 5%) under Income Tax Law Art. 2(d) and 68; it does not say what a non-resident individual owes when the tenant is a private person who does not withhold. Income Tax Law text on BOE could not be reached; the Arabic Regulations PDF on ZATCA extracts as garbled text.",
+      "tried": [
+        "https://zatca.gov.sa/en/RulesRegulations/Taxes/Documents/Regulations_of_Income_Tax.pdf",
+        "https://zatca.gov.sa/en/RulesRegulations/Taxes/Pages/IncomeTaxlaw.aspx",
+        "https://laws.boe.gov.sa/ (timed out)"
+      ]
+    },
+    {
+      "slot": "gains_tax_nonresident",
+      "why": "ZATCA guideline: gains from disposal of immovable property in the Kingdom are Saudi-source income taxed 'in accordance with the general rules of the Law', not by withholding. Whether a non-resident individual who does not trade in property is taxed on a home sale (and at what rate) was not confirmed on a readable official text.",
+      "tried": [
+        "https://zatca.gov.sa/en/HelpCenter/guidelines/Documents/General-Guideline-for-Withholding-Tax-In-accordance-with-the-provisions-of-the-Income-Tax-Law-and-its-Implementing-Regulations.pdf",
+        "https://zatca.gov.sa/en/RulesRegulations/Taxes/Documents/Regulations_of_Income_Tax.pdf",
+        "https://laws.boe.gov.sa/ (timed out)"
+      ]
+    },
+    {
+      "slot": "owner_running_charges",
+      "why": "No official figure or rule for building/owners' association charges found.",
+      "tried": [
+        "https://rega.gov.sa/en/"
+      ]
+    }
+  ],
+  "model": {
+    "options": {
+      "riyadh_buyer_share": {
+        "default": 0.0,
+        "about": "part of the 5% Real Estate Transaction Tax the buyer bears; the law makes the seller liable, so 0 by default"
+      }
+    },
+    "terms": [
+      {
+        "id": "buy.rett",
+        "label": "Real Estate Transaction Tax 5%, buyer's part",
+        "record": "riyadh.transfer_tax",
+        "stage": "buy",
+        "calc": {
+          "type": "rate",
+          "rate": 0.05
+        },
+        "share": {
+          "option": "riyadh_buyer_share",
+          "default": 0.0
+        }
+      },
+      {
+        "id": "sell.rett",
+        "label": "Real Estate Transaction Tax 5%, seller's part",
+        "record": "riyadh.transfer_tax",
+        "stage": "sell",
+        "calc": {
+          "type": "rate",
+          "rate": 0.05
+        },
+        "share": {
+          "option": "riyadh_buyer_share",
+          "default": 0.0,
+          "complement": true
+        }
+      },
+      {
+        "id": "sell.rega",
+        "label": "REGA fee on a disposal by a non-Saudi in Riyadh (2%)",
+        "record": "riyadh.sale_tax_seller",
+        "stage": "sell",
+        "calc": {
+          "type": "rate",
+          "rate": 0.02
+        },
+        "assumption": "Riyadh: the 2% REGA fee is counted on the sale only; whether it is also due when a non-Saudi buys is not settled by the texts read."
+      }
+    ]
+  },
+  "long_name": "Riyadh (Saudi Arabia)"
+}

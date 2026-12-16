@@ -1,0 +1,477 @@
+{
+  "place": "abu_dhabi",
+  "name": "Abu Dhabi",
+  "country": "United Arab Emirates",
+  "currency": "AED",
+  "scope_note": "Abu Dhabi emirate rules (ADREC/DARI, DMT) for investment zones in Abu Dhabi city; UAE federal tax rules for income and withholding.",
+  "records": [
+    {
+      "id": "abu_dhabi.transfer_tax",
+      "slot": "transfer_tax",
+      "title": "Real estate (sale) registration fee",
+      "value": 0.02,
+      "unit": "share of the price",
+      "formula": "2% x the higher of the valuation and the selling price",
+      "applies_to": "registration of a completed-property sale in the Abu Dhabi real estate register",
+      "payer": "split between buyer and seller as entered in the DARI sale application ('the buyer's percentage'); the pages give no legal default",
+      "effective_from": null,
+      "effective_from_basis": "current DARI/ADREC service card; no date on the page",
+      "effective_to": null,
+      "sources": [
+        {
+          "id": "dari_sale_registration_service",
+          "where": "Service fees"
+        },
+        {
+          "id": "dari_sell_property",
+          "where": "Step 2 Selling Details, transaction fee note"
+        }
+      ],
+      "kind": "primary",
+      "checked": "2026-12-17",
+      "quote": "Real estate registration fees 2% of the contract value",
+      "note": "The DARI guide states the fee base as the higher of valuation and selling price; the service card says contract value. The 1% option in the guide relates to the price remaining under an off-plan contract, not to a completed resale. No separate transfer tax exists."
+    },
+    {
+      "id": "abu_dhabi.registration_fees",
+      "slot": "registration_fees",
+      "title": "Electronic service fee for sale registration",
+      "value": 875,
+      "unit": "AED per transaction",
+      "formula": "AED 875 e-services fee; if the deal is done at an ADREC Trustee Office, AED 1,050 per transfer of ownership (incl. VAT)",
+      "applies_to": "sale registration on DARI / ADREC",
+      "payer": "not stated on the pages",
+      "effective_from": null,
+      "effective_from_basis": "current pages, no date",
+      "effective_to": null,
+      "sources": [
+        {
+          "id": "dari_sale_registration_service",
+          "where": "Service fees"
+        },
+        {
+          "id": "adrec_trustee_fees",
+          "where": "Services and Fees table"
+        }
+      ],
+      "kind": "primary",
+      "checked": "2026-12-17",
+      "quote": "E-Services Fee = AED 875",
+      "note": "Mortgage registration/release fees left out (cash purchase). Whether the trustee-office fee replaces or adds to the e-services fee is not stated."
+    },
+    {
+      "id": "abu_dhabi.foreign_ownership_rule",
+      "slot": "foreign_ownership_rule",
+      "title": "Where a non-UAE national may own property in Abu Dhabi",
+      "value": "Non-UAE nationals (natural or legal persons) may own and acquire all rights in real estate located within investment areas. u.ae lists nine areas: Yas Island, Saadiyat, Reem, Mariya, Lulu, Al Raha Beach, Sayh Al Sedairah, Al Reef and Masdar City. A buyer outside the country can buy without a UAE ID.",
+      "unit": "text",
+      "formula": "",
+      "applies_to": "non-UAE nationals, resident or not",
+      "payer": "",
+      "effective_from": "2019-04",
+      "effective_from_basis": "Law No. 13 of 2019 amending Law No. 3 of 2015 (Article 3), per u.ae ('In April 2019, an amendment was made')",
+      "effective_to": null,
+      "sources": [
+        {
+          "id": "uae_expat_buying",
+          "where": "Amended provisions in Abu Dhabi Real Estate Law; Designated areas for ownership in Abu Dhabi"
+        },
+        {
+          "id": "dari_sell_property",
+          "where": "Step 1 note"
+        }
+      ],
+      "kind": "primary",
+      "checked": "2026-12-17",
+      "quote": "non-UAE nationals, natural or legal persons, have the right to own and acquire all original and in-kind rights in real estate properties located within investment areas",
+      "note": "u.ae also keeps older text (99-year ownership of units, musataha, usufruct, long lease) and cites 'Law No. 19 of 2005 ... amended by Law No. 13 of 2019'; the page mixes old and new rules. The list of investment areas may be longer today; only the nine named on u.ae are recorded."
+    },
+    {
+      "id": "abu_dhabi.rent_tax_nonresident",
+      "slot": "rent_tax_nonresident",
+      "title": "Tax on rental income of a non-resident individual",
+      "value": 0.0,
+      "unit": "share of the rent",
+      "formula": "no UAE Corporate Tax on a natural person's real estate investment income (letting without a licence), whatever the amount",
+      "applies_to": "resident or non-resident natural person letting a home without a trade licence",
+      "payer": "",
+      "effective_from": "2023-06-01",
+      "effective_from_basis": "Cabinet Decision No. 49 of 2023, Article 4",
+      "effective_to": null,
+      "sources": [
+        {
+          "id": "uae_cabinet_decision_49_2023",
+          "where": "Article 1 (Real Estate Investment), Article 2(2)(c)"
+        }
+      ],
+      "kind": "primary",
+      "checked": "2026-12-17",
+      "quote": "shall not be considered as Businesses or Business Activities conducted by a resident or non-resident natural person subject to Corporate Tax",
+      "note": "There is no personal income tax law in the UAE; the Corporate Tax rule above is the official text found. Real Estate Investment is defined as activity not conducted, and not required to be conducted, through a licence."
+    },
+    {
+      "id": "abu_dhabi.withholding_on_rent",
+      "slot": "withholding_on_rent",
+      "title": "Withholding tax on rent paid to a non-resident",
+      "value": 0.0,
+      "unit": "share of the rent",
+      "formula": "0%",
+      "applies_to": "State Sourced Income of a non-resident not attributable to a UAE permanent establishment",
+      "payer": "",
+      "effective_from": null,
+      "effective_from_basis": "Federal Decree-Law No. 47 of 2022, Article 45; rate may be changed by Cabinet decision",
+      "effective_to": null,
+      "sources": [
+        {
+          "id": "uae_ct_law_47_2022",
+          "where": "Article 45"
+        }
+      ],
+      "kind": "primary",
+      "checked": "2026-12-17",
+      "quote": "shall be subject to Withholding Tax at the rate of 0% (zero percent)",
+      "note": "Original 2022 text from MoF; later amendments to the Decree-Law not checked for Article 45."
+    },
+    {
+      "id": "abu_dhabi.sale_tax_seller",
+      "slot": "sale_tax_seller",
+      "title": "Seller's part of the sale registration fee",
+      "value": 0.02,
+      "unit": "share of the price (total fee, split by agreement)",
+      "formula": "2% of the higher of valuation and price, split between seller and buyer as entered in DARI",
+      "applies_to": "sale of a completed home",
+      "payer": "seller pays whatever share is not set as 'the buyer's percentage'",
+      "effective_from": null,
+      "effective_from_basis": "current DARI pages",
+      "effective_to": null,
+      "sources": [
+        {
+          "id": "dari_sell_property",
+          "where": "Step 2 Selling Details"
+        }
+      ],
+      "kind": "primary",
+      "checked": "2026-12-17",
+      "quote": "2% of the valuation or selling price, whichever is higher",
+      "note": "Same fee as transfer_tax; counted once per sale. No separate seller tax found."
+    },
+    {
+      "id": "abu_dhabi.gains_tax_nonresident",
+      "slot": "gains_tax_nonresident",
+      "title": "Tax on the gain when a non-resident individual sells",
+      "value": 0.0,
+      "unit": "share of the gain",
+      "formula": "no UAE Corporate Tax on a natural person's real estate investment income, which covers sale of real estate without a licence",
+      "applies_to": "natural person selling a home held as an investment, not through a licence",
+      "payer": "",
+      "effective_from": "2023-06-01",
+      "effective_from_basis": "Cabinet Decision No. 49 of 2023",
+      "effective_to": null,
+      "sources": [
+        {
+          "id": "uae_cabinet_decision_49_2023",
+          "where": "Article 1 definition; Article 2(2)(c)"
+        }
+      ],
+      "kind": "primary",
+      "checked": "2026-12-17",
+      "quote": "the sale, leasing, sub-leasing, and renting of land or real estate property in the State",
+      "note": "Quote is from the definition of Real Estate Investment, which Article 2(2)(c) puts outside Corporate Tax for natural persons."
+    },
+    {
+      "id": "abu_dhabi.withholding_on_sale",
+      "slot": "withholding_on_sale",
+      "title": "Withholding on the sale price paid to a non-resident seller",
+      "value": 0.0,
+      "unit": "share of the price",
+      "formula": "0%",
+      "applies_to": "State Sourced Income of a non-resident",
+      "payer": "",
+      "effective_from": null,
+      "effective_from_basis": "Federal Decree-Law No. 47 of 2022, Article 45",
+      "effective_to": null,
+      "sources": [
+        {
+          "id": "uae_ct_law_47_2022",
+          "where": "Article 45"
+        }
+      ],
+      "kind": "primary",
+      "checked": "2026-12-17",
+      "quote": "shall be subject to Withholding Tax at the rate of 0% (zero percent)",
+      "note": "General 0% withholding rate; no sale-specific withholding found."
+    },
+    {
+      "id": "abu_dhabi.other_owner_taxes",
+      "slot": "other_owner_taxes",
+      "title": "Lease registration (Tawtheeq) fees on DARI",
+      "value": {
+        "service_fee_lease_under_4_years_AED": 50,
+        "service_fee_lease_4_years_or_more_share_of_one_year_rent": 0.01,
+        "municipality_fee_non_citizen_tenant_share_of_annual_rent": 0.05,
+        "municipality_fee_min_AED": 450
+      },
+      "unit": "mixed",
+      "formula": "Residential lease registration: AED 50 per contract if under 4 years, or 1% of one year's rent if 4 years or more; plus municipality fee 5% of annual rent (minimum AED 450) for non-citizen tenants",
+      "applies_to": "residential lease contracts registered on DARI",
+      "payer": "municipality fee: tenant (only citizen tenants are exempt, per DMT FAQ); service fee: not stated",
+      "effective_from": null,
+      "effective_from_basis": "DARI article modified 16 Jan 2024; DMT FAQ undated",
+      "effective_to": null,
+      "sources": [
+        {
+          "id": "dari_lease_fees",
+          "where": "Residential (company & individual)"
+        },
+        {
+          "id": "dmt_faqs",
+          "where": "When will the customer be exempted from paying the 5% municipal fee?"
+        }
+      ],
+      "kind": "primary",
+      "checked": "2026-12-17",
+      "quote": "Municipality fees: 5% applicable for non-Local from rent amount per year and not less than 450 DHS",
+      "note": "Official pages give 5%, not the 3% figure often quoted elsewhere. The municipality fee falls on the tenant, so the owner's own recurring cost here is at most the registration service fee. For a 5-year lease: 1% of one year's rent."
+    },
+    {
+      "id": "abu_dhabi.annual_property_tax",
+      "slot": "annual_property_tax",
+      "title": "Yearly tax on owning a home",
+      "value": 0,
+      "unit": "share of the value",
+      "formula": "none",
+      "applies_to": "owner of a home in Abu Dhabi",
+      "payer": "n/a",
+      "effective_from": null,
+      "effective_from_basis": "no such tax found in the laws and official pages read",
+      "effective_to": null,
+      "sources": [
+        {
+          "id": "uae_taxation",
+          "where": "Taxation in the UAE"
+        }
+      ],
+      "kind": "primary",
+      "checked": "2026-12-17",
+      "evidence": "absence",
+      "quote": "corporate tax on the net income or profit of corporations and businesses",
+      "note": "The official list of UAE taxes (VAT, excise, corporate tax) has no yearly tax on owning a home. The municipality fee on tenancies is paid by the tenant: see abu_dhabi.other_owner_taxes."
+    },
+    {
+      "id": "abu_dhabi.foreign_buyer_surcharge",
+      "slot": "foreign_buyer_surcharge",
+      "title": "Extra fee for a foreign buyer",
+      "value": 0,
+      "unit": "share of the price",
+      "formula": "none",
+      "applies_to": "a foreign individual buying in an investment area",
+      "payer": "n/a",
+      "effective_from": null,
+      "effective_from_basis": "fee list of the DARI sale registration service, in force when checked",
+      "effective_to": null,
+      "sources": [
+        {
+          "id": "dari_sale_registration_service",
+          "where": "Cost"
+        },
+        {
+          "id": "dari_sell_property",
+          "where": "Note on who may buy"
+        }
+      ],
+      "kind": "primary",
+      "checked": "2026-12-17",
+      "evidence": "absence",
+      "quote": "Real estate registration fees 2% of the contract value",
+      "note": "The service lists one set of fees for every buyer; nationality decides where one may buy (investment areas for other nationalities), not the fee."
+    }
+  ],
+  "sources": {
+    "dari_sale_registration_service": {
+      "title": "Registration of Sale and Purchase of Land and Real Estate (service card)",
+      "publisher": "DARI / Abu Dhabi Real Estate Centre (ADREC)",
+      "url": "https://services.dari.ae/consumer-services/registration-of-sale-and-purchase-of-land-and-real-estate/",
+      "doc_date": null,
+      "language": "en",
+      "checked": "2026-12-17",
+      "archive": null,
+      "archive_date": null,
+      "check": [
+        "Real estate registration fees 2% of the contract value",
+        "E-Services Fee = AED 875"
+      ]
+    },
+    "dari_sell_property": {
+      "title": "Guide to Sell and Buy Property on DARI",
+      "publisher": "DARI help centre (ADREC)",
+      "url": "https://help.dari.ae/en/support/solutions/articles/73000042298-sell-property",
+      "doc_date": "2023-12-19",
+      "language": "en",
+      "checked": "2026-12-17",
+      "archive": null,
+      "archive_date": null,
+      "check": [
+        "2% of the valuation or selling price, whichever is higher",
+        "other nationalities are eligible to buy in investment areas only"
+      ]
+    },
+    "adrec_trustee_fees": {
+      "title": "ADREC Trustee Office: services and fees",
+      "publisher": "Abu Dhabi Real Estate Centre (ADREC)",
+      "url": "https://adrec.gov.ae/en/trustee-details",
+      "doc_date": null,
+      "language": "en",
+      "checked": "2026-12-17",
+      "archive": null,
+      "archive_date": null,
+      "check": [
+        "Any Transfer of Ownership",
+        "The above mentioned fees are inclusive of VAT"
+      ]
+    },
+    "uae_expat_buying": {
+      "title": "Expatriates buying a property in the UAE",
+      "publisher": "The Official Portal of the UAE Government (u.ae)",
+      "url": "https://u.ae/en/information-and-services/moving-to-the-uae/expatriates-buying-a-property-in-the-uae",
+      "doc_date": null,
+      "language": "en",
+      "checked": "2026-12-17",
+      "archive": null,
+      "archive_date": null,
+      "check": [
+        "There are nine areas in Abu Dhabi, where foreigners are allowed to own real estate properties",
+        "have the right to own and acquire all original and in-kind rights in real estate properties located within investment areas"
+      ]
+    },
+    "uae_cabinet_decision_49_2023": {
+      "title": "Cabinet Decision No. 49 of 2023 on natural persons subject to Corporate Tax",
+      "publisher": "Federal Tax Authority (as published by Ministry of Finance)",
+      "url": "https://tax.gov.ae/DataFolder/Files/Legislation/05-06-2023/3/Cabinet%20Decision%20No.%2049%20of%202023%20-%20for%20publishing.pdf",
+      "doc_date": "2023-05",
+      "language": "en",
+      "checked": "2026-12-17",
+      "archive": null,
+      "archive_date": null,
+      "check": [
+        "c. Real Estate Investment income.",
+        "shall come into effect on 1 June 2023"
+      ]
+    },
+    "uae_ct_law_47_2022": {
+      "title": "Federal Decree-Law No. 47 of 2022 on the Taxation of Corporations and Businesses (unofficial translation)",
+      "publisher": "Ministry of Finance (UAE)",
+      "url": "https://mof.gov.ae/wp-content/uploads/2022/12/Federal-Decree-Law-No.-47-of-2022-EN.pdf",
+      "doc_date": "2022-12",
+      "language": "en",
+      "checked": "2026-12-17",
+      "archive": null,
+      "archive_date": null,
+      "check": [
+        "shall be subject to Withholding Tax at the rate of 0% (zero percent)"
+      ]
+    },
+    "dari_lease_fees": {
+      "title": "Lease Registration Fees",
+      "publisher": "DARI help centre (ADREC)",
+      "url": "https://help.dari.ae/en/support/solutions/articles/73000463109-lease-registration-fees",
+      "doc_date": "2024-01-16",
+      "language": "en",
+      "checked": "2026-12-17",
+      "archive": null,
+      "archive_date": null,
+      "check": [
+        "Service fees: 1% from a year rent fees",
+        "Municipality fees: 5% applicable for non-Local from rent amount per year and not less than 450 DHS"
+      ]
+    },
+    "dmt_faqs": {
+      "title": "FAQs (lease registration, municipality fee)",
+      "publisher": "Department of Municipalities and Transport, Abu Dhabi (dmt.gov.ae)",
+      "url": "https://www.dmt.gov.ae/en/aam/FAQs",
+      "doc_date": null,
+      "language": "en",
+      "checked": "2026-12-17",
+      "archive": null,
+      "archive_date": null,
+      "check": [
+        "The only case excluded from paying the 5% municipal fee is the citizen tenant"
+      ],
+      "rendered": true
+    },
+    "uae_taxation": {
+      "title": "Taxation",
+      "publisher": "The UAE Government portal (u.ae)",
+      "url": "https://u.ae/en/information-and-services/finance-and-investment/taxation",
+      "doc_date": null,
+      "language": "English",
+      "checked": "2026-12-17",
+      "archive": null,
+      "archive_date": null,
+      "check": [
+        "The UAE does not levy income tax on individuals."
+      ]
+    }
+  },
+  "gaps": [
+    {
+      "slot": "owner_running_charges",
+      "why": "ADREC mentions management of jointly owned property service charges but gives no figure or rule.",
+      "tried": [
+        "https://adrec.gov.ae/en/faqs",
+        "https://adrec.gov.ae/en"
+      ]
+    }
+  ],
+  "model": {
+    "options": {
+      "abu_dhabi_buyer_share": {
+        "default": 0.5,
+        "about": "buyer's part of the 2% registration fee; the DARI application lets the parties set it and states no default, so half is assumed"
+      }
+    },
+    "terms": [
+      {
+        "id": "buy.transfer",
+        "label": "Registration fee, buyer's part of 2%",
+        "record": "abu_dhabi.transfer_tax",
+        "stage": "buy",
+        "calc": {
+          "type": "rate",
+          "rate": 0.02
+        },
+        "share": {
+          "option": "abu_dhabi_buyer_share",
+          "default": 0.5
+        },
+        "assumption": "Abu Dhabi: the 2% fee is split half and half; the official pages let the parties choose and give no default."
+      },
+      {
+        "id": "buy.fees",
+        "label": "Sale registration e-service fees (AED 875)",
+        "record": "abu_dhabi.registration_fees",
+        "stage": "buy",
+        "group": "fee",
+        "calc": {
+          "type": "fixed",
+          "amount": 875
+        }
+      },
+      {
+        "id": "sell.transfer",
+        "label": "Registration fee, seller's part of 2%",
+        "record": "abu_dhabi.sale_tax_seller",
+        "stage": "sell",
+        "calc": {
+          "type": "rate",
+          "rate": 0.02
+        },
+        "share": {
+          "option": "abu_dhabi_buyer_share",
+          "default": 0.5,
+          "complement": true
+        }
+      }
+    ]
+  },
+  "long_name": "Abu Dhabi (Abu Dhabi emirate, UAE)"
+}

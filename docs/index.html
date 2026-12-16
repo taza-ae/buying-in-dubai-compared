@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buying a home in Dubai compared: a USD 1 million home, bought, held five years and sold</title>
+<meta name="description" content="Taxes and official fees a foreign buyer pays to buy, hold, rent out and sell a USD 1 million home in Dubai and eight other places, each line tied to its official source. Change every assumption.">
+<link rel="canonical" href="https://taza-ae.github.io/buying-in-dubai-compared/">
+<style>
+:root{--ink:#0f2a3d;--ink2:#4a5b68;--line:#dde4ea;--bg:#f7fafb;--card:#fff;--buy:#257de0;--hold:#12a594;--sell:#f2a600;--dubai:#f47230}
+@media (prefers-color-scheme:dark){:root{--ink:#e8f0f5;--ink2:#a9b8c3;--line:#2a3a46;--bg:#0c1820;--card:#12222d;--buy:#5aa0f0;--hold:#3cc3b0;--sell:#f5bb3a;--dubai:#ff8a50}}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:980px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.5rem;line-height:1.25;margin:.2em 0 .3em}
+.lead{color:var(--ink2);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px 16px}
+label{display:block;font-size:.85rem;color:var(--ink2)}
+input[type=number],select{width:100%;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.check{display:flex;gap:8px;align-items:center;font-size:.9rem;color:var(--ink)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.8rem;color:var(--ink2);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.place{cursor:pointer}
+tr.place:hover{background:rgba(37,125,224,.06)}
+tr.dubai td:first-child{font-weight:700;color:var(--dubai)}
+.bar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--line);min-width:80px}
+.bar span{display:block;height:100%}
+.legend{display:flex;gap:14px;font-size:.8rem;color:var(--ink2);margin:6px 0}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.detail td{background:var(--bg);font-size:.88rem}
+.detail ul{margin:4px 0 6px 18px;padding:0}
+.muted{color:var(--ink2);font-size:.85rem}
+a{color:var(--buy)}
+footer{margin-top:24px;font-size:.85rem;color:var(--ink2)}
+@media (max-width:620px){.hide-s{display:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>A USD 1 million home, bought, held five years and sold</h1>
+<p class="lead">Taxes and official fees a foreign individual who lives abroad pays in Dubai and eight other places. Every line comes from a record that names its official source and the date it was read. Change any assumption below; tap a place to see its lines.</p>
+
+<div class="card">
+  <div class="grid">
+    <div><label for="price">Price, USD</label><input id="price" type="number" min="10000" step="10000" value="1000000"></div>
+    <div><label for="years">Years held and let</label><input id="years" type="number" min="1" max="30" step="1" value="5"></div>
+    <div><label for="yield">Gross rent a year, % of price</label><input id="yield" type="number" min="0" max="20" step="0.1" value="5"></div>
+    <div><label for="growth">Price change a year, %</label><input id="growth" type="number" min="-20" max="20" step="0.5" value="3"></div>
+    <div><label for="share">Dubai: buyer's part of the 4% fee</label>
+      <select id="share"><option value="0.5" selected>Half, the law's default</option><option value="1">All of it, as many contracts say</option></select></div>
+    <div><label for="agentb">Agent on buying, % (not a rule)</label><input id="agentb" type="number" min="0" max="10" step="0.5" value="0"></div>
+    <div><label for="agents">Agent on selling, % (not a rule)</label><input id="agents" type="number" min="0" max="10" step="0.5" value="0"></div>
+    <div><label for="tv">Official tax value, % of price (blank: leave those taxes out)</label><input id="tv" type="number" min="0" max="100" step="5" placeholder="not set"></div>
+    <div><label for="prv">Paris: cadastral rental value, % of rent (blank: out)</label><input id="prv" type="number" min="0" max="100" step="5" placeholder="not set"></div>
+    <div style="align-self:end"><label class="check"><input id="charges" type="checkbox"> Building charges where a figure exists</label></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="legend"><span><i style="background:var(--buy)"></i>buying</span><span><i style="background:var(--hold)"></i>holding and letting</span><span><i style="background:var(--sell)"></i>selling and gains</span></div>
+  <table>
+    <thead><tr><th>Place</th><th class="n">Total, USD</th><th class="n hide-s">% of price</th><th class="n hide-s">Buy</th><th class="n hide-s">Hold</th><th class="n hide-s">Sell</th><th style="width:28%"></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p class="muted" id="note"></p>
+</div>
+
+<div class="card muted">
+  <b>What is counted.</b> Transfer taxes and stamp duties, foreign-buyer surcharges, official registration fees, yearly property tax, tax on the rent, the seller's taxes and tax on the gain, for an individual buying a completed resale home for cash. Rent and price follow the two assumptions above in every place, so the places differ only by their rules. <b>Not counted</b> unless you add them: agents' and lawyers' fees, bank fees, upkeep, insurance, vacancy, currency moves, and taxes in the buyer's home country. Amounts withheld on account (for example in England) are listed but not added: they are set against the tax. Reference information, not tax or legal advice: check each source on the day you buy.
+</div>
+
+<footer>
+  Data and code: <a href="https://github.com/taza-ae/buying-in-dubai-compared">github.com/taza-ae/buying-in-dubai-compared</a> (records CC BY 4.0, code MIT). Exchange rates of <span id="fxdate"></span>.<br>
+  Taza is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the city. Taza helps let and sell homes in Dubai. <a href="https://taza.ae/">taza.ae</a> · <a href="https://taza.ae/buy/">Buying in Dubai on the map</a><br>
+  Source: Taza (https://taza.ae), buying-in-dubai-compared
+</footer>
+</main>
+<script type="module">
+import { compare, DATA, record, place } from "./calc.js";
+const $ = (id) => document.getElementById(id);
+const fmt = (x) => Math.round(x).toLocaleString("en-US");
+const pct = (x) => (x * 100).toFixed(1) + "%";
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+let open = null;
+$("fxdate").textContent = DATA.fx.date;
+
+function opts() {
+  return {
+    price_usd: +$("price").value || 1000000, years: Math.max(1, Math.round(+$("years").value || 5)),
+    gross_yield: (+$("yield").value || 0) / 100, growth: (+$("growth").value || 0) / 100,
+    include_charges: $("charges").checked, agent_buy: (+$("agentb").value || 0) / 100,
+    agent_sell: (+$("agents").value || 0) / 100, dubai_buyer_share: +$("share").value,
+    tax_value_share: $("tv").value === "" ? null : +$("tv").value / 100,
+    paris_rental_value_share: $("prv").value === "" ? null : +$("prv").value / 100,
+  };
+}
+
+function detail(r) {
+  const p = place(r.place), rate = r.fx_per_usd;
+  const li = r.lines.map((l) => {
+    if (!l.record) return `<li>${esc(l.label)}: USD ${fmt(l.amount / rate)}</li>`;
+    const rec = record(l.record), s = p.sources[rec.sources[0].id];
+    return `<li>${esc(l.label)}: ${r.currency} ${fmt(l.amount)} (USD ${fmt(l.amount / rate)})${l.per_year !== null ? `, ${r.currency} ${fmt(l.per_year)} a year` : ""}. <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.publisher)}</a>, in force from ${esc(rec.effective_from || "date not stated")}, read ${esc(rec.checked)}</li>`;
+  }).join("") || "<li>No tax or official fee in this scenario.</li>";
+  const wh = r.withheld.map((w) => `<li>${esc(w.label)}: ${r.currency} ${fmt(w.amount)} over the period (set against the tax, not added)</li>`).join("");
+  const fl = r.flags.map((f) => `<li>${esc(f.text)}</li>`).join("");
+  const nc = r.not_computed.map((n) => `<li>${esc(n.label)}: needs ${n.needs === "tax_value_share" ? "the official tax value" : "the cadastral rental value"} (set it above)</li>`).join("");
+  const gp = (p.gaps || []).map((g) => `<li>${esc(g.slot.replaceAll("_", " "))}: ${esc(g.why)}</li>`).join("");
+  return `<b>Lines</b><ul>${li}</ul>${wh ? `<b>Withheld</b><ul>${wh}</ul>` : ""}${nc ? `<b>Left out until you set its base</b><ul>${nc}</ul>` : ""}${fl ? `<b>Assumptions</b><ul>${fl}</ul>` : ""}${gp ? `<b>Not found in an official source</b><ul>${gp}</ul>` : ""}
+  <span class="muted">Price ${r.currency} ${fmt(r.price)}, rent ${r.currency} ${fmt(r.rent_per_year)} a year, sale ${r.currency} ${fmt(r.sale_price)}, at ${r.fx_per_usd} ${r.currency} per USD.</span>`;
+}
+
+function render() {
+  const o = opts(), rows = compare(o);
+  const max = Math.max(...rows.map((r) => r.totals_usd.all), 1);
+  $("rows").innerHTML = rows.map((r) => {
+    const t = r.totals_usd, w = (x) => (100 * x / max).toFixed(2) + "%";
+    const main = `<tr class="place ${r.place === "dubai" ? "dubai" : ""}" data-p="${r.place}">
+      <td>${esc(r.name)}${r.incomplete.length || r.not_computed.length ? ` <span class="muted" title="Some taxes are not counted: tap for details">*</span>` : ""}</td><td class="n">${fmt(t.all)}</td><td class="n hide-s">${pct(r.share_of_price)}</td>
+      <td class="n hide-s">${fmt(t.buy)}</td><td class="n hide-s">${fmt(t.hold)}</td><td class="n hide-s">${fmt(t.sell)}</td>
+      <td><div class="bar"><span style="width:${w(t.buy)};background:var(--buy)"></span><span style="width:${w(t.hold)};background:var(--hold)"></span><span style="width:${w(t.sell)};background:var(--sell)"></span></div></td></tr>`;
+    return main + (open === r.place ? `<tr class="detail"><td colspan="7">${detail(r)}</td></tr>` : "");
+  }).join("");
+  $("note").textContent = `* Some taxes are not counted for this place (no official source found, or the official tax base is not set): tap the row. Rent ${(o.gross_yield * 100).toFixed(1)}% of the price a year and price change ${(o.growth * 100).toFixed(1)}% a year in every place: assumptions, not data.`;
+  document.querySelectorAll("tr.place").forEach((tr) => tr.onclick = () => { open = open === tr.dataset.p ? null : tr.dataset.p; render(); });
+}
+document.querySelectorAll("input,select").forEach((el) => el.addEventListener("input", render));
+render();
+</script>
+</body>
+</html>

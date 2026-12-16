@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use these records, please cite them as below and name the official source of each figure you quote."
+type: dataset
+title: "Buying a home in Dubai, compared: taxes and fees for a foreign buyer in Dubai and eight other places"
+abstract: >-
+  Taxes and government fees a foreign non-resident individual pays to buy, hold, let and sell a home in Dubai, Abu Dhabi,
+  Riyadh, London, Singapore, Lisbon, Madrid, Paris and New York City, as dated records tied to the law or official page
+  each comes from, with gaps listed where no official source was found. Includes a calculator and Python and
+  JavaScript libraries that share one test suite. Reference information, not tax or legal advice.
+authors:
+  - name: "Taza"
+    website: "https://taza.ae/"
+    email: "info@taza.ae"
+version: "1.0.0"
+date-released: "2026-12-17"
+url: "https://taza-ae.github.io/buying-in-dubai-compared/"
+repository-code: "https://github.com/taza-ae/buying-in-dubai-compared"
+license: CC-BY-4.0
+keywords:
+  - Dubai
+  - property tax
+  - transfer tax
+  - stamp duty
+  - foreign buyer
+  - non-resident
+  - real estate
+  - open data
