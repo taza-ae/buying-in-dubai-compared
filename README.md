@@ -4,6 +4,8 @@
 
 # Buying a home in Dubai, compared
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25318845.svg)](https://doi.org/10.5281/zenodo.25318845)
+
 What a foreign buyer pays in taxes and government fees to buy, hold, let and sell a home in **Dubai** and in **Abu Dhabi,
 Riyadh, London, Singapore, Lisbon, Madrid, Paris and New York City**: 84 dated records, each tied to the law or official
 page it comes from, a calculator in the browser, and the same model as small Python and JavaScript libraries.
@@ -158,6 +160,7 @@ figure and ask a local lawyer or tax adviser; this is not advice.
 
 ## Also on
 
+Zenodo: [10.5281/zenodo.25318845](https://doi.org/10.5281/zenodo.25318845) ·
 Hugging Face: [taza-ae/buying-in-dubai-compared](https://huggingface.co/datasets/taza-ae/buying-in-dubai-compared) ·
 Kaggle: [tazaae/buying-in-dubai-compared](https://www.kaggle.com/datasets/tazaae/buying-in-dubai-compared)
 
@@ -222,6 +225,7 @@ GitHub's **Cite this repository** button gives APA and BibTeX from [`CITATION.cf
   year         = {2026},
   month        = dec,
   howpublished = {\url{https://github.com/taza-ae/buying-in-dubai-compared}},
+  doi          = {10.5281/zenodo.25318845},
   note         = {Rates read on 17 December 2026. Calculator: https://taza-ae.github.io/buying-in-dubai-compared/}
 }
 ```
