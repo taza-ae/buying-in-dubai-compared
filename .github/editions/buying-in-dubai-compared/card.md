@@ -1,5 +1,7 @@
 <!--hf-->
 <p align="center"><a href="https://taza-ae.github.io/buying-in-dubai-compared/"><img src="img/cover.png" alt="Buying a home in Dubai, compared: what a foreign buyer pays to buy, hold, let and sell a home in Dubai beside eight other places, with the official source of every figure. An octopus behind nine identical model houses, each with a stack of coins of a different height. By Taza, taza.ae." width="100%"></a></p>
+
+[![DOI](https://zenodo.org/badge/DOI/{{DOI}}.svg)](https://doi.org/{{DOI}})
 <!--/hf-->
 
 # Buying a home in Dubai, compared
@@ -11,6 +13,7 @@ source answered.
 
 **[Open the calculator](https://taza-ae.github.io/buying-in-dubai-compared/)** · [GitHub]({{GITHUB_URL}}) ·
 **[Homes for sale in Dubai on the map](https://taza.ae/buy/)** ·
+[DOI {{DOI}}](https://doi.org/{{DOI}}) ·
 <!--hf-->[Kaggle edition](https://www.kaggle.com/datasets/{{KAGGLE_ID}}/buying-in-dubai-compared)<!--/hf--><!--kaggle-->[Hugging Face edition](https://huggingface.co/datasets/{{HF_ID}}/buying-in-dubai-compared)<!--/kaggle-->
 
 Taza is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the city
@@ -99,6 +102,7 @@ the official source of the figure you quote.
   author       = {{Taza}},
   title        = {Buying a home in Dubai, compared: taxes and fees for a foreign buyer in Dubai and eight other places},
   howpublished = {\url{https://github.com/taza-ae/buying-in-dubai-compared}},
+  doi          = {{{DOI}}},
   note         = {Calculator: https://taza-ae.github.io/buying-in-dubai-compared/}
 }
 ```

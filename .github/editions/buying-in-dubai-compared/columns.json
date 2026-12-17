@@ -1,0 +1,71 @@
+{
+ "records.csv": {
+  "description": "One row per tax, fee or rule of each place, with its official source and the date it was read"
+ },
+ "gaps.csv": {
+  "description": "Questions with no official answer found, by place"
+ },
+ "sources.csv": {
+  "description": "The official pages and laws behind the records, with archived copies"
+ },
+ "example-usd-1m.csv": {
+  "description": "Worked example: a USD 1 million home held for five years in each place"
+ },
+ "fx.json": {
+  "description": "Exchange rates to the US dollar used in the example, with their date and sources"
+ },
+ "abu_dhabi.json": {
+  "description": "Abu Dhabi: the records, official sources, gaps and calculation terms"
+ },
+ "dubai.json": {
+  "description": "Dubai: the records, official sources, gaps and calculation terms"
+ },
+ "lisbon.json": {
+  "description": "Lisbon: the records, official sources, gaps and calculation terms"
+ },
+ "london.json": {
+  "description": "London: the records, official sources, gaps and calculation terms"
+ },
+ "madrid.json": {
+  "description": "Madrid: the records, official sources, gaps and calculation terms"
+ },
+ "new_york.json": {
+  "description": "New York City: the records, official sources, gaps and calculation terms"
+ },
+ "paris.json": {
+  "description": "Paris: the records, official sources, gaps and calculation terms"
+ },
+ "riyadh.json": {
+  "description": "Riyadh: the records, official sources, gaps and calculation terms"
+ },
+ "singapore.json": {
+  "description": "Singapore: the records, official sources, gaps and calculation terms"
+ },
+ "METHOD.md": {
+  "description": "How the figures are made, and their limits"
+ },
+ "FACTS.md": {
+  "description": "Short facts ready to quote, each with its source"
+ },
+ "GAPS.md": {
+  "description": "What is missing, and why"
+ },
+ "LICENSE.md": {
+  "description": "Licence of the data, and the terms of the sources"
+ },
+ "NOTICE": {
+  "description": "Credit line"
+ },
+ "CHANGELOG.md": {
+  "description": "What changed in each release"
+ },
+ "CITATION.cff": {
+  "description": "Citation for papers"
+ },
+ "DATA-DICTIONARY.md": {
+  "description": "Every file and every column"
+ },
+ "SOURCES.md": {
+  "description": "The official sources by place"
+ }
+}
