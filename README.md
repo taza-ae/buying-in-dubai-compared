@@ -190,11 +190,15 @@ issue](https://github.com/taza-ae/buying-in-dubai-compared/issues) or write to i
 
 ## More open data from Taza
 
-- [dubai-property-rules](https://github.com/taza-ae/dubai-property-rules): Dubai property fees and rules as dated records with their sources
-- [dubai-home-running-costs](https://github.com/taza-ae/dubai-home-running-costs): DEWA, sewerage and housing fees, Salik and parking, as data
-- [dubai-net-rental-yields](https://github.com/taza-ae/dubai-net-rental-yields): Dubai rental yields before and after the service charge, by area
-- [dubai-open-property-data](https://github.com/taza-ae/dubai-open-property-data): where Dubai's open property records are and how to read them
-- All of Taza's open data and tools: [github.com/taza-ae](https://github.com/taza-ae)
+- [Dubai property rules](https://github.com/taza-ae/dubai-property-rules): purchase fees, mortgage caps, rent
+  increases, Ejari and the Golden Visa as data, each with its official source
+- [Dubai's AED 2 million line](https://github.com/taza-ae/dubai-golden-visa-line): registered home sales just above
+  and just below the Golden Visa threshold, year by year
+- [Dubai net rental yields](https://github.com/taza-ae/dubai-net-rental-yields): rental yield of apartments by
+  area, before and after the building service charge
+- [Dubai property skills](https://github.com/taza-ae/dubai-property-skills): agent skills that work out fees,
+  mortgages and rent rises from cited rules
+- [All open data and tools from Taza](https://taza.ae/open-data/), also on [GitHub](https://github.com/taza-ae)
 
 Dubai's rental yields after the service charge are in our study
 [Dubai net rental yields 2026](https://taza.ae/research/dubai-net-yields-2026/), and every building's registered prices
