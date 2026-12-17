@@ -196,8 +196,8 @@ issue](https://github.com/taza-ae/buying-in-dubai-compared/issues) or write to i
   and just below the Golden Visa threshold, year by year
 - [Dubai net rental yields](https://github.com/taza-ae/dubai-net-rental-yields): rental yield of apartments by
   area, before and after the building service charge
-- [Dubai property skills](https://github.com/taza-ae/dubai-property-skills): agent skills that work out fees,
-  mortgages and rent rises from cited rules
+- [Property rules of the seven emirates](https://github.com/taza-ae/uae-emirates-property-rules): ownership, fees,
+  rent rises and notice side by side, each with its source
 - [All open data and tools from Taza](https://taza.ae/open-data/), also on [GitHub](https://github.com/taza-ae)
 
 Dubai's rental yields after the service charge are in our study
