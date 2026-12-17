@@ -4,6 +4,10 @@ Each release, and below it each change of a figure in the law or on an official 
 
 ## Releases
 
+### v1.0.1
+
+- First release archived on Zenodo, with a DOI. No change in the data.
+
 ### v1.0.0
 
 First release. Nine places (Dubai, Abu Dhabi, Riyadh, London, Singapore, Lisbon, Madrid, Paris, New York City), 84

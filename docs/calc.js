@@ -4,7 +4,7 @@
 import DATA from "./data.js";
 
 export { DATA };
-export const version = "1.0.0";
+export const version = "1.0.1";
 
 // Slots that change the total: a gap in one of these makes a place's total incomplete.
 export const COUNTED = ["transfer_tax", "foreign_buyer_surcharge", "registration_fees", "annual_property_tax",

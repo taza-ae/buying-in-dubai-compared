@@ -1,6 +1,6 @@
 {
  "about": "Taza, buying-in-dubai-compared. Records CC BY 4.0. Reference information, not tax or legal advice.",
- "version": "1.0.0",
+ "version": "1.0.1",
  "fx": {
   "about": "Local currency per US dollar used to turn the USD 1,000,000 example into each currency. EUR, GBP and SGD: European Central Bank euro reference rates of the date below, crossed through the US dollar rate. AED and SAR: the official dollar pegs.",
   "date": "2026-12-16",

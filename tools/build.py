@@ -31,7 +31,7 @@ def load():
         if os.path.exists(path):
             places.append(json.load(open(path, encoding="utf-8")))
     return {"about": "Taza, buying-in-dubai-compared. Records CC BY 4.0. Reference information, not tax or legal advice.",
-            "version": "1.0.0", "fx": fx, "places": places}
+            "version": "1.0.1", "fx": fx, "places": places}
 
 
 def validate(data):

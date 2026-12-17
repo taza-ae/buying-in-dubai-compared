@@ -1,7 +1,7 @@
 {
   "title": "Buying a home in Dubai, compared: taxes and fees for a foreign buyer in Dubai and eight other places",
   "upload_type": "dataset",
-  "description": "<p>Taxes and government fees a foreign non-resident individual pays to buy, hold, let and sell a home in Dubai, Abu Dhabi, Riyadh, London, Singapore, Lisbon, Madrid, Paris and New York City, as dated records tied to the law or official page each comes from, with gaps listed where no official source was found. A browser calculator and Python and JavaScript libraries share one test suite.</p><p>Credit: Source: Taza (https://taza.ae), buying-in-dubai-compared. Records, tables and documentation CC BY 4.0; code MIT. Reference information, not tax, legal or investment advice. None of the authorities named has reviewed or endorsed this work.</p>",
+  "description": "<p>Taxes and government fees a foreign non-resident individual pays to buy, hold, let and sell a home in Dubai, Abu Dhabi, Riyadh, London, Singapore, Lisbon, Madrid, Paris and New York City, as dated records tied to the law or official page each comes from, with gaps listed where no official source was found. A browser calculator and Python and JavaScript libraries share one test suite.</p><p>Credit: Source: <a href=\"https://taza.ae/\">Taza</a>, buying-in-dubai-compared. Records, tables and documentation CC BY 4.0; code MIT. Reference information, not tax, legal or investment advice. None of the authorities named has reviewed or endorsed this work.</p><p><a href=\"https://taza.ae/\">Taza</a> is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the city.</p>",
   "creators": [
     {
       "name": "Taza"
@@ -10,11 +10,43 @@
   "license": "cc-by-4.0",
   "access_right": "open",
   "language": "eng",
-  "keywords": ["Dubai", "UAE", "property tax", "transfer tax", "stamp duty", "foreign buyer", "non-resident", "real estate", "London", "Singapore", "open data"],
+  "keywords": [
+    "Dubai",
+    "UAE",
+    "property tax",
+    "transfer tax",
+    "stamp duty",
+    "foreign buyer",
+    "non-resident",
+    "real estate",
+    "London",
+    "Singapore",
+    "open data"
+  ],
   "related_identifiers": [
     {
       "identifier": "https://taza-ae.github.io/buying-in-dubai-compared/",
       "relation": "isDocumentedBy",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://huggingface.co/datasets/taza-ae/buying-in-dubai-compared",
+      "relation": "isVariantFormOf",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "https://www.kaggle.com/datasets/tazaae/buying-in-dubai-compared",
+      "relation": "isVariantFormOf",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "https://taza.ae/open-data/",
+      "relation": "isPartOf",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://github.com/taza-ae",
+      "relation": "isPartOf",
       "resource_type": "other"
     }
   ]
