@@ -101,7 +101,7 @@ the transfer tax to tax withheld when a non-resident sells; each is answered by 
   "unit": "share of the sale value",
   "payer": "seller and buyer in equal shares unless agreed otherwise (ECR 30/2013 art. 3(1)); the DLD service page lists Seller 2%, Buyer 2%",
   "effective_from": "2013-09-18",
-  "sources": [{"id": "ecr30_2013", "where": "Article 3(1)"}, {"id": "dld_sale", "where": "Fees"}],
+  "sources": [{"id": "ecr30_2013", "where": "Schedule, item 1; art. 3(1)"}, {"id": "dld_sale", "where": "Fees"}],
   "kind": "primary",
   "evidence": "stated",
   "checked": "2026-12-17",
