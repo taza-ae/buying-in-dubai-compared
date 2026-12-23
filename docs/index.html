@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Buying a home in Dubai compared: a USD 1 million home, bought, held five years and sold</title>
 <meta name="description" content="Taxes and official fees a foreign buyer pays to buy, hold, rent out and sell a USD 1 million home in Dubai and eight other places, each line tied to its official source. Change every assumption.">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://taza-ae.github.io/buying-in-dubai-compared/">
 <style>
 :root{--ink:#0f2a3d;--ink2:#4a5b68;--line:#dde4ea;--bg:#f7fafb;--card:#fff;--buy:#257de0;--hold:#12a594;--sell:#f2a600;--dubai:#f47230}
@@ -36,6 +37,14 @@ tr.dubai td:first-child{font-weight:700;color:var(--dubai)}
 a{color:var(--buy)}
 footer{margin-top:24px;font-size:.85rem;color:var(--ink2)}
 @media (max-width:620px){.hide-s{display:none}}
+
+.map-note{margin:24px 0 18px;border-inline-start:4px solid #36ae99;border-radius:10px;background:rgba(74,173,154,.10);padding:16px 20px;line-height:1.55;font-size:16px;text-align:start;overflow-wrap:anywhere}
+.map-note h2{color:inherit;font-size:1.13em;line-height:1.3;letter-spacing:-.02em;margin:0 0 7px}
+.map-note p{margin:0;color:inherit;font-size:inherit}
+.map-note a{color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.map-note a:hover{text-decoration-thickness:2px}
+html[lang=ar] .map-note [lang=en],html:not([lang=ar]) .map-note [lang=ar]{display:none}
+@media print{.map-note{display:none}}
 </style>
 </head>
 <body>
@@ -72,9 +81,13 @@ footer{margin-top:24px;font-size:.85rem;color:var(--ink2)}
   <b>What is counted.</b> Transfer taxes and stamp duties, foreign-buyer surcharges, official registration fees, yearly property tax, tax on the rent, the seller's taxes and tax on the gain, for an individual buying a completed resale home for cash. Rent and price follow the two assumptions above in every place, so the places differ only by their rules. <b>Not counted</b> unless you add them: agents' and lawyers' fees, bank fees, upkeep, insurance, vacancy, currency moves, and taxes in the buyer's home country. Amounts withheld on account (for example in England) are listed but not added: they are set against the tax. Reference information, not tax or legal advice: check each source on the day you buy.
 </div>
 
+<aside class="map-note">
+<h2>What I leave out of the five-year total</h2>
+<p>I use the same purchase price in every city to isolate taxes and fees. For a Dubai flat, I check <a href="https://taza.ae/research/dubai-net-yields-2026/">how service charges affect rental yields</a> separately. I then compare recent sales in an area such as <a href="https://taza.ae/dubai/dubai-marina/">Dubai Marina</a> with the price I entered.</p>
+</aside>
 <footer>
   Data and code: <a href="https://github.com/taza-ae/buying-in-dubai-compared">github.com/taza-ae/buying-in-dubai-compared</a> (records CC BY 4.0, code MIT). Exchange rates of <span id="fxdate"></span>.<br>
-  Taza is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the city. Taza helps let and sell homes in Dubai. <a href="https://taza.ae/">taza.ae</a> · <a href="https://taza.ae/buy/">Buying in Dubai on the map</a><br>
+  I build the Taza property map and publish my data and tools for Dubai. I help people let and sell homes in Dubai through Taza. <a href="https://taza.ae/">taza.ae</a> · <a href="https://taza.ae/buy/">Buying in Dubai on the map</a><br>
   Source: Taza (https://taza.ae), buying-in-dubai-compared
 </footer>
 </main>
