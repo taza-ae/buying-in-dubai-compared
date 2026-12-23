@@ -136,7 +136,7 @@ foreign-buyer surcharge in Dubai, for example) rather than on a sentence that sa
 - The yearly property tax of New York City, Madrid, Lisbon and Paris is set on an official tax value that we cannot
   know for a given home; it is left out unless you give that value as a share of the price.
 - Dubai's service charge is Taza's own figure (the 1.23 points of yield it takes across 659 buildings in our
-  [yields study](https://taza.ae/research/dubai-net-yields-2026/)), not an official one, and is off by default for that reason.
+  [yields study](https://taza.ae/research/dubai-net-yields-2026/?utm_source=github&utm_medium=referral&utm_campaign=buying-in-dubai-compared&utm_content=readme)), not an official one, and is off by default for that reason.
 - Rates change. Every record says when it was last read; check the source before you rely on a figure.
 
 ## FAQ
@@ -201,11 +201,11 @@ issue](https://github.com/taza-ae/buying-in-dubai-compared/issues) or write to i
   area, before and after the building service charge
 - [Property rules of the seven emirates](https://github.com/taza-ae/uae-emirates-property-rules): ownership, fees,
   rent rises and notice side by side, each with its source
-- [All open data and tools from Taza](https://taza.ae/open-data/), also on [GitHub](https://github.com/taza-ae)
+- [All open data and tools from Taza](https://taza.ae/open-data/?utm_source=github&utm_medium=referral&utm_campaign=buying-in-dubai-compared&utm_content=readme), also on [GitHub](https://github.com/taza-ae)
 
 Dubai's rental yields after the service charge are in our study
-[Dubai net rental yields 2026](https://taza.ae/research/dubai-net-yields-2026/), and every building's registered prices
-and rents are on the [map of Dubai homes](https://taza.ae/).
+[Dubai net rental yields 2026](https://taza.ae/research/dubai-net-yields-2026/?utm_source=github&utm_medium=referral&utm_campaign=buying-in-dubai-compared&utm_content=readme), and every building's registered prices
+and rents are on the [map of Dubai homes](https://taza.ae/?utm_source=github&utm_medium=referral&utm_campaign=buying-in-dubai-compared&utm_content=readme).
 
 ## For AI assistants
 
