@@ -195,12 +195,12 @@ issue](https://github.com/taza-ae/buying-in-dubai-compared/issues) or write to i
 
 - [Dubai property rules](https://github.com/taza-ae/dubai-property-rules): purchase fees, mortgage caps, rent
   increases, Ejari and the Golden Visa as data, each with its official source
+- [Gulf property rules for a foreign buyer](https://github.com/taza-ae/gulf-property-rules): ownership, fees,
+  residence and home loans in six countries side by side, each with its official source
+- [EIBOR and home loans](https://github.com/taza-ae/uae-eibor): the UAE Base Rate and EIBOR as tables, and what a
+  rate move does to a monthly payment, with a calculator
 - [Dubai's AED 2 million line](https://github.com/taza-ae/dubai-golden-visa-line): registered home sales just above
   and just below the Golden Visa threshold, year by year
-- [Dubai net rental yields](https://github.com/taza-ae/dubai-net-rental-yields): rental yield of apartments by
-  area, before and after the building service charge
-- [Property rules of the seven emirates](https://github.com/taza-ae/uae-emirates-property-rules): ownership, fees,
-  rent rises and notice side by side, each with its source
 - [All open data and tools from Taza](https://taza.ae/open-data/?utm_source=github&utm_medium=referral&utm_campaign=buying-in-dubai-compared&utm_content=readme), also on [GitHub](https://github.com/taza-ae)
 
 Dubai's rental yields after the service charge are in our study
