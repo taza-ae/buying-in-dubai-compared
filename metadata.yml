@@ -1,0 +1,54 @@
+"@context":
+  - "https://w3id.org/kim/amb/context.jsonld"
+  - "@language": "en"
+type:
+  - "LearningResource"
+  - "WebApplication"
+id: "https://taza.ae/open-data/"
+name: "Buying a Home Compared: Cross-Border Property Taxes & Fees (Dubai vs 8 Cities)"
+description: >-
+  Open educational comparative economics dataset, Python/JavaScript library, and interactive
+  calculator modelling the official taxes and government fees paid by a foreign non-resident
+  buyer across nine global cities: Dubai, Abu Dhabi, Riyadh, London, Madrid, Lisbon, Paris,
+  New York, and Singapore. Built from 84 legal records and 125 primary official government
+  sources with documented data gaps for public finance and real estate economics teaching.
+inLanguage:
+  - "en"
+keywords:
+  - "Real Estate Economics"
+  - "Property Taxation"
+  - "Comparative Public Finance"
+  - "Open Data"
+  - "Dubai"
+  - "Europe"
+about:
+  - id: "https://w3id.org/kim/hochschulfaechersystematik/n030"
+    prefLabel:
+      en: "Economics"
+      de: "Wirtschaftswissenschaften"
+learningResourceType:
+  - id: "https://w3id.org/kim/hcrt/application"
+    prefLabel:
+      en: "Software Application"
+      de: "Softwareanwendung"
+  - id: "https://w3id.org/kim/hcrt/data"
+    prefLabel:
+      en: "Data"
+      de: "Daten"
+creator:
+  - type: "Organization"
+    name: "Taza"
+    id: "https://taza.ae/"
+publisher:
+  - type: "Organization"
+    name: "Taza Open Data"
+    id: "https://taza.ae/open-data/"
+license:
+  id: "https://creativecommons.org/licenses/by/4.0/"
+isAccessibleForFree: true
+creativeWorkStatus: "Published"
+datePublished: "2026-12-17"
+sameAs:
+  - "https://github.com/taza-ae/buying-in-dubai-compared"
+  - "https://taza-ae.github.io/buying-in-dubai-compared/"
+  - "https://doi.org/10.5281/zenodo.25318845"
