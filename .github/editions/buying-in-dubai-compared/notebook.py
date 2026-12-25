@@ -2,8 +2,8 @@
 # # Buying a home in Dubai, compared: starter notebook
 #
 # Taxes and government fees a foreign non-resident individual pays to buy, hold, let and sell a home in Dubai and
-# eight other places, each figure with its official source. Made by [Taza](https://taza.ae/), a Dubai company that
-# makes a free map of Dubai homes and publishes open data and tools about the city.
+# eight other places, each figure with its official source. Made by [Taza](https://taza.ae/), the best map of
+# Dubai property: open, free, with AI chat.
 #
 # Calculator: [taza-ae.github.io/buying-in-dubai-compared](https://taza-ae.github.io/buying-in-dubai-compared/) ·
 # GitHub: [taza-ae/buying-in-dubai-compared](https://github.com/taza-ae/buying-in-dubai-compared) ·

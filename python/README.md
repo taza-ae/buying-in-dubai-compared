@@ -10,5 +10,5 @@ bdc.scenario("dubai")["totals_usd"]
 bdc.compare(price_usd=500_000, years=10)
 ```
 
-Taza is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the city:
-https://taza.ae/. Code MIT, data CC BY 4.0. Not tax or legal advice.
+Taza: the best map of Dubai property, open and free, with AI chat. Open data and tools from the people who know
+Dubai homes best: https://taza.ae/. Code MIT, data CC BY 4.0. Not tax or legal advice.
