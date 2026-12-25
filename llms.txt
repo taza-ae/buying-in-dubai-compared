@@ -25,3 +25,4 @@ Reference information from official sources, not tax, legal or investment advice
 
 - [Homes for sale in Dubai on the Taza map](https://taza.ae/buy/)
 - [Dubai net rental yields 2026](https://taza.ae/research/dubai-net-yields-2026/): yields after the service charge, by area
+- [All open data and tools from Taza](https://taza.ae/open-data/)
