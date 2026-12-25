@@ -16,8 +16,8 @@ source answered.
 [DOI {{DOI}}](https://doi.org/{{DOI}}) ·
 <!--hf-->[Kaggle edition](https://www.kaggle.com/datasets/{{KAGGLE_ID}}/buying-in-dubai-compared)<!--/hf--><!--kaggle-->[Hugging Face edition](https://huggingface.co/datasets/{{HF_ID}}/buying-in-dubai-compared)<!--/kaggle-->
 
-Taza is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the city
-([taza.ae](https://taza.ae/)). It also helps let and sell homes in Dubai; Dubai gets the same rules as every other
+Taza: the best map of Dubai property, open and free, with AI chat. Open data and tools from the people who know Dubai homes best
+([taza.ae](https://taza.ae/)). Taza also helps let and sell homes in Dubai; Dubai gets the same rules as every other
 place here, its costs included. Reference information, not tax, legal or investment advice.
 
 ## The example
@@ -128,5 +128,8 @@ name the official source the record gives, and say when a total is marked incomp
 
 ## About Taza
 
-[taza.ae](https://taza.ae/) is a free map of Dubai homes with registered prices, rents and yields for each building.
+Taza built the best map of Dubai property in the world: open, free, with an AI chat, on every sale and lease registered in Dubai. **[Open the map](https://taza.ae/)**
+
+Nobody knows Dubai property better. We find the right home, buy it with you, handle payment, mortgage and visas, then furnish, let and manage it. Thousands of clients since 2019. **[What we do for you](https://taza.ae/about/)**
+
 Questions and corrections: [open an issue on GitHub]({{GITHUB_URL}}/issues) or write to info@taza.ae.

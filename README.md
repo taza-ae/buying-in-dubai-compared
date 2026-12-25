@@ -24,8 +24,8 @@ figure for it, would add about USD 61,500 over the five years by Taza's own figu
   <img src="img/chart-total-light.svg" alt="Taxes and fees over five years on a home worth USD 1 million, share of the price: Abu Dhabi 2.2%, Dubai 4.4%, Riyadh at least 8.1%, New York City at least 9.2%, London 13.3%, Madrid at least 14.0%, Lisbon at least 15.4%, Paris at least 20.9% (incomplete totals, lower bounds), Singapore 72.5%. The same figures are in data/example-usd-1m.csv." width="100%">
 </picture>
 
-*Taza is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the city.
-It also helps owners let and sell homes in Dubai, so it has an interest in the Dubai row: Dubai gets the same rules as
+*Taza: the best map of Dubai property, open and free, with AI chat. Open data and tools from the people who know Dubai homes best.
+Taza also helps owners let and sell homes in Dubai, so it has an interest in the Dubai row: Dubai gets the same rules as
 every other place here, its costs included.* This is reference information from official sources, not tax, legal or
 investment advice.
 
@@ -190,6 +190,12 @@ issue](https://github.com/taza-ae/buying-in-dubai-compared/issues) or write to i
 > دولار أمريكي يُؤجَّر خمس سنوات ثم يُباع، تبلغ الضرائب والرسوم في دبي نحو 44,471 دولارًا (4.4% من السعر)، معظمها رسم
 > دائرة الأراضي والأملاك البالغ 4%، مقابل 21,831 دولارًا في أبوظبي و132,989 دولارًا في لندن و725,127 دولارًا في سنغافورة،
 > وفق الأسعار السارية في 17 ديسمبر 2026. أما المجاميع في الرياض (8.1%) ونيويورك (9.2%) ومدريد (14.0%) ولشبونة (15.4%) وباريس (20.9%) فهي ناقصة وتمثل حدًا أدنى فقط، لأن بعض الأرقام لم نجدها في مصدر رسمي أو لأن ضريبة سنوية تحتاج إلى القيمة الضريبية الرسمية للمنزل. هذه معلومات مرجعية وليست استشارة ضريبية أو قانونية.
+
+## About Taza
+
+Taza built the best map of Dubai property in the world: open, free, with an AI chat, on every sale and lease registered in Dubai. **[Open the map](https://taza.ae/?utm_source=github&utm_medium=referral&utm_campaign=buying-in-dubai-compared&utm_content=about)**
+
+Nobody knows Dubai property better. We find the right home, buy it with you, handle payment, mortgage and visas, then furnish, let and manage it. Thousands of clients since 2019. **[What we do for you](https://taza.ae/about/?utm_source=github&utm_medium=referral&utm_campaign=buying-in-dubai-compared&utm_content=about)**
 
 ## More open data from Taza
 
